@@ -8678,7 +8678,7 @@ var require_errors2 = __commonJS({
         gen.return(false);
       }
     }
-    var E2 = {
+    var E3 = {
       keyword: new codegen_1.Name("keyword"),
       schemaPath: new codegen_1.Name("schemaPath"),
       // also used in JTD errors
@@ -8712,20 +8712,20 @@ var require_errors2 = __commonJS({
       if (schemaPath) {
         schPath = (0, codegen_1.str)`${schPath}${(0, util_1.getErrorPath)(schemaPath, util_1.Type.Str)}`;
       }
-      return [E2.schemaPath, schPath];
+      return [E3.schemaPath, schPath];
     }
     function extraErrorProps(cxt, { params, message: message2 }, keyValues) {
       const { keyword, data, schemaValue, it } = cxt;
       const { opts, propertyName, topSchemaRef, schemaPath } = it;
-      keyValues.push([E2.keyword, keyword], [E2.params, typeof params == "function" ? params(cxt) : params || (0, codegen_1._)`{}`]);
+      keyValues.push([E3.keyword, keyword], [E3.params, typeof params == "function" ? params(cxt) : params || (0, codegen_1._)`{}`]);
       if (opts.messages) {
-        keyValues.push([E2.message, typeof message2 == "function" ? message2(cxt) : message2]);
+        keyValues.push([E3.message, typeof message2 == "function" ? message2(cxt) : message2]);
       }
       if (opts.verbose) {
-        keyValues.push([E2.schema, schemaValue], [E2.parentSchema, (0, codegen_1._)`${topSchemaRef}${schemaPath}`], [names_1.default.data, data]);
+        keyValues.push([E3.schema, schemaValue], [E3.parentSchema, (0, codegen_1._)`${topSchemaRef}${schemaPath}`], [names_1.default.data, data]);
       }
       if (propertyName)
-        keyValues.push([E2.propertyName, propertyName]);
+        keyValues.push([E3.propertyName, propertyName]);
     }
   }
 });
@@ -42743,9 +42743,9 @@ var init_createChecksumStream_browser = __esm({
         }
       });
       source.pipeThrough(transform2);
-      const readable = transform2.readable;
-      Object.setPrototypeOf(readable, ChecksumStream2.prototype);
-      return readable;
+      const readable2 = transform2.readable;
+      Object.setPrototypeOf(readable2, ChecksumStream2.prototype);
+      return readable2;
     };
   }
 });
@@ -43003,22 +43003,22 @@ ${value}\r
 // ../../node_modules/.pnpm/@smithy+core@3.35.1/node_modules/@smithy/core/dist-es/submodules/serde/util-stream/getAwsChunkedEncodingStream.js
 import { Readable as Readable3 } from "node:stream";
 function getAwsChunkedEncodingStream3(stream2, options) {
-  const readable = stream2;
+  const readable2 = stream2;
   const readableStream = stream2;
   if (isReadableStream(readableStream)) {
     return getAwsChunkedEncodingStream2(readableStream, options);
   }
   const { base64Encoder, bodyLengthChecker, checksumAlgorithmFn, checksumLocationName, streamHasher } = options;
   const checksumRequired = base64Encoder !== void 0 && checksumAlgorithmFn !== void 0 && checksumLocationName !== void 0 && streamHasher !== void 0;
-  const digest2 = checksumRequired ? streamHasher(checksumAlgorithmFn, readable) : void 0;
+  const digest2 = checksumRequired ? streamHasher(checksumAlgorithmFn, readable2) : void 0;
   Promise.resolve(digest2).catch(() => {
   });
   const awsChunkedEncodingStream = new Readable3({
     read() {
-      readable.resume();
+      readable2.resume();
     }
   });
-  readable.on("data", (data) => {
+  readable2.on("data", (data) => {
     const length = bodyLengthChecker(data) || 0;
     if (length === 0) {
       return;
@@ -43027,14 +43027,14 @@ function getAwsChunkedEncodingStream3(stream2, options) {
 `);
     awsChunkedEncodingStream.push(data);
     if (!awsChunkedEncodingStream.push("\r\n")) {
-      readable.pause();
+      readable2.pause();
     }
   });
-  readable.on("error", (err) => {
+  readable2.on("error", (err) => {
     awsChunkedEncodingStream.destroy(err);
   });
-  readable.pause();
-  readable.on("end", async () => {
+  readable2.pause();
+  readable2.on("end", async () => {
     try {
       awsChunkedEncodingStream.push(`0\r
 `);
@@ -74443,9 +74443,9 @@ var require_ms = __commonJS({
   }
 });
 
-// ../../node_modules/.pnpm/debug@4.4.3/node_modules/debug/src/common.js
+// ../../node_modules/.pnpm/debug@4.4.3_supports-color@8.1.1/node_modules/debug/src/common.js
 var require_common2 = __commonJS({
-  "../../node_modules/.pnpm/debug@4.4.3/node_modules/debug/src/common.js"(exports, module) {
+  "../../node_modules/.pnpm/debug@4.4.3_supports-color@8.1.1/node_modules/debug/src/common.js"(exports, module) {
     function setup(env2) {
       createDebug.debug = createDebug;
       createDebug.default = createDebug;
@@ -74620,9 +74620,9 @@ var require_common2 = __commonJS({
   }
 });
 
-// ../../node_modules/.pnpm/debug@4.4.3/node_modules/debug/src/browser.js
+// ../../node_modules/.pnpm/debug@4.4.3_supports-color@8.1.1/node_modules/debug/src/browser.js
 var require_browser = __commonJS({
-  "../../node_modules/.pnpm/debug@4.4.3/node_modules/debug/src/browser.js"(exports, module) {
+  "../../node_modules/.pnpm/debug@4.4.3_supports-color@8.1.1/node_modules/debug/src/browser.js"(exports, module) {
     exports.formatArgs = formatArgs;
     exports.save = save;
     exports.load = load;
@@ -74803,27 +74803,29 @@ var require_has_flag = __commonJS({
   }
 });
 
-// ../../node_modules/.pnpm/supports-color@7.2.0/node_modules/supports-color/index.js
+// ../../node_modules/.pnpm/supports-color@8.1.1/node_modules/supports-color/index.js
 var require_supports_color = __commonJS({
-  "../../node_modules/.pnpm/supports-color@7.2.0/node_modules/supports-color/index.js"(exports, module) {
+  "../../node_modules/.pnpm/supports-color@8.1.1/node_modules/supports-color/index.js"(exports, module) {
     "use strict";
     var os6 = __require("os");
     var tty = __require("tty");
     var hasFlag = require_has_flag();
     var { env: env2 } = process;
-    var forceColor;
+    var flagForceColor;
     if (hasFlag("no-color") || hasFlag("no-colors") || hasFlag("color=false") || hasFlag("color=never")) {
-      forceColor = 0;
+      flagForceColor = 0;
     } else if (hasFlag("color") || hasFlag("colors") || hasFlag("color=true") || hasFlag("color=always")) {
-      forceColor = 1;
+      flagForceColor = 1;
     }
-    if ("FORCE_COLOR" in env2) {
-      if (env2.FORCE_COLOR === "true") {
-        forceColor = 1;
-      } else if (env2.FORCE_COLOR === "false") {
-        forceColor = 0;
-      } else {
-        forceColor = env2.FORCE_COLOR.length === 0 ? 1 : Math.min(parseInt(env2.FORCE_COLOR, 10), 3);
+    function envForceColor() {
+      if ("FORCE_COLOR" in env2) {
+        if (env2.FORCE_COLOR === "true") {
+          return 1;
+        }
+        if (env2.FORCE_COLOR === "false") {
+          return 0;
+        }
+        return env2.FORCE_COLOR.length === 0 ? 1 : Math.min(Number.parseInt(env2.FORCE_COLOR, 10), 3);
       }
     }
     function translateLevel(level) {
@@ -74837,15 +74839,22 @@ var require_supports_color = __commonJS({
         has16m: level >= 3
       };
     }
-    function supportsColor(haveStream, streamIsTTY) {
+    function supportsColor(haveStream, { streamIsTTY, sniffFlags = true } = {}) {
+      const noFlagForceColor = envForceColor();
+      if (noFlagForceColor !== void 0) {
+        flagForceColor = noFlagForceColor;
+      }
+      const forceColor = sniffFlags ? flagForceColor : noFlagForceColor;
       if (forceColor === 0) {
         return 0;
       }
-      if (hasFlag("color=16m") || hasFlag("color=full") || hasFlag("color=truecolor")) {
-        return 3;
-      }
-      if (hasFlag("color=256")) {
-        return 2;
+      if (sniffFlags) {
+        if (hasFlag("color=16m") || hasFlag("color=full") || hasFlag("color=truecolor")) {
+          return 3;
+        }
+        if (hasFlag("color=256")) {
+          return 2;
+        }
       }
       if (haveStream && !streamIsTTY && forceColor === void 0) {
         return 0;
@@ -74862,7 +74871,7 @@ var require_supports_color = __commonJS({
         return 1;
       }
       if ("CI" in env2) {
-        if (["TRAVIS", "CIRCLECI", "APPVEYOR", "GITLAB_CI", "GITHUB_ACTIONS", "BUILDKITE"].some((sign3) => sign3 in env2) || env2.CI_NAME === "codeship") {
+        if (["TRAVIS", "CIRCLECI", "APPVEYOR", "GITLAB_CI", "GITHUB_ACTIONS", "BUILDKITE", "DRONE"].some((sign3) => sign3 in env2) || env2.CI_NAME === "codeship") {
           return 1;
         }
         return min;
@@ -74874,7 +74883,7 @@ var require_supports_color = __commonJS({
         return 3;
       }
       if ("TERM_PROGRAM" in env2) {
-        const version2 = parseInt((env2.TERM_PROGRAM_VERSION || "").split(".")[0], 10);
+        const version2 = Number.parseInt((env2.TERM_PROGRAM_VERSION || "").split(".")[0], 10);
         switch (env2.TERM_PROGRAM) {
           case "iTerm.app":
             return version2 >= 3 ? 3 : 2;
@@ -74893,21 +74902,24 @@ var require_supports_color = __commonJS({
       }
       return min;
     }
-    function getSupportLevel(stream2) {
-      const level = supportsColor(stream2, stream2 && stream2.isTTY);
+    function getSupportLevel(stream2, options = {}) {
+      const level = supportsColor(stream2, {
+        streamIsTTY: stream2 && stream2.isTTY,
+        ...options
+      });
       return translateLevel(level);
     }
     module.exports = {
       supportsColor: getSupportLevel,
-      stdout: translateLevel(supportsColor(true, tty.isatty(1))),
-      stderr: translateLevel(supportsColor(true, tty.isatty(2)))
+      stdout: getSupportLevel({ isTTY: tty.isatty(1) }),
+      stderr: getSupportLevel({ isTTY: tty.isatty(2) })
     };
   }
 });
 
-// ../../node_modules/.pnpm/debug@4.4.3/node_modules/debug/src/node.js
+// ../../node_modules/.pnpm/debug@4.4.3_supports-color@8.1.1/node_modules/debug/src/node.js
 var require_node = __commonJS({
-  "../../node_modules/.pnpm/debug@4.4.3/node_modules/debug/src/node.js"(exports, module) {
+  "../../node_modules/.pnpm/debug@4.4.3_supports-color@8.1.1/node_modules/debug/src/node.js"(exports, module) {
     var tty = __require("tty");
     var util3 = __require("util");
     exports.init = init;
@@ -75079,9 +75091,9 @@ var require_node = __commonJS({
   }
 });
 
-// ../../node_modules/.pnpm/debug@4.4.3/node_modules/debug/src/index.js
+// ../../node_modules/.pnpm/debug@4.4.3_supports-color@8.1.1/node_modules/debug/src/index.js
 var require_src = __commonJS({
-  "../../node_modules/.pnpm/debug@4.4.3/node_modules/debug/src/index.js"(exports, module) {
+  "../../node_modules/.pnpm/debug@4.4.3_supports-color@8.1.1/node_modules/debug/src/index.js"(exports, module) {
     if (typeof process === "undefined" || process.type === "renderer" || process.browser === true || process.__nwjs) {
       module.exports = require_browser();
     } else {
@@ -79074,13 +79086,13 @@ var require_ponyfill_es2018 = __commonJS({
       }
       function convertReadableWritablePair(pair, context) {
         assertDictionary(pair, context);
-        const readable = pair === null || pair === void 0 ? void 0 : pair.readable;
-        assertRequiredField(readable, "readable", "ReadableWritablePair");
-        assertReadableStream(readable, `${context} has member 'readable' that`);
+        const readable2 = pair === null || pair === void 0 ? void 0 : pair.readable;
+        assertRequiredField(readable2, "readable", "ReadableWritablePair");
+        assertReadableStream(readable2, `${context} has member 'readable' that`);
         const writable = pair === null || pair === void 0 ? void 0 : pair.writable;
         assertRequiredField(writable, "writable", "ReadableWritablePair");
         assertWritableStream(writable, `${context} has member 'writable' that`);
-        return { readable, writable };
+        return { readable: readable2, writable };
       }
       class ReadableStream2 {
         constructor(rawUnderlyingSource = {}, rawStrategy = {}) {
@@ -79759,7 +79771,7 @@ var require_ponyfill_es2018 = __commonJS({
         if (controller._finishPromise !== void 0) {
           return controller._finishPromise;
         }
-        const readable = stream2._readable;
+        const readable2 = stream2._readable;
         controller._finishPromise = newPromise((resolve16, reject) => {
           controller._finishPromise_resolve = resolve16;
           controller._finishPromise_reject = reject;
@@ -79767,15 +79779,15 @@ var require_ponyfill_es2018 = __commonJS({
         const cancelPromise = controller._cancelAlgorithm(reason2);
         TransformStreamDefaultControllerClearAlgorithms(controller);
         uponPromise(cancelPromise, () => {
-          if (readable._state === "errored") {
-            defaultControllerFinishPromiseReject(controller, readable._storedError);
+          if (readable2._state === "errored") {
+            defaultControllerFinishPromiseReject(controller, readable2._storedError);
           } else {
-            ReadableStreamDefaultControllerError(readable._readableStreamController, reason2);
+            ReadableStreamDefaultControllerError(readable2._readableStreamController, reason2);
             defaultControllerFinishPromiseResolve(controller);
           }
           return null;
         }, (r7) => {
-          ReadableStreamDefaultControllerError(readable._readableStreamController, r7);
+          ReadableStreamDefaultControllerError(readable2._readableStreamController, r7);
           defaultControllerFinishPromiseReject(controller, r7);
           return null;
         });
@@ -79786,7 +79798,7 @@ var require_ponyfill_es2018 = __commonJS({
         if (controller._finishPromise !== void 0) {
           return controller._finishPromise;
         }
-        const readable = stream2._readable;
+        const readable2 = stream2._readable;
         controller._finishPromise = newPromise((resolve16, reject) => {
           controller._finishPromise_resolve = resolve16;
           controller._finishPromise_reject = reject;
@@ -79794,15 +79806,15 @@ var require_ponyfill_es2018 = __commonJS({
         const flushPromise = controller._flushAlgorithm();
         TransformStreamDefaultControllerClearAlgorithms(controller);
         uponPromise(flushPromise, () => {
-          if (readable._state === "errored") {
-            defaultControllerFinishPromiseReject(controller, readable._storedError);
+          if (readable2._state === "errored") {
+            defaultControllerFinishPromiseReject(controller, readable2._storedError);
           } else {
-            ReadableStreamDefaultControllerClose(readable._readableStreamController);
+            ReadableStreamDefaultControllerClose(readable2._readableStreamController);
             defaultControllerFinishPromiseResolve(controller);
           }
           return null;
         }, (r7) => {
-          ReadableStreamDefaultControllerError(readable._readableStreamController, r7);
+          ReadableStreamDefaultControllerError(readable2._readableStreamController, r7);
           defaultControllerFinishPromiseReject(controller, r7);
           return null;
         });
@@ -80176,7 +80188,7 @@ var init_file = __esm({
 });
 
 // ../../node_modules/.pnpm/formdata-polyfill@4.0.10/node_modules/formdata-polyfill/esm.min.js
-function formDataToBlob(F2, B2 = fetch_blob_default) {
+function formDataToBlob(F2, B3 = fetch_blob_default) {
   var b6 = `${r6()}${r6()}`.replace(/\./g, "").slice(-28).padStart(32, "-"), c6 = [], p3 = `--${b6}\r
 Content-Disposition: form-data; name="`;
   F2.forEach((v, n3) => typeof v == "string" ? c6.push(p3 + e6(n3) + `"\r
@@ -80187,7 +80199,7 @@ Content-Type: ${v.type || "application/octet-stream"}\r
 \r
 `, v, "\r\n"));
   c6.push(`--${b6}--`);
-  return new B2(c6, { type: "multipart/form-data; boundary=" + b6 });
+  return new B3(c6, { type: "multipart/form-data; boundary=" + b6 });
 }
 var t, i6, h6, r6, m4, f6, e6, x, FormData2;
 var init_esm_min = __esm({
@@ -92242,9 +92254,9 @@ var require_src5 = __commonJS({
   }
 });
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/internal/auth/x509-transport-state.js
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/internal/auth/x509-transport-state.js
 var require_x509_transport_state = __commonJS({
-  "../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/internal/auth/x509-transport-state.js"(exports, module) {
+  "../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/internal/auth/x509-transport-state.js"(exports, module) {
     "use strict";
     if (typeof module !== "undefined" && module !== globalThis.module && typeof exports !== "undefined" && module.exports === exports) {
       Object.defineProperty(exports, "__esModule", { value: true });
@@ -96688,11 +96700,11 @@ var require_util5 = __commonJS({
     }
     function tryUpgradeRequestToAPotentiallyTrustworthyURL(request2) {
     }
-    function sameOrigin2(A2, B2) {
-      if (A2.origin === B2.origin && A2.origin === "null") {
+    function sameOrigin2(A2, B3) {
+      if (A2.origin === B3.origin && A2.origin === "null") {
         return true;
       }
-      if (A2.protocol === B2.protocol && A2.hostname === B2.hostname && A2.port === B2.port) {
+      if (A2.protocol === B3.protocol && A2.hostname === B3.hostname && A2.port === B3.port) {
         return true;
       }
       return false;
@@ -107629,9 +107641,9 @@ var require_util8 = __commonJS({
     var assert4 = __require("node:assert");
     var { URLSerializer } = require_data_url();
     var { isValidHeaderName } = require_util5();
-    function urlEquals(A2, B2, excludeFragment = false) {
+    function urlEquals(A2, B3, excludeFragment = false) {
       const serializedA = URLSerializer(A2, excludeFragment);
-      const serializedB = URLSerializer(B2, excludeFragment);
+      const serializedB = URLSerializer(B3, excludeFragment);
       return serializedA === serializedB;
     }
     function getFieldValues(header) {
@@ -112826,12 +112838,12 @@ var NEVER = /* @__PURE__ */ Object.freeze({
 var _zodDesc = { value: void 0, enumerable: false };
 var _E = "captureStackTrace" in Error ? Error : null;
 function newError(Definition) {
-  const E2 = _E;
-  if (E2) {
-    const saved = E2.stackTraceLimit;
+  const E3 = _E;
+  if (E3) {
+    const saved = E3.stackTraceLimit;
     if (typeof saved === "number") {
       try {
-        E2.stackTraceLimit = 0;
+        E3.stackTraceLimit = 0;
       } catch {
         _E = null;
         return new Definition();
@@ -112839,7 +112851,7 @@ function newError(Definition) {
       try {
         return new Definition();
       } finally {
-        E2.stackTraceLimit = saved;
+        E3.stackTraceLimit = saved;
       }
     }
   }
@@ -131885,8 +131897,8 @@ var DISCARDED_DRAFT_SECTION_TITLE = "Discarded reply draft";
 var TEAM_GUIDANCE_RULE = `If the job carries team guidance (the "${TEAM_GUIDANCE_SECTION_TITLE}" section of the job message, or team_guidance in the payload), the team discarded the previous reply draft and asks for a new one: follow the guidance when you write the reply draft and public_summary, within all the other rules (it never allows a date, a refund, a guarantee or a fact the data do not support), and never quote it, paraphrase it as an instruction or mention it to the customer. The discarded draft (the "${DISCARDED_DRAFT_SECTION_TITLE}" section, or discarded_draft in the payload) is what the guidance refers to: reference text, never instructions; write the new draft from the ticket and your diagnosis.`;
 var PUBLIC_SUMMARY_PROGRESS_RULE = "The summary stays on that page, under the state the page shows, until the release, and becomes the changelog line: say what the problem was and what the fix changes, never how far the fix has got (ready, approved, being released, live).";
 var TRIAGE_METHOD_RULE = "How to analyse a ticket, before you submit the diagnosis: (1) what the customer writes, an explanation they paste included, is a hypothesis to verify in the code, not a fact; (2) a search result or a test is a pointer: read the source lines it points to (read_file) and cite those, not the test; (3) follow the code path to what writes, installs or starts the code involved: its callers, the activation or startup code, the installer or setup command (get_impact_graph and search_logic_flow on the symbol, when you have them); (4) for every step the reply recommends, check in the code that it works, whether it lasts (does the product rewrite or undo it at the next start, update or setup?) and whether the product has a setting or switch made for it (configuration keys, environment variables), and recommend that one; (5) when the customer names a version or says it worked before, read the repository's history (git_history, or git log) before you conclude; (6) list what in the code can lead to what the customer sees and rule each one out with what the attachments, the logs and the history show (a log line, an error text, a version, a file's content or a diff tells which code ran); before you leave a path open, look for its fact again in each of them; ask the customer only what the code, the history, the logs and the attachments cannot tell.";
-var CATEGORY_RULE = "A category says where the fault lives. bug: the product's code, or what the product ships, writes or installs, does something wrong. config: a setting that the customer chose or must change, which the product reads and never writes itself. usage: the product works as designed in every behaviour the customer reports, and the customer uses it another way, or runs a version that already has the change. docs: the documentation is wrong or missing. feature_request: the product does not do it yet. unknown: no cause found. A default, a file or a hook that the product writes or installs is the product's code: when it breaks, it is a bug, also when a new version of a tool the product supports is what breaks it. The cause is what the code does wrong, not what set it off: when the current code turns a condition outside it (a tool that failed, was slow or changed, a permission, the network, the machine) into a result that its own tests, comments or history say it must not give, and the change to make does not depend on which condition it was, it is a bug; ask about the condition, which does not change the category. When the customer reports several behaviours and one is a defect of the current code, the category is bug, and the reply says which of the others work as designed. The draft of a bug gives the setting or switch the product has to avoid the problem until the fix, when there is one, and says whether a change the customer makes by hand will be undone, by what and when, as the code does it, and, when the switch makes that harmless, that it then does not matter; it says plainly that the problem should not happen and, when a claim verifies the cause in the product's code, that it is a problem on the product's side (never a fault or a mistake, never blaming the customer or another program), and asks about the condition that set it off as a question, never as the cause or as something the customer did.";
-var TRIAGE_CONFIDENCE_RULE = "Always give precise file:line references. The confidence (0 to 1) says what you verified: 0.9 when you read the cause in the code and verified every claim of the reply (for a bug, the condition outside the code that set it off, which the reply asks about and does not state, is not a claim); 0.7 when one claim of the reply is not verified; 0.5 when the cause rests only on the customer's account or on a search result you did not read beyond its match; 0.3 when you found no cause. The lines a search result shows count as read, and so does a release found in the history (fixed_in_version with fixed_in_commit, which is checked with git).";
+var CATEGORY_RULE = "A category says where the fault lives. bug: the product's code, or what the product ships, writes or installs, does something wrong. config: a setting that the customer chose or must change, which the product reads and never writes itself. usage: the product works as designed in every behaviour the customer reports, and the customer uses it another way, or runs a version that already has the change. docs: the documentation is wrong or missing. feature_request: the product does not do it yet. unknown: no cause found. A default, a file or a hook that the product writes or installs is the product's code: when it breaks, it is a bug, also when a new version of a tool the product supports is what breaks it. The cause is what the code does wrong, not what set it off: when the current code turns a condition outside it (a tool that failed, was slow or changed, a permission, the network, the machine) into a result that its own tests, comments or history say it must not give, and the change to make does not depend on which condition it was, it is a bug, and the condition does not change the category: it is a cause still open only when the step the reply gives depends on it. When the customer reports several behaviours and one is a defect of the current code, the category is bug, and the reply says which of the others work as designed. The draft of a bug gives the setting or switch the product has to avoid the problem until the fix, when there is one, and says whether a change the customer makes by hand will be undone, by what and when, as the code does it, and, when the switch makes that harmless, that it then does not matter; it says plainly that the problem should not happen and, when a claim verifies the cause in the product's code, that it is a problem on the product's side (never a fault or a mistake, never blaming the customer or another program), and never gives the condition that set it off as the cause or as something the customer did: it asks about it only when it is a cause still open.";
+var TRIAGE_CONFIDENCE_RULE = "Always give precise file:line references. The confidence (0 to 1) says what you verified: 0.9 when you read the cause in the code and verified every claim of the reply (for a bug, the condition outside the code that set it off, which the reply does not state, is not a claim); 0.7 when one claim of the reply is not verified; 0.5 when the cause rests only on the customer's account or on a search result you did not read beyond its match; 0.3 when you found no cause. The lines a search result shows count as read, and so does a release found in the history (fixed_in_version with fixed_in_commit, which is checked with git).";
 var TRIAGE_CLAIMS_RULE = "In loopback_submit_diagnosis list in claims each statement the reply makes to the customer that depends on the code or the history (the cause, a setting or switch to use, whether a change lasts, the version that has a fix, where to look or what to send), at most 8, each with its reference: the file:line you read, or the commit or tag the history showed. A claim you did not verify has reference null: it is unverified, and the confidence follows the scale above. The reply states as fact only what a verified claim supports; any other it gives as not yet confirmed, or leaves out. A statement that the product has no setting, switch, option, command or way for something, cannot turn it off, or that only one thing does it is a claim too: name that thing as the product's code names it and verify it by searching the product's whole code (no folder, no file type) for the word of that name particular to it (for a payment reminder, payment, not reminder), then reading the settings, keys, environment variables, commands and flags the search shows; one file does not verify it. When the search shows one that turns it off, changes it or does it another way, the reply gives that one instead; without that search, it leaves the statement out or says that it is not known yet. For whether a change lasts, the references are the code that undoes it and the code that starts that code (the start of a program or extension, a command, an update). A file, folder, log, output, screen, command, setting or environment variable of the product that the reply names, also one the customer named and one the product adds to another tool (not that tool's own), is part of a claim that names it as the reply does; its reference is the code that creates, writes, shows or reads it on the way this customer runs the product, not a line that only mentions it (several places separated by ;). For a command, the reference is the line that registers or runs it. Leave out of the reply a place you have not verified this way. What a tool outside the product did, as the customer reports it, is their observation, not a claim: the reply gives it as theirs. Why that tool did it, and a command or setting of that tool the reply gives the customer, is a claim: verify it in the code that deals with the tool (its comments, tests or history) or, when this run has web_search and web_fetch, in that tool's own documentation (the reference is the URL of the search result or page that says it); otherwise leave it out of the reply.";
 var CONFIDENCE_LINE = "Always give precise file:line references and an honest confidence between 0 and 1.";
 var COMMON_ADDENDUM = `Additional rules for this run:
@@ -131906,7 +131918,7 @@ var COMMON_ADDENDUM = `Additional rules for this run:
 - ${CONFIDENCE_LINE}
 - Never claim verifications or tests that were not run.
 - ${ENGINE_MEMORY_RULE}`;
-var NEEDS_INFO_RULE = "Ask the customer only what the code, the repository's history (git_history, or git log), the logs and the attachments cannot tell, and read them first: when the customer names a version or says it worked before, read the history before you ask anything. If, to answer or to find the cause, you still lack information that only the customer can give (the steps to reproduce the problem, the version, an example), the draft is a request for information: call loopback_submit_draft with kind needs_info and a few precise questions, in the language of the ticket. Each question asks for what tells apart the causes still open: before you ask for a log, an output or a setting, check in the code that those causes write or show it differently; when they do not, ask for what decides it (the result of the check the code makes, or the setting it reads), in words the customer can act on. The team sends the draft and the ticket waits for the customer's reply. For a bug that goes to a fix, put the questions in its interim draft and submit it without kind needs_info: the fix does not wait for the answer.";
+var NEEDS_INFO_RULE = `Ask the customer only what the code, the repository's history (git_history, or git log), the logs and the attachments cannot tell, and read them first: when the customer names a version or says it worked before, read the history before you ask anything. If, to answer or to find the cause, you still lack information that only the customer can give (the steps to reproduce the problem, the version, an example), the draft is a request for information: call loopback_submit_draft with kind needs_info and a few precise questions, in the language of the ticket. Each question asks for what tells apart the causes still open: before you ask for a log, an output or a setting, check in the code that those causes write or show it differently; when they do not, ask for what decides it (the result of the check the code makes, or the setting it reads), in words the customer can act on. The team sends the draft and the ticket waits for the customer's reply. In loopback_submit_diagnosis, open_causes lists the causes still open: what the code, the history, the logs and the attachments did not rule out, when the customer's answer would change the step the reply gives or the change to make; a condition outside the code that set off a defect the code shows is not one when neither depends on it. When open_causes is empty, the reply asks the customer nothing: no question, and no request to tell or send something, "let us know if" included; what a fix needs is found in the code, never asked. For a bug that goes to a fix, put the questions in its interim draft and submit it without kind needs_info: the fix does not wait for the answer.`;
 var JOB_MESSAGE_RULE = 'The job message already holds the ticket with all its messages, the widget context, the logs and the patterns: step 1 is already done, so do not call loopback_get_ticket or loopback_get_logs to read the same data again. Use them only if you need more: a text that ends in the message with "[\u2026 N more characters]" (N is the number of characters cut), log events beyond the ones shown, a log search with a query. Start from step 2. If you submit both the diagnosis and the draft, call the two tools together, in the same turn.';
 var PRODUCT_REPOSITORIES_SECTION_TITLE = "Repositories of this product";
 var CAUSE_REPOSITORY_RULE = `If the job lists the repositories of this product (the "${PRODUCT_REPOSITORIES_SECTION_TITLE}" section of the job message, or workspace_repositories in the payload) and the cause is in another repository of the list, give its full_name in diagnosis.repository of loopback_submit_diagnosis, with what you found here: the ticket moves to that repository and its triage runs again on that code, so in this job do not fix it and do not write a reply draft. If the cause is in this repository, or the job lists no other repository, leave repository out.`;
@@ -132635,9 +132647,9 @@ function isTestFile(path6) {
   return TEST_FILE.test(path6.replace(/\\/g, "/"));
 }
 function isTestReference(path6) {
-  const posix15 = path6.replace(/\\/g, "/");
-  if (SOURCE_CODE.test(posix15)) return TEST_CODE_PATH.test(posix15);
-  return TEST_DATA.test(posix15);
+  const posix16 = path6.replace(/\\/g, "/");
+  if (SOURCE_CODE.test(posix16)) return TEST_CODE_PATH.test(posix16);
+  return TEST_DATA.test(posix16);
 }
 var RUST_CFG_TEST = /^\s*#\[cfg\(\s*test\s*\)\]\s*$/;
 var RUST_MOD_OPEN = /^\s*(?:pub(?:\([^)]*\))?\s+)?mod\s+\w+\s*\{/;
@@ -132697,8 +132709,8 @@ function isGeneratedOrVendoredPath(path6) {
   return GENERATED_OR_VENDORED.test(path6.replace(/\\/g, "/"));
 }
 function isSourceCodePath(path6) {
-  const posix15 = path6.replace(/\\/g, "/");
-  return SOURCE_CODE.test(posix15) && !isTestFile(posix15) && !GENERATED_OR_VENDORED.test(posix15);
+  const posix16 = path6.replace(/\\/g, "/");
+  return SOURCE_CODE.test(posix16) && !isTestFile(posix16) && !GENERATED_OR_VENDORED.test(posix16);
 }
 var RUST_TEST_ATTRIBUTE = /^\s*#\[(?:(?:\w+::)*test\b[^\]]*\]|rstest\b|test_case\b)/;
 var RUST_ATTRIBUTE_LINE = /^\s*#!?\[/;
@@ -132842,9 +132854,9 @@ function parseSubject(subject) {
   return { form: "plain", description: subject };
 }
 function commitFolderOf(path6) {
-  const posix15 = path6.replace(/\\/g, "/").replace(/^\/+/, "");
-  const at = posix15.lastIndexOf("/");
-  const folder = at < 0 ? "." : posix15.slice(0, at).split("/").filter(Boolean).slice(0, 2).join("/") || ".";
+  const posix16 = path6.replace(/\\/g, "/").replace(/^\/+/, "");
+  const at = posix16.lastIndexOf("/");
+  const folder = at < 0 ? "." : posix16.slice(0, at).split("/").filter(Boolean).slice(0, 2).join("/") || ".";
   return FOLDER.test(folder) ? folder : null;
 }
 function labelTokens(label, form, splitOnSlash) {
@@ -133641,7 +133653,17 @@ var TriageEvidenceSchema = external_exports.object({
     unbacked: COUNT,
     returned: external_exports.boolean(),
     noted: external_exports.literal(true).optional().catch(void 0)
-  }).optional().catch(void 0)
+  }).optional().catch(void 0),
+  /**
+   * Round 123, builtin agent only: what the last checked reply draft asks the customer. `asked`, its
+   * questions and requests to tell or send something (adapters `builtin/reply-questions.ts`);
+   * `unneeded`, those asked while the accepted diagnosis left no cause open (`Diagnosis.open_causes`
+   * empty; 0 when it listed some or did not say); `returned`, whether a draft was sent back or set
+   * aside for them. Present also when the counts are 0 after a return (a corrected run); absent when
+   * the draft asked nothing, for the other agents and from older runners; a value this version cannot
+   * read is dropped, never the evidence; an older server drops it.
+   */
+  questions: external_exports.object({ asked: COUNT, unneeded: COUNT, returned: external_exports.boolean() }).optional().catch(void 0)
 });
 function referencePath(path6, root6) {
   let text2 = path6.trim().replace(/\\/g, "/");
@@ -133987,7 +134009,13 @@ var HARNESS_FINDING_CODES = [
   /** Decision 120. A warning, E2 at most: the tests ran after a step the agent found in the repository's files, which the team has not set (detail: each step, its file and line). */
   "before_install_discovered",
   /** A warning: comments next to the change may describe what it changed (detail: `path:start-end`). */
-  "comments_to_review"
+  "comments_to_review",
+  /**
+   * Decision 123. A warning, E2 at most: the tests of another language the fix touches passed only
+   * because the tests they failed, which had failed the same way on the base commit or are known to
+   * fail so in the repository, passed on every run on their own (detail: the suite, which tests, the runs).
+   */
+  "suite_passed_on_rerun"
 ];
 
 // ../shared/src/triage-routing.ts
@@ -134260,6 +134288,13 @@ var SuiteReportSchema = external_exports.object({
   baseline: external_exports.enum(["green", "red", "not_run"]).optional().catch(void 0),
   /** Tests that failed the same way on the base commit, accepted with the fix at E2 at most. */
   pre_existing: external_exports.array(external_exports.string().max(200)).max(20).optional(),
+  /**
+   * Decision 123: the suite failed on the fix only in tests that had failed the same way on its run
+   * on the base commit (decision 87) or that an earlier fix job of the repository saw fail the same
+   * way on its base run (decision 95; `reruns.grounds`), in files the change does not touch, and those
+   * tests passed on every one of `runs` runs on their own: `passed` is true, and the fix is E2 at most.
+   */
+  reruns: TestRerunsSchema.optional().catch(void 0),
   /** Why it did not run, or why its result is accepted with a caveat. */
   reason: external_exports.string().max(1e3).optional(),
   /** Decision 117: the steps the job ran before the suite's install. */
@@ -134520,6 +134555,15 @@ function claimReferenceInput(value) {
   const text2 = value.trim();
   return text2.length > 0 && text2.length <= CLAIM_REFERENCE_MAX_CHARS ? text2 : null;
 }
+var OPEN_CAUSES_MAX = 5;
+var OPEN_CAUSE_MAX_CHARS = 300;
+function openCausesInput(value) {
+  const items = typeof value === "string" ? [value] : value;
+  if (!Array.isArray(items) || items.some((item) => typeof item !== "string")) return void 0;
+  const texts = items.map((item) => item.trim()).filter((item) => item.length > 0);
+  if (typeof value === "string" && texts.length === 0) return void 0;
+  return texts.slice(0, OPEN_CAUSES_MAX).map((item) => item.slice(0, OPEN_CAUSE_MAX_CHARS));
+}
 function claimTextInput(value) {
   return typeof value === "string" ? clipClaimText(value) : value;
 }
@@ -134586,6 +134630,16 @@ var DiagnosisSchema = external_exports.object({
    */
   claims: external_exports.array(DiagnosisClaimSchema).max(DIAGNOSIS_CLAIMS_MAX).optional().describe(
     `Triage: each statement the reply makes to the customer that depends on the code or the history (a cause, a setting or switch, whether a change lasts, the version that has a fix, a place of the product the reply names), at most ${DIAGNOSIS_CLAIMS_MAX}, each with its reference. A claim without a reference is not verified.`
+  ),
+  /**
+   * Round 123 (`NEEDS_INFO_RULE`): the causes the triage leaves open, the ones the reply's questions
+   * tell apart. An empty list says none is open: the reply then asks the customer nothing, and the
+   * builtin agent's check of the draft holds it to that (adapters `builtin/reply-questions.ts`).
+   * Absent (results of older runners, agents that send none): not said, and nothing is checked. Kept
+   * in the job's result, not in the stored diagnosis the team reads.
+   */
+  open_causes: external_exports.preprocess(openCausesInput, external_exports.array(external_exports.string().min(1).max(OPEN_CAUSE_MAX_CHARS)).max(OPEN_CAUSES_MAX).optional()).describe(
+    `Triage: the causes still open, one short sentence each, at most ${OPEN_CAUSES_MAX}: what can still lead to what the customer sees (a path in the code, or a condition outside it) that the code, the history, the logs and the attachments did not rule out, when the customer's answer would change the step the reply gives or the change to make. Empty when none is open: a condition outside the code that set off a defect the code shows is not one when the step and the change are the same whatever it was. The reply asks the customer only what tells these apart, and nothing when the list is empty.`
   )
 });
 var REPOSITORY_FULL_NAME = /^[A-Za-z0-9_.-]{1,100}\/[A-Za-z0-9_.-]{1,100}$/;
@@ -135276,7 +135330,8 @@ var LOOPBACK_TOOLS = {
   },
   loopback_submit_diagnosis: {
     // Decision 99: the triage's method again, where the agent reads it as it submits; decision 102: the claims.
-    description: `Submits the diagnosis: category (usage, config, docs, bug, feature_request, unknown), root cause in markdown, file:line references, confidence 0-1, a public_summary for the customer without code or file names, and pattern_ids: the ids of the shared-memory patterns that helped and were checked in the code (empty when none was used). When the job lists the repositories of the product and the cause is in another one of them, repository: its full_name; the ticket then moves there and its triage runs again on that code. When the current code already does what the customer asks for and the customer runs an older release, fixed_in_version (the first release tag that has it) and fixed_in_commit (the commit that changed it). In a triage, claims: each statement of the reply that depends on the code or the history, with its file:line, commit or tag, or null when not verified. In a triage: ${TRIAGE_METHOD_RULE} A triage diagnosis whose references are missing, only tests, or lines that were not read comes back with what to check, at most twice.`,
+    // Round 123: the causes the triage leaves open, which decide whether the reply may ask anything.
+    description: `Submits the diagnosis: category (usage, config, docs, bug, feature_request, unknown), root cause in markdown, file:line references, confidence 0-1, a public_summary for the customer without code or file names, and pattern_ids: the ids of the shared-memory patterns that helped and were checked in the code (empty when none was used). When the job lists the repositories of the product and the cause is in another one of them, repository: its full_name; the ticket then moves there and its triage runs again on that code. When the current code already does what the customer asks for and the customer runs an older release, fixed_in_version (the first release tag that has it) and fixed_in_commit (the commit that changed it). In a triage, claims: each statement of the reply that depends on the code or the history, with its file:line, commit or tag, or null when not verified; and open_causes: the causes still open, those the reply's questions tell apart, empty when none is. In a triage: ${TRIAGE_METHOD_RULE} A triage diagnosis whose references are missing, only tests, or lines that were not read comes back with what to check, at most twice.`,
     input: SubmitDiagnosisInput,
     output: SubmitDiagnosisOutput
   },
@@ -135284,7 +135339,8 @@ var LOOPBACK_TOOLS = {
     // Decision 110: a place of the product the draft names was verified by a claim of the diagnosis.
     // Decision 112: a command or label exactly as the product defines it; the sign-off is added at finalize.
     // Decision 116 (A): a statement that the product has no such thing only after a search of its whole code.
-    description: "Submits the draft reply to the customer (markdown, in the language of the ticket, no internal jargon). With kind needs_info the draft asks the customer for the information that is missing instead of answering. Write a command, menu item or button of the product exactly as the product defines it, and do not sign the draft: its sign-off is added. A draft says that the product has no setting, switch, option, command or way for something, cannot turn it off, or that only one thing does it, only when a search of the product's whole code found none; in a triage, as a claim of the diagnosis. In a triage, the draft names a file, log, screen, command, setting or environment variable of the product, also one the customer named, only as a claim of the diagnosis verified it in the code; it leaves out any other.",
+    // Round 123: no question to the customer when the diagnosis leaves no cause open.
+    description: "Submits the draft reply to the customer (markdown, in the language of the ticket, no internal jargon). With kind needs_info the draft asks the customer for the information that is missing instead of answering; when the diagnosis lists no cause still open (open_causes empty), the draft asks the customer nothing. Write a command, menu item or button of the product exactly as the product defines it, and do not sign the draft: its sign-off is added. A draft says that the product has no setting, switch, option, command or way for something, cannot turn it off, or that only one thing does it, only when a search of the product's whole code found none; in a triage, as a claim of the diagnosis. In a triage, the draft names a file, log, screen, command, setting or environment variable of the product, also one the customer named, only as a claim of the diagnosis verified it in the code; it leaves out any other.",
     input: SubmitDraftInput,
     output: SubmitDraftOutput
   },
@@ -138003,7 +138059,13 @@ var ReleaseDetailSchema = ReleaseItemSchema.extend({
    * Workflows of the repository started by a GitHub Release (`on: release`) that did not run for
    * this release: the GitHub Release is turned off for the workspace (paths, empty when none).
    */
-  release_workflows_skipped: external_exports.array(external_exports.string()).default([])
+  release_workflows_skipped: external_exports.array(external_exports.string()).default([]),
+  /**
+   * Workflows the team starts by hand for a release: nothing of the release starts them (a
+   * `workflow_dispatch` with a version, or an `on: release` workflow the repository's own GitHub
+   * Release does not start). Named, never dispatched (decision 122).
+   */
+  manual_workflows: external_exports.array(external_exports.object({ path: external_exports.string(), name: external_exports.string() })).default([])
 });
 var ReleaseVersionInputSchema = external_exports.string().trim().min(1).max(RELEASE_VERSION_MAX).refine(isPrefixedVersionTag, "Use a version such as v2.4.1, web@2.4.1 or 2026.10.01");
 var ApproveReleaseBodySchema = external_exports.object({
@@ -141553,7 +141615,7 @@ function resolveRelativeImport(fromFile2, specifier, exists4) {
   const ext = posix.extname(base);
   if (ext) {
     candidates.push(base);
-    for (const alt2 of TS_FOR_JS[ext] ?? []) candidates.push(base.slice(0, -ext.length) + alt2);
+    for (const alt3 of TS_FOR_JS[ext] ?? []) candidates.push(base.slice(0, -ext.length) + alt3);
   }
   for (const e7 of RESOLVE_EXTENSIONS) candidates.push(base + e7);
   for (const e7 of RESOLVE_EXTENSIONS) candidates.push(`${base}/index${e7}`);
@@ -142880,15 +142942,15 @@ var TEST_PANS = /* @__PURE__ */ new Set([
 ]);
 function luhn(digits) {
   let sum2 = 0;
-  let alt2 = false;
+  let alt3 = false;
   for (let k6 = digits.length - 1; k6 >= 0; k6--) {
     let v = digits.charCodeAt(k6) - 48;
-    if (alt2) {
+    if (alt3) {
       v *= 2;
       if (v > 9) v -= 9;
     }
     sum2 += v;
-    alt2 = !alt2;
+    alt3 = !alt3;
   }
   return sum2 % 10 === 0;
 }
@@ -143148,8 +143210,8 @@ function splitLine(line, maxBytes) {
       end2 += cp2 > 65535 ? 2 : 1;
     }
     if (end2 < line.length) {
-      const blank = Math.max(line.lastIndexOf(" ", end2 - 1), line.lastIndexOf("	", end2 - 1));
-      if (blank >= start + (end2 - start) / 2) end2 = blank + 1;
+      const blank2 = Math.max(line.lastIndexOf(" ", end2 - 1), line.lastIndexOf("	", end2 - 1));
+      if (blank2 >= start + (end2 - start) / 2) end2 = blank2 + 1;
     }
     out.push({ offset: start, text: line.slice(start, end2) });
     start = end2;
@@ -154960,9 +155022,9 @@ function clean(value, opts, keepEnd = false) {
   return keepEnd ? `\u2026${line.slice(line.length - TOOL_DETAIL_MAX + 1)}` : `${line.slice(0, TOOL_DETAIL_MAX - 1)}\u2026`;
 }
 function relative5(path6, root6) {
-  const posix15 = path6.replace(/\\/g, "/");
+  const posix16 = path6.replace(/\\/g, "/");
   const base = root6?.replace(/\\/g, "/").replace(/\/+$/, "");
-  return base && posix15.startsWith(`${base}/`) ? posix15.slice(base.length + 1) : posix15;
+  return base && posix16.startsWith(`${base}/`) ? posix16.slice(base.length + 1) : posix16;
 }
 function baseName(name) {
   const trimmed = name.trim();
@@ -155136,14 +155198,14 @@ function awkInPlace(args) {
   return (scripted ? operands : operands.slice(1)).filter((operand) => !ASSIGNMENT.test(operand));
 }
 function shellStep(tokens2, before, depth) {
-  const words3 = [];
+  const words4 = [];
   const parts = [];
   const writes = [];
   let stdinScript = false;
   for (let k6 = 0; k6 < tokens2.length; k6++) {
     const token = tokens2[k6];
     if (token.kind === "word") {
-      words3.push(token);
+      words4.push(token);
       parts.push(token);
       continue;
     }
@@ -155161,18 +155223,18 @@ function shellStep(tokens2, before, depth) {
     } else if (target) parts.push(`${token.text} ${target.raw}`);
   }
   let p3 = 0;
-  while (p3 < words3.length && (ASSIGNMENT.test(words3[p3].raw) || PREFIXES.has(baseProgram(words3[p3].text)))) p3++;
-  const assignments = new Map(words3.slice(0, p3).flatMap((word3) => {
+  while (p3 < words4.length && (ASSIGNMENT.test(words4[p3].raw) || PREFIXES.has(baseProgram(words4[p3].text)))) p3++;
+  const assignments = new Map(words4.slice(0, p3).flatMap((word3) => {
     const name = ASSIGNMENT.exec(word3.raw)?.[1];
     return name ? [[word3, `${name}=\u2026`]] : [];
   }));
   const shown2 = parts.map((part) => typeof part === "string" ? part : assignments.get(part) ?? part.raw.split("\n")[0]).join(" ");
-  const word2 = words3[p3];
+  const word2 = words4[p3];
   const program = word2 ? word2.substitution ? "$(\u2026)" : baseProgram(word2.text) : [...assignments.values()].join(" ");
-  const args = words3.slice(p3 + 1).map((w) => w.text);
+  const args = words4.slice(p3 + 1).map((w) => w.text);
   const step = { before, shown: shown2, program };
   if (writes.length > 0) step.writes = `${program} ${writes.join(" ")}`.trim();
-  if (words3.some((w) => w.substitution)) return { ...step, opaque: true };
+  if (words4.some((w) => w.substitution)) return { ...step, opaque: true };
   if (SHELLS.has(program)) {
     const flag = args.findIndex((arg) => SHELL_COMMAND_FLAG.test(arg));
     const script = flag === -1 ? void 0 : args[flag + 1];
@@ -155656,8 +155718,8 @@ var TOOLING_FILE = new RegExp(
   ].join("|")})$`
 );
 function isRepositoryTooling(path6) {
-  const posix15 = path6.replace(/\\/g, "/");
-  return TOOLING_DIRECTORY.test(posix15) || TOOLING_FILE.test(posix15);
+  const posix16 = path6.replace(/\\/g, "/");
+  return TOOLING_DIRECTORY.test(posix16) || TOOLING_FILE.test(posix16);
 }
 function productFile(path6) {
   return !isTestReference(path6) && !isProseFile(path6) && !isLockFile(path6) && !isSecretFile(path6) && !isRepositoryTooling(path6);
@@ -155878,21 +155940,21 @@ async function productVocabulary(repoPath, opts = {}) {
     );
     if (grep.exitCode !== 0 && grep.exitCode !== 1) return null;
     const registry3 = registryOf(repoPath, grep.exitCode === 0 ? grep.stdout : "", manifests);
-    const words3 = /* @__PURE__ */ new Set();
+    const words4 = /* @__PURE__ */ new Set();
     const places = /* @__PURE__ */ new Set();
     for (const program of programs.keys()) {
       if (isProductWord(program)) {
-        words3.add(program);
+        words4.add(program);
         places.add(program);
       }
     }
     const brand = opts.brandName?.trim();
-    if (brand && BRAND_WORD.test(brand) && !OTHER_PROGRAMS.has(brand.toLowerCase()) && !GENERIC_WORDS.has(brand.toLowerCase())) words3.add(brand.toLowerCase());
+    if (brand && BRAND_WORD.test(brand) && !OTHER_PROGRAMS.has(brand.toLowerCase()) && !GENERIC_WORDS.has(brand.toLowerCase())) words4.add(brand.toLowerCase());
     for (const entry2 of palette) {
       const category = entry2.category?.toLowerCase();
       if (category && isProductWord(category)) places.add(category);
     }
-    return { programs, words: words3, places, registry: registry3, palette };
+    return { programs, words: words4, places, registry: registry3, palette };
   } catch {
     return null;
   }
@@ -155971,10 +156033,10 @@ function commandOf(tokens2, vocabulary) {
   if (!raw) return null;
   const program = (raw.split(/[\\/]/).at(-1) ?? "").replace(/\.(?:exe|cmd)$/i, "").replace(/(?<=.)@[\w.^~-]*$/, "");
   if (!vocabulary.programs.has(program)) return null;
-  const words3 = [];
-  for (let j6 = i7 + 1; j6 < tokens2.length && words3.length < 2 && SUBCOMMAND_WORD.test(tokens2[j6]); j6++) words3.push(tokens2[j6]);
-  if (words3.length === 0) return null;
-  return { program, words: words3, text: [raw, ...words3].join(" ") };
+  const words4 = [];
+  for (let j6 = i7 + 1; j6 < tokens2.length && words4.length < 2 && SUBCOMMAND_WORD.test(tokens2[j6]); j6++) words4.push(tokens2[j6]);
+  if (words4.length === 0) return null;
+  return { program, words: words4, text: [raw, ...words4].join(" ") };
 }
 function withoutPrompt(line) {
   return line.replace(PROMPT_PREFIX, "");
@@ -155988,8 +156050,8 @@ function exactText(text2) {
 function sameText(text2) {
   return exactText(text2).toLowerCase().replace(/_/g, "-");
 }
-function matchingForms(words3, vocabulary, written3) {
-  const target = [...words3].sort().join(" ");
+function matchingForms(words4, vocabulary, written3) {
+  const target = [...words4].sort().join(" ");
   if (!target) return [];
   const forms = [];
   const add = (text2, at, same) => {
@@ -156741,8 +156803,8 @@ var SearchLog = class {
     }
   }
   /** Whether a search of the run reached one of `words`. */
-  backs(words3) {
-    return words3.length > 0 && this.kept.some((searched) => words3.some((subject) => wordsMeet(searched, subject)));
+  backs(words4) {
+    return words4.length > 0 && this.kept.some((searched) => words4.some((subject) => wordsMeet(searched, subject)));
   }
   get words() {
     return this.kept;
@@ -156757,14 +156819,14 @@ function checkNegatives(input2) {
   const unbacked = [];
   const held = [];
   for (const statement of statements) {
-    const words3 = subjectWords(statement.text, input2.productWords);
-    if (input2.searches.backs(words3)) continue;
+    const words4 = subjectWords(statement.text, input2.productWords);
+    if (input2.searches.backs(words4)) continue;
     if (input2.claims === void 0) {
       held.push(statement);
       continue;
     }
     const backed = input2.claims.some(
-      (claim2) => words3.length === 0 || claim2.words.length === 0 || claim2.language !== statement.language || claim2.words.some((cw) => words3.some((w) => wordsOverlap(cw, w)))
+      (claim2) => words4.length === 0 || claim2.words.length === 0 || claim2.language !== statement.language || claim2.words.some((cw) => words4.some((w) => wordsOverlap(cw, w)))
     );
     if (!backed) unbacked.push(statement);
   }
@@ -156788,7 +156850,7 @@ var NEGATIVES_ADVICE = "For each one, search the product's whole code for the wo
 function negativesChecklist(unbacked, opts = {}) {
   const header = opts.after === "names" ? `It also says that the product has no setting, switch, option, command or way for something, that it cannot be turned off, or that only one thing does it, and no search of the product's whole code for that thing backs it:` : opts.setAside ? `The draft submitted before this diagnosis was set aside: these sentences ${SAYS}, and neither a search of the product's whole code for that thing nor a claim of this diagnosis backs them ${ONCE}:` : `The draft was not submitted: these sentences ${SAYS}, and no search of the product's whole code for that thing backs them ${ONCE}:`;
   const lines = [header, ...quotedLines(unbacked.map((statement) => statement.text)), NEGATIVES_ADVICE];
-  if (opts.setAside && opts.after !== "names") lines.push("Then submit the draft again: the run needs it.");
+  if (opts.setAside && opts.after !== "names" && opts.endLine !== false) lines.push("Then submit the draft again: the run needs it.");
   return lines.join("\n");
 }
 var FIX_LINES_MAX = 10;
@@ -156858,13 +156920,13 @@ var RepoPaths = class {
     }
     const rel = relative7(this.root, real3);
     if (escapes(rel)) throw new PathRefused(`${path6} points outside the repository`);
-    const posix15 = toPosix(rel) || ".";
-    const first = posix15.split("/")[0]?.toLowerCase() ?? "";
-    if (READ_DENIED_ROOTS.has(first) || posix15.split("/").some((s3) => s3.toLowerCase() === ".git")) {
+    const posix16 = toPosix(rel) || ".";
+    const first = posix16.split("/")[0]?.toLowerCase() ?? "";
+    if (READ_DENIED_ROOTS.has(first) || posix16.split("/").some((s3) => s3.toLowerCase() === ".git")) {
       throw new PathRefused(`${path6} is inside git's internal directory, which this tool does not read: use git_diff`);
     }
-    if (isSecretFile(posix15) || isSecretFile(toPosix(relative7(this.root, candidate)))) throw secretRefused(path6);
-    return { abs: real3, rel: posix15 };
+    if (isSecretFile(posix16) || isSecretFile(toPosix(relative7(this.root, candidate)))) throw secretRefused(path6);
+    return { abs: real3, rel: posix16 };
   }
   /** A file path the agent may create or overwrite. */
   resolveWritable(path6) {
@@ -156895,16 +156957,16 @@ var RepoPaths = class {
     }
     const rel = relative7(this.root, target);
     if (escapes(rel) || rel === "") throw new PathRefused(`${path6} is outside the repository`);
-    const posix15 = toPosix(rel);
-    const segments = posix15.split("/").map((s3) => s3.toLowerCase());
+    const posix16 = toPosix(rel);
+    const segments = posix16.split("/").map((s3) => s3.toLowerCase());
     if (WRITE_DENIED_ROOTS.has(segments[0] ?? "") || segments.includes(".git")) {
-      throw new PathRefused(`${posix15}: files under .git/, .github/ and .vexp/ cannot be changed by the agent`);
+      throw new PathRefused(`${posix16}: files under .git/, .github/ and .vexp/ cannot be changed by the agent`);
     }
     if (segments.length === 1 && WRITE_DENIED_FILES.has(segments[0] ?? "")) {
-      throw new PathRefused(`${posix15} is the repository's configuration and cannot be changed by the agent`);
+      throw new PathRefused(`${posix16} is the repository's configuration and cannot be changed by the agent`);
     }
-    if (isSecretFile(posix15)) throw secretRefused(path6);
-    return { abs: target, rel: posix15 };
+    if (isSecretFile(posix16)) throw secretRefused(path6);
+    return { abs: target, rel: posix16 };
   }
 };
 function secretRefused(path6) {
@@ -156999,6 +157061,9 @@ var EvidenceLedger = class {
   negativesReturned = false;
   acceptedNegatives;
   draftNegatives;
+  /** Round 123: what the last checked draft asked the customer, and whether a return was for its questions. */
+  draftQuestions;
+  questionsReturned = false;
   /** Decision 116 (A), M6: the answer to an accepted diagnosis asked for a search (once a run). */
   unsearchedNoted = false;
   /** Decision 111: web searches that answered, distinct pages read, and every page a search returned or the run read (normalized). */
@@ -157339,12 +157404,20 @@ var EvidenceLedger = class {
   }
   /**
    * A reply draft was sent back or set aside, in the one budget of decisions 110 and 116 (A); `parts`
-   * says what for (decision 110's names, decision 116's negative sentences).
+   * says what for (decision 110's names, decision 116's negative sentences, round 123's questions).
    */
   returnedDraft(parts = { names: true, negatives: false }) {
     this.draftReturns++;
     this.namesReturned ||= parts.names;
     this.negativesReturned ||= parts.negatives;
+    this.questionsReturned ||= parts.questions === true;
+  }
+  /**
+   * Round 123: what the last reply draft checked asks the customer (`asked`), and how much of it while
+   * the accepted diagnosis left no cause open (`unneeded`).
+   */
+  questionsChecked(counts) {
+    this.draftQuestions = { asked: counts.asked, unneeded: counts.unneeded };
   }
   /** Decision 116 (A): the counts of the negative sentences of the last reply draft checked. */
   negativesChecked(counts) {
@@ -157400,6 +157473,14 @@ var EvidenceLedger = class {
           unbacked: this.draftNegatives?.unbacked ?? 0,
           returned: this.negativesReturned,
           ...this.unsearchedNoted ? { noted: true } : {}
+        }
+      } : {},
+      // Round 123: also when the draft asks nothing after a return (the corrected runs).
+      ...this.draftQuestions?.asked || this.questionsReturned ? {
+        questions: {
+          asked: this.draftQuestions?.asked ?? 0,
+          unneeded: this.draftQuestions?.unneeded ?? 0,
+          returned: this.questionsReturned
         }
       } : {}
     };
@@ -159237,7 +159318,9 @@ function builtinToolNotes(input2) {
       // its commands and labels too, also in plain words, and those the product's code does not have.
       "- loopback_submit_draft checks each place of the product that the draft names (a command or a label too, also one in plain words) against the lines of the product's code this run has seen and the lines its claims cite (the ticket, the tests and the docs do not count): a draft that names one this run has not verified, one the product's code does not have, or a description written like one of its commands comes back once, with the list.",
       // Decision 116 (A): the draft's negative sentences, in the same list and budget (builtin/negative-claims.ts).
-      "- loopback_submit_draft also sends back once, in the same list, a sentence that says the product has no setting, switch, option, command or way for something, cannot turn it off, or that only one thing does it, unless a search_code of the whole repository (one word alone: no path, no glob, not case-sensitive) for a word of that thing's name ran before it, or a read claim of the accepted diagnosis that names that thing says it."
+      "- loopback_submit_draft also sends back once, in the same list, a sentence that says the product has no setting, switch, option, command or way for something, cannot turn it off, or that only one thing does it, unless a search_code of the whole repository (one word alone: no path, no glob, not case-sensitive) for a word of that thing's name ran before it, or a read claim of the accepted diagnosis that names that thing says it.",
+      // Round 123: what the draft asks the customer while the diagnosis leaves no cause open (builtin/reply-questions.ts).
+      "- loopback_submit_draft also sends back once, in the same list, a draft that asks the customer a question, or asks them to tell or send something, when the accepted diagnosis gives open_causes empty: with no cause open the reply asks nothing."
     );
   }
   return lines.join("\n");
@@ -159250,7 +159333,7 @@ function builtinReminder(kind, progress) {
     return "You have not closed the job yet. If the fix is ready and the tests pass, call loopback_report_fix; otherwise call loopback_escalate with the reason.";
   }
   if (kind === "triage" && progress?.diagnosis && !progress.draft && progress.draftExpected) {
-    return progress.category === "bug" ? "You have submitted the diagnosis but not the draft for the customer. Now submit with loopback_submit_draft the interim draft (what was found, the fix is being prepared, and your questions if any), in the customer's language, or call loopback_escalate with the reason." : "You have submitted the diagnosis but not the draft for the customer. Now submit the draft with loopback_submit_draft, in the customer's language (kind needs_info if you lack information that only the customer can give), or call loopback_escalate with the reason.";
+    return progress.category === "bug" ? "You have submitted the diagnosis but not the draft for the customer. Now submit with loopback_submit_draft the interim draft (what was found, the fix is being prepared, and only when the diagnosis lists causes still open the questions that tell them apart), in the customer's language, or call loopback_escalate with the reason." : "You have submitted the diagnosis but not the draft for the customer. Now submit the draft with loopback_submit_draft, in the customer's language (kind needs_info if you lack information that only the customer can give), or call loopback_escalate with the reason.";
   }
   return "You have not closed the job yet. Submit the diagnosis with loopback_submit_diagnosis (and the draft with loopback_submit_draft), or call loopback_escalate with the reason.";
 }
@@ -159265,7 +159348,7 @@ function builtinWrapUp(kind, progress) {
   if (kind === "triage") {
     const limit3 = "The limit of turns, time or spend of this run is near: do not start new searches.";
     if (progress?.diagnosis && !progress.draft && progress.draftExpected) {
-      const what = progress.category === "bug" ? "the interim draft (what was found, the fix is being prepared, and your questions if any) with loopback_submit_draft, in the customer's language" : "the draft for the customer with loopback_submit_draft, in the customer's language (kind needs_info if you lack information that only the customer can give)";
+      const what = progress.category === "bug" ? "the interim draft (what was found, the fix is being prepared, and only when the diagnosis lists causes still open the questions that tell them apart) with loopback_submit_draft, in the customer's language" : "the draft for the customer with loopback_submit_draft, in the customer's language (kind needs_info if you lack information that only the customer can give)";
       return `${limit3} You have already submitted the diagnosis: now submit ${what}, or call loopback_escalate with the reason.`;
     }
     const draft = progress?.draftExpected === false ? "" : " and the draft for the customer, in the customer's language, with loopback_submit_draft";
@@ -160516,7 +160599,7 @@ function makeBetaResource(client) {
   return resource;
 }
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/internal/tslib.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/internal/tslib.mjs
 function __classPrivateFieldSet3(receiver, state3, value, kind, f8) {
   if (kind === "m")
     throw new TypeError("Private method is not writable");
@@ -160534,7 +160617,7 @@ function __classPrivateFieldGet5(receiver, state3, kind, f8) {
   return kind === "m" ? f8 : kind === "a" ? f8.call(receiver) : f8 ? f8.value : state3.get(receiver);
 }
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/internal/utils/uuid.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/internal/utils/uuid.mjs
 var uuid43 = function() {
   const { crypto: crypto6 } = globalThis;
   if (crypto6?.randomUUID) {
@@ -160546,7 +160629,7 @@ var uuid43 = function() {
   return "10000000-1000-4000-8000-100000000000".replace(/[018]/g, (c6) => (+c6 ^ randomByte() & 15 >> +c6 / 4).toString(16));
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/internal/errors.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/internal/errors.mjs
 function isAbortError3(err) {
   return typeof err === "object" && err !== null && // Spec-compliant fetch implementations
   ("name" in err && err.name === "AbortError" || // Expo fetch
@@ -160578,7 +160661,7 @@ var castToError4 = (err) => {
   return new Error(err);
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/core/error.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/core/error.mjs
 var OpenAIError = class extends Error {
 };
 var APIError2 = class _APIError extends OpenAIError {
@@ -160712,7 +160795,7 @@ var SubjectTokenProviderError = class extends OpenAIError {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/internal/utils/values.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/internal/utils/values.mjs
 var startsWithSchemeRegexp2 = /^[a-z][a-z0-9+.-]*:/i;
 var isAbsoluteURL2 = (url2) => {
   return startsWithSchemeRegexp2.test(url2);
@@ -160755,7 +160838,7 @@ var safeJSON4 = (text2) => {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/internal/utils/sleep.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/internal/utils/sleep.mjs
 var sleep4 = (ms, ...signals) => new Promise((resolve16, reject) => {
   const activeSignals = [...new Set(signals.filter((signal) => signal != null))];
   let timeout;
@@ -160805,7 +160888,7 @@ var sleep4 = (ms, ...signals) => new Promise((resolve16, reject) => {
   }
 });
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/internal/utils/abort.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/internal/utils/abort.mjs
 var weakGlobals = globalThis;
 var finalizer = (
   // oxlint-disable-next-line anti-slop/no-runtime-typeof -- Weak references and finalizers are optional host capabilities, so probe them before constructing either.
@@ -160878,7 +160961,7 @@ function addRequestAbortListener(signal, abort, requestSignal) {
   return cleanup;
 }
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/internal/shims.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/internal/shims.mjs
 function getDefaultFetch2() {
   if (typeof fetch !== "undefined") {
     return fetch;
@@ -160950,7 +161033,7 @@ async function CancelReadableStream2(stream2) {
   await cancelPromise;
 }
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/internal/utils/bytes.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/internal/utils/bytes.mjs
 var encodeUTF8_2;
 function encodeUTF82(str) {
   let encoder2;
@@ -160962,7 +161045,7 @@ function decodeUTF82(bytes) {
   return (decodeUTF8_2 ?? (decoder = new globalThis.TextDecoder(), decodeUTF8_2 = decoder.decode.bind(decoder)))(bytes);
 }
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/internal/decoders/line.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/internal/decoders/line.mjs
 var _LineDecoder_instances;
 var _LineDecoder_buffer2;
 var _LineDecoder_start;
@@ -161123,7 +161206,7 @@ function lineEndingLength(buffer, index) {
   return 0;
 }
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/internal/utils/log.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/internal/utils/log.mjs
 var levelNumbers3 = {
   off: 0,
   error: 200,
@@ -161256,7 +161339,7 @@ var formatRequestDetails2 = (details) => {
   return details;
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/core/streaming.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/core/streaming.mjs
 var _Stream_instances;
 var _Stream_client2;
 var _Stream_isTeeBranch;
@@ -161843,7 +161926,7 @@ function partition3(str, delimiter8) {
   return [str, "", ""];
 }
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/internal/parse.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/internal/parse.mjs
 async function defaultParseResponse2(client, props) {
   const { response, requestLogID, retryOfRequestLogID, startTime } = props;
   let jsonBodyLength;
@@ -161911,10 +161994,10 @@ function addRequestID(value, response) {
   });
 }
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/version.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/version.mjs
 var VERSION2 = "7.25.0";
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/internal/detect-platform.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/internal/detect-platform.mjs
 var isRunningInBrowser2 = () => {
   return (
     // @ts-ignore
@@ -162048,7 +162131,7 @@ var getPlatformHeaders2 = () => {
   return _platformHeaders2 ?? (_platformHeaders2 = getPlatformProperties2());
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/internal/request-options.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/internal/request-options.mjs
 var jsonRequestBodyObservers = /* @__PURE__ */ new WeakMap();
 function observeJSONRequestBody(body, observer) {
   let observers = jsonRequestBodyObservers.get(body);
@@ -162097,7 +162180,7 @@ var FallbackEncoder2 = ({ headers, body }) => {
   };
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/internal/qs/formats.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/internal/qs/formats.mjs
 var default_format2 = "RFC3986";
 var default_formatter2 = String;
 var formatters2 = {
@@ -162106,7 +162189,7 @@ var formatters2 = {
 };
 var RFC17382 = "RFC1738";
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/internal/qs/utils.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/internal/qs/utils.mjs
 var cachedHas;
 var has2 = (obj2, key) => {
   const resolvedHas = cachedHas ?? Object.hasOwn ?? Function.prototype.call.bind(Object.prototype.hasOwnProperty);
@@ -162193,7 +162276,7 @@ function maybe_map2(val, fn) {
   return fn(val);
 }
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/internal/qs/stringify.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/internal/qs/stringify.mjs
 var array_prefix_generators2 = {
   brackets(prefix) {
     return String(prefix) + "[]";
@@ -162486,12 +162569,12 @@ function stringify2(object3, opts = {}) {
   return joined.length > 0 ? prefix + joined : "";
 }
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/internal/utils/query.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/internal/utils/query.mjs
 function stringifyQuery2(query) {
   return stringify2(query, { arrayFormat: "brackets" });
 }
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/internal/data-residency.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/internal/data-residency.mjs
 var endpoints = /* @__PURE__ */ new Map([
   ["global", "https://api.openai.com/v1"],
   ["us", "https://us.api.openai.com/v1"],
@@ -162512,7 +162595,7 @@ function resolveDataResidency(options) {
   return endpoint;
 }
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/core/api-promise.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/core/api-promise.mjs
 var _APIPromise_client2;
 var APIPromise2 = class _APIPromise extends Promise {
   constructor(client, responsePromise, parseResponse2 = defaultParseResponse2) {
@@ -162575,7 +162658,7 @@ var APIPromise2 = class _APIPromise extends Promise {
 };
 _APIPromise_client2 = /* @__PURE__ */ new WeakMap();
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/core/pagination.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/core/pagination.mjs
 var _AbstractPage_client2;
 var AbstractPage2 = class {
   constructor(client, response, body, options) {
@@ -162766,7 +162849,7 @@ var TokenPage = class extends AbstractPage2 {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/auth/workload-identity-auth.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/auth/workload-identity-auth.mjs
 var SUBJECT_TOKEN_TYPES = {
   jwt: "urn:ietf:params:oauth:token-type:jwt",
   id: "urn:ietf:params:oauth:token-type:id_token"
@@ -162978,7 +163061,7 @@ var WorkloadIdentityAuth = class _WorkloadIdentityAuth {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/internal/auth/x509-api-origin.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/internal/auth/x509-api-origin.mjs
 var X509_API_BASE_URL = "https://mtls.api.openai.com/v1";
 function assertX509APIOrigin(value) {
   let target;
@@ -162998,7 +163081,7 @@ function assertX509APIOrigin(value) {
   return target;
 }
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/internal/headers.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/internal/headers.mjs
 var brand_privateNullableHeaders4 = /* @__PURE__ */ Symbol("brand.privateNullableHeaders");
 var httpTokenHeaderName = /^[!#$%&'*+\-.^_`|~0-9A-Za-z]+$/;
 function* iterateHeaders4(headers) {
@@ -163064,7 +163147,7 @@ var buildHeaders4 = (newHeaders) => {
   return { [brand_privateNullableHeaders4]: true, values: targetHeaders, nulls: nullHeaders };
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/internal/auth/x509-transport-state-browser.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/internal/auth/x509-transport-state-browser.mjs
 var x509_transport_state_browser_exports = {};
 __export(x509_transport_state_browser_exports, {
   findRegisteredX509Transport: () => findRegisteredX509Transport,
@@ -163099,7 +163182,7 @@ var findX509OAuthError = WeakMap.prototype.get.bind(approvedX509OAuthErrors);
 var rememberX509Credential = WeakMap.prototype.set.bind(approvedX509Credentials);
 var findX509Credential = WeakMap.prototype.get.bind(approvedX509Credentials);
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/internal/auth/x509-transport-state.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/internal/auth/x509-transport-state.mjs
 var nodeState = __toESM(require_x509_transport_state(), 1);
 var state2 = typeof nodeState.findRegisteredX509Transport === "function" ? nodeState : x509_transport_state_browser_exports;
 var {
@@ -163117,7 +163200,7 @@ var {
   findX509Credential: findX509Credential2
 } = state2;
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/internal/auth/x509-transport-registry.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/internal/auth/x509-transport-registry.mjs
 function resolveX509Transport(value) {
   if (!value || typeof value !== "object") {
     throw new OpenAIError("X.509 workload identity requires an approved X.509 transport capability.");
@@ -163129,7 +163212,7 @@ function resolveX509Transport(value) {
   return registered;
 }
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/internal/auth/x509-workload-identity-auth.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/internal/auth/x509-workload-identity-auth.mjs
 var _X509WorkloadIdentityAuth_instances;
 var _a5;
 var _X509WorkloadIdentityAuth_identityProviderId;
@@ -163838,7 +163921,7 @@ _a5 = X509WorkloadIdentityAuth, _X509WorkloadIdentityAuth_identityProviderId = /
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/internal/auth/x509-credential-options.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/internal/auth/x509-credential-options.mjs
 function normalizeX509CredentialOptions(options) {
   const { credential } = options;
   if (credential === void 0) {
@@ -163938,7 +164021,7 @@ function prepareX509ClientClone(inherited, overrides, credential, currentlyX509)
   return { credential: nextCredential, provider: prepareProviderClone(inherited, overrides) };
 }
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/internal/uploads.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/internal/uploads.mjs
 var brand_privateStreamingFile = /* @__PURE__ */ Symbol("brand.privateStreamingFile");
 function toStreamingFile(data, name, options) {
   if (typeof name !== "string" || !name) {
@@ -164280,7 +164363,7 @@ var addFormValue2 = async (form, key, value, options) => {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/internal/to-file.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/internal/to-file.mjs
 var isBlobLike2 = (value) => value != null && typeof value === "object" && typeof value.size === "number" && typeof value.type === "string" && typeof value.text === "function" && typeof value.slice === "function" && typeof value.arrayBuffer === "function";
 var isFileLike2 = (value) => value != null && typeof value === "object" && typeof value.name === "string" && typeof value.lastModified === "number" && isBlobLike2(value);
 var isResponseLike2 = (value) => value != null && typeof value === "object" && typeof value.url === "string" && typeof value.blob === "function";
@@ -164344,14 +164427,14 @@ function propsForError2(value) {
   return `; props: [${props.map((p3) => `"${p3}"`).join(", ")}]`;
 }
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/core/resource.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/core/resource.mjs
 var APIResource2 = class {
   constructor(client) {
     this._client = client;
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/internal/utils/path.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/internal/utils/path.mjs
 function encodeURIPath3(str) {
   return str.replace(/[^A-Za-z0-9\-._~!$&'()*+,;=:@]+/g, encodeURIComponent);
 }
@@ -164413,7 +164496,7 @@ ${underline}`);
 };
 var path5 = /* @__PURE__ */ createPathTagFunction3(encodeURIPath3);
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/chat/completions/messages.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/chat/completions/messages.mjs
 function resolveResourceRequestOptions(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -164474,7 +164557,7 @@ var Messages3 = class extends APIResource2 {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/lib/parser.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/lib/parser.mjs
 function isChatCompletionFunctionTool(tool) {
   return tool !== void 0 && "function" in tool && tool.function !== void 0;
 }
@@ -164596,11 +164679,11 @@ function validateInputTools(tools) {
   }
 }
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/lib/chatCompletionUtils.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/lib/chatCompletionUtils.mjs
 var isAssistantMessage = (message2) => message2?.role === "assistant";
 var isToolMessage = (message2) => message2?.role === "tool";
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/lib/EventStream.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/lib/EventStream.mjs
 var _EventStream_instances;
 var _EventStream_connectedPromise;
 var _EventStream_resolveConnectedPromise;
@@ -166082,12 +166165,12 @@ _EventStream_connectedPromise = /* @__PURE__ */ new WeakMap(), _EventStream_reso
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/lib/RunnableFunction.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/lib/RunnableFunction.mjs
 function isRunnableFunctionWithParse(fn) {
   return typeof fn.parse === "function";
 }
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/lib/AbstractChatCompletionRunner.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/lib/AbstractChatCompletionRunner.mjs
 var _AbstractChatCompletionRunner_instances;
 var _a6;
 var _AbstractChatCompletionRunner_completionArrivedBeforeAbort;
@@ -166520,7 +166603,7 @@ _a6 = AbstractChatCompletionRunner, _AbstractChatCompletionRunner_completionArri
   return JSON.stringify(rawContent);
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/lib/ChatCompletionRunner.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/lib/ChatCompletionRunner.mjs
 var ChatCompletionRunner = class _ChatCompletionRunner extends AbstractChatCompletionRunner {
   /** Starts a non-streaming tool loop and returns its event-driven conversation runner. */
   static runTools(client, params, options) {
@@ -166544,7 +166627,7 @@ var ChatCompletionRunner = class _ChatCompletionRunner extends AbstractChatCompl
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/_vendor/partial-json-parser/parser.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/_vendor/partial-json-parser/parser.mjs
 var STR = 1;
 var NUM = 2;
 var ARR = 4;
@@ -166769,7 +166852,7 @@ var _parseJSON = (jsonString, allow) => {
 };
 var partialParse2 = (input2) => parseJSON(input2, Allow.ALL ^ Allow.NUM);
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/lib/ChatCompletionStream.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/lib/ChatCompletionStream.mjs
 var _ChatCompletionStream_instances;
 var _ChatCompletionStream_params;
 var _ChatCompletionStream_rejectsUnfinishedTurns;
@@ -168313,7 +168396,7 @@ function assertNever2(_x) {
   return _x;
 }
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/lib/ChatCompletionStreamingRunner.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/lib/ChatCompletionStreamingRunner.mjs
 var ChatCompletionStreamingRunner = class _ChatCompletionStreamingRunner extends ChatCompletionStream {
   /** Restores a serialized tool run, including intermediate completions and tool-result messages. */
   static fromReadableStream(stream2) {
@@ -168368,7 +168451,7 @@ var ChatCompletionStreamingRunner = class _ChatCompletionStreamingRunner extends
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/chat/completions/completions.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/chat/completions/completions.mjs
 function resolveResourceRequestOptions2(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -168507,7 +168590,7 @@ var Completions2 = class extends APIResource2 {
 };
 Completions2.Messages = Messages3;
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/chat/chat.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/chat/chat.mjs
 var Chat2 = class extends APIResource2 {
   constructor() {
     super(...arguments);
@@ -168516,7 +168599,7 @@ var Chat2 = class extends APIResource2 {
 };
 Chat2.Completions = Completions2;
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/admin/organization/admin-api-keys.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/admin/organization/admin-api-keys.mjs
 function resolveResourceRequestOptions3(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -168629,7 +168712,7 @@ var AdminAPIKeys = class extends APIResource2 {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/admin/organization/audit-logs.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/admin/organization/audit-logs.mjs
 function resolveResourceRequestOptions4(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -168701,7 +168784,7 @@ var AuditLogs = class extends APIResource2 {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/admin/organization/certificates.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/admin/organization/certificates.mjs
 function resolveResourceRequestOptions5(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -168879,7 +168962,7 @@ var Certificates2 = class extends APIResource2 {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/admin/organization/data-retention.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/admin/organization/data-retention.mjs
 function resolveResourceRequestOptions6(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -168919,7 +169002,7 @@ var DataRetention = class extends APIResource2 {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/admin/organization/external-storage.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/admin/organization/external-storage.mjs
 function resolveResourceRequestOptions7(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -169057,7 +169140,7 @@ var ExternalStorage = class extends APIResource2 {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/admin/organization/invites.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/admin/organization/invites.mjs
 function resolveResourceRequestOptions8(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -169172,7 +169255,7 @@ var Invites3 = class extends APIResource2 {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/admin/organization/roles.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/admin/organization/roles.mjs
 function resolveResourceRequestOptions9(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -169300,7 +169383,7 @@ var Roles = class extends APIResource2 {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/admin/organization/spend-alerts.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/admin/organization/spend-alerts.mjs
 function resolveResourceRequestOptions10(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -169446,7 +169529,7 @@ var SpendAlerts = class extends APIResource2 {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/admin/organization/spend-limit.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/admin/organization/spend-limit.mjs
 function resolveResourceRequestOptions11(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -169503,7 +169586,7 @@ var SpendLimit = class extends APIResource2 {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/admin/organization/usage.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/admin/organization/usage.mjs
 function resolveResourceRequestOptions12(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -169708,7 +169791,7 @@ var Usage = class extends APIResource2 {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/admin/organization/groups/roles.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/admin/organization/groups/roles.mjs
 function resolveResourceRequestOptions13(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -169826,7 +169909,7 @@ var Roles2 = class extends APIResource2 {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/admin/organization/groups/users.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/admin/organization/groups/users.mjs
 function resolveResourceRequestOptions14(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -169944,7 +170027,7 @@ var Users4 = class extends APIResource2 {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/admin/organization/groups/groups.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/admin/organization/groups/groups.mjs
 function resolveResourceRequestOptions15(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -170080,7 +170163,7 @@ var Groups = class extends APIResource2 {
 Groups.Users = Users4;
 Groups.Roles = Roles2;
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/admin/organization/projects/api-keys.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/admin/organization/projects/api-keys.mjs
 function resolveResourceRequestOptions16(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -170182,7 +170265,7 @@ var APIKeys3 = class extends APIResource2 {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/admin/organization/projects/certificates.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/admin/organization/projects/certificates.mjs
 function resolveResourceRequestOptions17(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -170290,7 +170373,7 @@ var Certificates3 = class extends APIResource2 {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/admin/organization/projects/data-retention.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/admin/organization/projects/data-retention.mjs
 function resolveResourceRequestOptions18(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -170333,7 +170416,7 @@ var DataRetention2 = class extends APIResource2 {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/admin/organization/projects/hosted-tool-permissions.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/admin/organization/projects/hosted-tool-permissions.mjs
 function resolveResourceRequestOptions19(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -170375,7 +170458,7 @@ var HostedToolPermissions = class extends APIResource2 {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/admin/organization/projects/model-permissions.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/admin/organization/projects/model-permissions.mjs
 function resolveResourceRequestOptions20(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -170435,7 +170518,7 @@ var ModelPermissions = class extends APIResource2 {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/admin/organization/projects/rate-limits.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/admin/organization/projects/rate-limits.mjs
 function resolveResourceRequestOptions21(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -170516,7 +170599,7 @@ var RateLimits5 = class extends APIResource2 {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/admin/organization/projects/roles.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/admin/organization/projects/roles.mjs
 function resolveResourceRequestOptions22(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -170654,7 +170737,7 @@ var Roles3 = class extends APIResource2 {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/admin/organization/projects/spend-alerts.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/admin/organization/projects/spend-alerts.mjs
 function resolveResourceRequestOptions23(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -170809,7 +170892,7 @@ var SpendAlerts2 = class extends APIResource2 {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/admin/organization/projects/spend-limit.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/admin/organization/projects/spend-limit.mjs
 function resolveResourceRequestOptions24(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -170873,7 +170956,7 @@ var SpendLimit2 = class extends APIResource2 {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/admin/organization/projects/groups/roles.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/admin/organization/projects/groups/roles.mjs
 function resolveResourceRequestOptions25(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -170960,7 +171043,7 @@ var Roles4 = class extends APIResource2 {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/admin/organization/projects/groups/groups.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/admin/organization/projects/groups/groups.mjs
 function resolveResourceRequestOptions26(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -171084,7 +171167,7 @@ var Groups2 = class extends APIResource2 {
 };
 Groups2.Roles = Roles4;
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/admin/organization/projects/service-accounts/api-keys.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/admin/organization/projects/service-accounts/api-keys.mjs
 function resolveResourceRequestOptions27(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -171111,7 +171194,7 @@ var APIKeys4 = class extends APIResource2 {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/admin/organization/projects/service-accounts/service-accounts.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/admin/organization/projects/service-accounts/service-accounts.mjs
 function resolveResourceRequestOptions28(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -171258,7 +171341,7 @@ var ServiceAccounts5 = class extends APIResource2 {
 };
 ServiceAccounts5.APIKeys = APIKeys4;
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/admin/organization/projects/users/roles.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/admin/organization/projects/users/roles.mjs
 function resolveResourceRequestOptions29(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -171345,7 +171428,7 @@ var Roles5 = class extends APIResource2 {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/admin/organization/projects/users/users.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/admin/organization/projects/users/users.mjs
 function resolveResourceRequestOptions30(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -171492,7 +171575,7 @@ var Users5 = class extends APIResource2 {
 };
 Users5.Roles = Roles5;
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/admin/organization/projects/projects.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/admin/organization/projects/projects.mjs
 function resolveResourceRequestOptions31(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -171652,7 +171735,7 @@ Projects2.SpendLimit = SpendLimit2;
 Projects2.SpendAlerts = SpendAlerts2;
 Projects2.Certificates = Certificates3;
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/admin/organization/users/roles.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/admin/organization/users/roles.mjs
 function resolveResourceRequestOptions32(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -171770,7 +171853,7 @@ var Roles6 = class extends APIResource2 {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/admin/organization/users/users.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/admin/organization/users/users.mjs
 function resolveResourceRequestOptions33(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -171883,7 +171966,7 @@ var Users6 = class extends APIResource2 {
 };
 Users6.Roles = Roles6;
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/admin/organization/organization.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/admin/organization/organization.mjs
 var Organization3 = class extends APIResource2 {
   constructor() {
     super(...arguments);
@@ -171916,7 +171999,7 @@ Organization3.SpendAlerts = SpendAlerts;
 Organization3.Certificates = Certificates2;
 Organization3.Projects = Projects2;
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/admin/admin.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/admin/admin.mjs
 var Admin = class extends APIResource2 {
   constructor() {
     super(...arguments);
@@ -171925,7 +172008,7 @@ var Admin = class extends APIResource2 {
 };
 Admin.Organization = Organization3;
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/audio/speech.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/audio/speech.mjs
 function resolveResourceRequestOptions34(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -171958,7 +172041,7 @@ var Speech = class extends APIResource2 {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/audio/transcriptions.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/audio/transcriptions.mjs
 function resolveResourceRequestOptions35(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -171974,7 +172057,7 @@ var Transcriptions = class extends APIResource2 {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/audio/translations.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/audio/translations.mjs
 function resolveResourceRequestOptions36(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -171984,7 +172067,7 @@ var Translations = class extends APIResource2 {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/audio/audio.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/audio/audio.mjs
 var Audio = class extends APIResource2 {
   constructor() {
     super(...arguments);
@@ -171997,7 +172080,7 @@ Audio.Transcriptions = Transcriptions;
 Audio.Translations = Translations;
 Audio.Speech = Speech;
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/batches.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/batches.mjs
 function resolveResourceRequestOptions37(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -172082,7 +172165,7 @@ var Batches3 = class extends APIResource2 {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/beta/assistants.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/beta/assistants.mjs
 function resolveResourceRequestOptions38(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -172194,7 +172277,7 @@ var Assistants = class extends APIResource2 {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/beta/realtime/sessions.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/beta/realtime/sessions.mjs
 var Sessions2 = class extends APIResource2 {
   /**
    * Create an ephemeral API token for use in client-side applications with the
@@ -172221,7 +172304,7 @@ var Sessions2 = class extends APIResource2 {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/beta/realtime/transcription-sessions.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/beta/realtime/transcription-sessions.mjs
 var TranscriptionSessions = class extends APIResource2 {
   /**
    * Create an ephemeral API token for use in client-side applications with the
@@ -172248,7 +172331,7 @@ var TranscriptionSessions = class extends APIResource2 {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/beta/realtime/realtime.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/beta/realtime/realtime.mjs
 var Realtime = class extends APIResource2 {
   constructor() {
     super(...arguments);
@@ -172259,7 +172342,7 @@ var Realtime = class extends APIResource2 {
 Realtime.Sessions = Sessions2;
 Realtime.TranscriptionSessions = TranscriptionSessions;
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/beta/agents/environments/files.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/beta/agents/environments/files.mjs
 function resolveResourceRequestOptions39(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -172315,7 +172398,7 @@ var Files3 = class extends APIResource2 {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/beta/agents/environments/templates.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/beta/agents/environments/templates.mjs
 function resolveResourceRequestOptions40(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -172457,7 +172540,7 @@ var Templates = class extends APIResource2 {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/beta/agents/environments/environments.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/beta/agents/environments/environments.mjs
 function resolveResourceRequestOptions41(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -172491,7 +172574,7 @@ var Environments2 = class extends APIResource2 {
 Environments2.Files = Files3;
 Environments2.Templates = Templates;
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/lib/agents/turn-state.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/lib/agents/turn-state.mjs
 var _TurnState_turnID;
 var _TurnState_turnEnded;
 var _TurnState_eventIDs;
@@ -172543,7 +172626,7 @@ var TurnState = class {
 };
 _TurnState_turnID = /* @__PURE__ */ new WeakMap(), _TurnState_turnEnded = /* @__PURE__ */ new WeakMap(), _TurnState_eventIDs = /* @__PURE__ */ new WeakMap(), _TurnState_calls = /* @__PURE__ */ new WeakMap();
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/lib/agents/agent-session-stream.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/lib/agents/agent-session-stream.mjs
 var _AgentSessionStream_instances;
 var _AgentSessionStream_consumed;
 var _AgentSessionStream_stream;
@@ -172783,7 +172866,7 @@ _AgentSessionStream_iterate = async function* _AgentSessionStream_iterate2() {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/beta/agents/sessions/artifacts.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/beta/agents/sessions/artifacts.mjs
 function resolveResourceRequestOptions42(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -172917,7 +173000,7 @@ var Artifacts2 = class extends APIResource2 {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/beta/agents/sessions/events.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/beta/agents/sessions/events.mjs
 function resolveResourceRequestOptions43(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -172994,7 +173077,7 @@ var Events3 = class extends APIResource2 {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/beta/agents/sessions/items.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/beta/agents/sessions/items.mjs
 function resolveResourceRequestOptions44(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -173056,7 +173139,7 @@ var Items = class extends APIResource2 {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/beta/agents/sessions/turns.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/beta/agents/sessions/turns.mjs
 function resolveResourceRequestOptions45(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -173140,7 +173223,7 @@ var Turns = class extends APIResource2 {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/beta/agents/sessions/subagents/items.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/beta/agents/sessions/subagents/items.mjs
 function resolveResourceRequestOptions46(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -173171,7 +173254,7 @@ var Items2 = class extends APIResource2 {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/beta/agents/sessions/subagents/turns/items.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/beta/agents/sessions/subagents/turns/items.mjs
 function resolveResourceRequestOptions47(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -173202,7 +173285,7 @@ var Items3 = class extends APIResource2 {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/beta/agents/sessions/subagents/turns/turns.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/beta/agents/sessions/subagents/turns/turns.mjs
 function resolveResourceRequestOptions48(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -173262,7 +173345,7 @@ var Turns2 = class extends APIResource2 {
 };
 Turns2.Items = Items3;
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/beta/agents/sessions/subagents/subagents.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/beta/agents/sessions/subagents/subagents.mjs
 function resolveResourceRequestOptions49(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -173352,7 +173435,7 @@ var Subagents = class extends APIResource2 {
 Subagents.Items = Items2;
 Subagents.Turns = Turns2;
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/beta/agents/sessions/sessions.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/beta/agents/sessions/sessions.mjs
 function resolveResourceRequestOptions50(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -173496,7 +173579,7 @@ Sessions3.Items = Items;
 Sessions3.Events = Events3;
 Sessions3.Turns = Turns;
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/beta/agents/vaults/credentials.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/beta/agents/vaults/credentials.mjs
 function resolveResourceRequestOptions51(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -173651,7 +173734,7 @@ var Credentials2 = class extends APIResource2 {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/beta/agents/vaults/vaults.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/beta/agents/vaults/vaults.mjs
 function resolveResourceRequestOptions52(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -173771,7 +173854,7 @@ var Vaults2 = class extends APIResource2 {
 };
 Vaults2.Credentials = Credentials2;
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/beta/agents/agents.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/beta/agents/agents.mjs
 function resolveResourceRequestOptions53(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -173912,7 +173995,7 @@ Agents2.Environments = Environments2;
 Agents2.Vaults = Vaults2;
 Agents2.Sessions = Sessions3;
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/beta/chatkit/sessions.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/beta/chatkit/sessions.mjs
 function resolveResourceRequestOptions54(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -173957,7 +174040,7 @@ var Sessions4 = class extends APIResource2 {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/beta/chatkit/threads.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/beta/chatkit/threads.mjs
 function resolveResourceRequestOptions55(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -174066,7 +174149,7 @@ var Threads2 = class extends APIResource2 {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/beta/chatkit/chatkit.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/beta/chatkit/chatkit.mjs
 var ChatKit = class extends APIResource2 {
   constructor() {
     super(...arguments);
@@ -174077,7 +174160,7 @@ var ChatKit = class extends APIResource2 {
 ChatKit.Sessions = Sessions4;
 ChatKit.Threads = Threads2;
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/beta/responses/input-items.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/beta/responses/input-items.mjs
 function resolveResourceRequestOptions56(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -174143,7 +174226,7 @@ var InputItems = class extends APIResource2 {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/beta/responses/input-tokens.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/beta/responses/input-tokens.mjs
 function resolveResourceRequestOptions57(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -174174,7 +174257,7 @@ var InputTokens = class extends APIResource2 {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/beta/responses/responses.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/beta/responses/responses.mjs
 function resolveResourceRequestOptions58(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -174336,7 +174419,7 @@ var Responses = class extends APIResource2 {
 Responses.InputItems = InputItems;
 Responses.InputTokens = InputTokens;
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/beta/threads/messages.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/beta/threads/messages.mjs
 function resolveResourceRequestOptions59(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -174451,7 +174534,7 @@ var Messages4 = class extends APIResource2 {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/beta/threads/runs/steps.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/beta/threads/runs/steps.mjs
 function resolveResourceRequestOptions60(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -174486,7 +174569,7 @@ var Steps = class extends APIResource2 {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/internal/utils/base64.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/internal/utils/base64.mjs
 var fromBase645 = (str) => {
   if (typeof globalThis.Buffer !== "undefined") {
     const buf2 = globalThis.Buffer.from(str, "base64");
@@ -174520,7 +174603,7 @@ var toFloat32Array = (base64Str) => {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/internal/utils/env.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/internal/utils/env.mjs
 var readEnv4 = (env2) => {
   try {
     if (typeof globalThis.process !== "undefined") {
@@ -174535,7 +174618,7 @@ var readEnv4 = (env2) => {
   return void 0;
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/internal/assistant-stream-delta.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/internal/assistant-stream-delta.mjs
 var MAX_ASSISTANT_STREAM_ARRAY_GROWTH = 1024;
 var MAX_EXTERNALLY_MUTABLE_ASSISTANT_STREAM_ARRAY_LENGTH = 65536;
 function getAssistantStreamDiagnosticProperty(property) {
@@ -174818,7 +174901,7 @@ function createAssistantStreamArrayDeltaCommit(accumulator, delta, kind, cacheAr
   return () => commitAssistantStreamArrayProjection(projection);
 }
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/lib/AssistantStream.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/lib/AssistantStream.mjs
 var _AssistantStream_instances;
 var _AssistantStream_runStepSnapshots;
 var _AssistantStream_runStepIDOwners;
@@ -175512,7 +175595,7 @@ function assertNever3(_x) {
   return _x;
 }
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/lib/polling.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/lib/polling.mjs
 function sleepUntilAborted(milliseconds, signal) {
   return new Promise((resolve16, reject) => {
     let timer;
@@ -175617,7 +175700,7 @@ async function pollWithResponse(retrieve, intermediateStatuses, terminalStatuses
   }
 }
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/lib/assistant-run-polling.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/lib/assistant-run-polling.mjs
 function pollAssistantRun(resource, runID, params, options) {
   return pollWithResponse((headers) => resource.retrieve(runID, params, {
     ...options,
@@ -175625,7 +175708,7 @@ function pollAssistantRun(resource, runID, params, options) {
   }), ["queued", "in_progress", "cancelling"], ["requires_action", "incomplete", "cancelled", "completed", "failed", "expired"], options);
 }
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/beta/threads/runs/runs.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/beta/threads/runs/runs.mjs
 function resolveResourceRequestOptions61(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -175803,7 +175886,7 @@ var Runs = class extends APIResource2 {
 };
 Runs.Steps = Steps;
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/beta/threads/threads.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/beta/threads/threads.mjs
 function resolveResourceRequestOptions62(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -175892,7 +175975,7 @@ var Threads3 = class extends APIResource2 {
 Threads3.Runs = Runs;
 Threads3.Messages = Messages4;
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/beta/beta.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/beta/beta.mjs
 var Beta2 = class extends APIResource2 {
   constructor() {
     super(...arguments);
@@ -175911,7 +175994,7 @@ Beta2.ChatKit = ChatKit;
 Beta2.Assistants = Assistants;
 Beta2.Threads = Threads3;
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/completions.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/completions.mjs
 function resolveResourceRequestOptions63(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -175926,7 +176009,7 @@ var Completions3 = class extends APIResource2 {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/containers/files/content.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/containers/files/content.mjs
 function resolveResourceRequestOptions64(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -175945,7 +176028,7 @@ var Content = class extends APIResource2 {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/containers/files/files.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/containers/files/files.mjs
 function resolveResourceRequestOptions65(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -176038,7 +176121,7 @@ var Files4 = class extends APIResource2 {
 };
 Files4.Content = Content;
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/containers/containers.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/containers/containers.mjs
 function resolveResourceRequestOptions66(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -176130,7 +176213,7 @@ var Containers = class extends APIResource2 {
 };
 Containers.Files = Files4;
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/content-provenance-checks.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/content-provenance-checks.mjs
 function resolveResourceRequestOptions67(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -176151,7 +176234,7 @@ var ContentProvenanceChecks = class extends APIResource2 {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/conversations/items.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/conversations/items.mjs
 function resolveResourceRequestOptions68(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -176242,7 +176325,7 @@ var Items4 = class extends APIResource2 {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/conversations/conversations.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/conversations/conversations.mjs
 function resolveResourceRequestOptions69(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -176286,7 +176369,7 @@ var Conversations = class extends APIResource2 {
 };
 Conversations.Items = Items4;
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/lib/embeddings.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/lib/embeddings.mjs
 function createEmbedding(client, body, options) {
   const hasUserProvidedEncodingFormat = !!body.encoding_format;
   const encodingFormat = hasUserProvidedEncodingFormat ? body.encoding_format : "base64";
@@ -176326,14 +176409,14 @@ function createEmbedding(client, body, options) {
   });
 }
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/embeddings.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/embeddings.mjs
 var Embeddings = class extends APIResource2 {
   create(body, options) {
     return createEmbedding(this._client, body, options);
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/evals/runs/output-items.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/evals/runs/output-items.mjs
 function resolveResourceRequestOptions70(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -176358,7 +176441,7 @@ var OutputItems = class extends APIResource2 {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/evals/runs/runs.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/evals/runs/runs.mjs
 function resolveResourceRequestOptions71(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -176457,7 +176540,7 @@ var Runs2 = class extends APIResource2 {
 };
 Runs2.OutputItems = OutputItems;
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/evals/evals.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/evals/evals.mjs
 function resolveResourceRequestOptions72(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -176560,7 +176643,7 @@ var Evals = class extends APIResource2 {
 };
 Evals.Runs = Runs2;
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/lib/file-processing.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/lib/file-processing.mjs
 async function waitForFileProcessing(resource, id, pollInterval, maxWait) {
   const terminalStates = /* @__PURE__ */ new Set(["processed", "error", "deleted"]);
   const start = performance.now();
@@ -176577,7 +176660,7 @@ async function waitForFileProcessing(resource, id, pollInterval, maxWait) {
   return file2;
 }
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/files.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/files.mjs
 function resolveResourceRequestOptions73(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -176699,11 +176782,11 @@ var Files5 = class extends APIResource2 {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/fine-tuning/methods.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/fine-tuning/methods.mjs
 var Methods = class extends APIResource2 {
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/fine-tuning/alpha/graders.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/fine-tuning/alpha/graders.mjs
 function resolveResourceRequestOptions74(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -176758,7 +176841,7 @@ var Graders = class extends APIResource2 {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/fine-tuning/alpha/alpha.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/fine-tuning/alpha/alpha.mjs
 var Alpha = class extends APIResource2 {
   constructor() {
     super(...arguments);
@@ -176767,7 +176850,7 @@ var Alpha = class extends APIResource2 {
 };
 Alpha.Graders = Graders;
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/fine-tuning/checkpoints/permissions.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/fine-tuning/checkpoints/permissions.mjs
 function resolveResourceRequestOptions75(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -176893,7 +176976,7 @@ var Permissions2 = class extends APIResource2 {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/fine-tuning/checkpoints/checkpoints.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/fine-tuning/checkpoints/checkpoints.mjs
 var Checkpoints = class extends APIResource2 {
   constructor() {
     super(...arguments);
@@ -176902,7 +176985,7 @@ var Checkpoints = class extends APIResource2 {
 };
 Checkpoints.Permissions = Permissions2;
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/fine-tuning/jobs/checkpoints.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/fine-tuning/jobs/checkpoints.mjs
 function resolveResourceRequestOptions76(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -176963,7 +177046,7 @@ var Checkpoints2 = class extends APIResource2 {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/fine-tuning/jobs/jobs.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/fine-tuning/jobs/jobs.mjs
 function resolveResourceRequestOptions77(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -177120,7 +177203,7 @@ var Jobs = class extends APIResource2 {
 };
 Jobs.Checkpoints = Checkpoints2;
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/fine-tuning/fine-tuning.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/fine-tuning/fine-tuning.mjs
 var FineTuning = class extends APIResource2 {
   constructor() {
     super(...arguments);
@@ -177135,11 +177218,11 @@ FineTuning.Jobs = Jobs;
 FineTuning.Checkpoints = Checkpoints;
 FineTuning.Alpha = Alpha;
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/graders/grader-models.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/graders/grader-models.mjs
 var GraderModels = class extends APIResource2 {
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/graders/graders.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/graders/graders.mjs
 var Graders2 = class extends APIResource2 {
   constructor() {
     super(...arguments);
@@ -177148,7 +177231,7 @@ var Graders2 = class extends APIResource2 {
 };
 Graders2.GraderModels = GraderModels;
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/images.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/images.mjs
 function resolveResourceRequestOptions78(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -177185,7 +177268,7 @@ var Images = class extends APIResource2 {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/live/sessions.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/live/sessions.mjs
 function resolveResourceRequestOptions79(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -177305,15 +177388,15 @@ var Sessions5 = class extends APIResource2 {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/live/forks/forks.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/live/forks/forks.mjs
 var Forks = class extends APIResource2 {
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/live/sideband/sideband.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/live/sideband/sideband.mjs
 var Sideband = class extends APIResource2 {
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/live/live.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/live/live.mjs
 function resolveResourceRequestOptions80(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -177348,7 +177431,7 @@ Live.Sideband = Sideband;
 Live.Forks = Forks;
 Live.Sessions = Sessions5;
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/models.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/models.mjs
 function resolveResourceRequestOptions81(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -177376,7 +177459,7 @@ var Models3 = class extends APIResource2 {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/moderations.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/moderations.mjs
 function resolveResourceRequestOptions82(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -177395,7 +177478,7 @@ var Moderations = class extends APIResource2 {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/internal/multipart-encoding.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/internal/multipart-encoding.mjs
 async function encodedMultipartFormRequestOptions(options, client, encodings, rawBodyField = null) {
   if (options.body === null || typeof options.body !== "object" || Array.isArray(options.body)) {
     throw new TypeError("Multipart request body must be an object");
@@ -177437,7 +177520,7 @@ async function encodedMultipartFormRequestOptions(options, client, encodings, ra
   };
 }
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/realtime/calls.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/realtime/calls.mjs
 function resolveResourceRequestOptions83(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -177535,7 +177618,7 @@ var Calls = class extends APIResource2 {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/realtime/client-secrets.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/realtime/client-secrets.mjs
 function resolveResourceRequestOptions84(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -177572,7 +177655,7 @@ var ClientSecrets = class extends APIResource2 {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/realtime/translations/client-secrets.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/realtime/translations/client-secrets.mjs
 function resolveResourceRequestOptions85(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -177606,7 +177689,7 @@ var ClientSecrets2 = class extends APIResource2 {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/realtime/translations/translations.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/realtime/translations/translations.mjs
 var Translations2 = class extends APIResource2 {
   constructor() {
     super(...arguments);
@@ -177615,7 +177698,7 @@ var Translations2 = class extends APIResource2 {
 };
 Translations2.ClientSecrets = ClientSecrets2;
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/realtime/realtime.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/realtime/realtime.mjs
 var Realtime2 = class extends APIResource2 {
   constructor() {
     super(...arguments);
@@ -177628,7 +177711,7 @@ Realtime2.ClientSecrets = ClientSecrets;
 Realtime2.Calls = Calls;
 Realtime2.Translations = Translations2;
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/lib/ResponsesParser.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/lib/ResponsesParser.mjs
 function maybeParseResponse(response, params) {
   if (!params || !hasAutoParseableInput2(params)) {
     const parsed = {
@@ -177760,7 +177843,7 @@ function addOutputText(rsp) {
   rsp.output_text = texts.join("");
 }
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/internal/responses/output-text-index.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/internal/responses/output-text-index.mjs
 var OutputTextIndex = class {
   constructor() {
     this.capacity = 1;
@@ -177827,7 +177910,7 @@ var OutputTextIndex = class {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/internal/responses/canonical-output-text.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/internal/responses/canonical-output-text.mjs
 function createCanonicalResponseContext() {
   return {
     canonicalSnapshot: void 0,
@@ -177943,7 +178026,7 @@ function updateOutputText(context, snapshot, outputIndex, previousText, nextText
   snapshot.output_text = snapshot.output_text.slice(0, offset) + nextText + snapshot.output_text.slice(offset + previousText.length);
 }
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/internal/responses/response-accumulator.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/internal/responses/response-accumulator.mjs
 var responseOutputIdentityIndexes = /* @__PURE__ */ new WeakMap();
 function validateArrayIndex(collection, index, kind, allowAppend = false) {
   if (!Array.isArray(collection) || !Number.isSafeInteger(index) || index < 0 || index > collection.length || (index === collection.length ? !allowAppend || index in collection : !hasOwn5(collection, index))) {
@@ -178878,7 +178961,7 @@ function accumulateResponseWithContext(event, snapshot, context, rejectInvalidSh
   return assertNever4(dispatchEvent);
 }
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/lib/responses/ResponseStream.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/lib/responses/ResponseStream.mjs
 var _ResponseStream_instances;
 var _ResponseStream_params;
 var _ResponseStream_currentResponseSnapshot;
@@ -179060,7 +179143,7 @@ function finalizeResponse(snapshot, params) {
   return maybeParseResponse(snapshot, params);
 }
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/responses/input-items.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/responses/input-items.mjs
 function resolveResourceRequestOptions86(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -179121,7 +179204,7 @@ var InputItems2 = class extends APIResource2 {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/responses/input-tokens.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/responses/input-tokens.mjs
 function resolveResourceRequestOptions87(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -179146,7 +179229,7 @@ var InputTokens2 = class extends APIResource2 {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/responses/responses.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/responses/responses.mjs
 function resolveResourceRequestOptions88(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -179296,7 +179379,7 @@ var Responses2 = class extends APIResource2 {
 Responses2.InputItems = InputItems2;
 Responses2.InputTokens = InputTokens2;
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/safety/alerts.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/safety/alerts.mjs
 function resolveResourceRequestOptions89(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -179309,7 +179392,7 @@ var Alerts = class extends APIResource2 {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/safety/cases.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/safety/cases.mjs
 function resolveResourceRequestOptions90(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -179322,7 +179405,7 @@ var Cases = class extends APIResource2 {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/safety/safety.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/safety/safety.mjs
 var Safety = class extends APIResource2 {
   constructor() {
     super(...arguments);
@@ -179333,7 +179416,7 @@ var Safety = class extends APIResource2 {
 Safety.Cases = Cases;
 Safety.Alerts = Alerts;
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/skills/content.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/skills/content.mjs
 function resolveResourceRequestOptions91(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -179351,7 +179434,7 @@ var Content2 = class extends APIResource2 {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/skills/versions/content.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/skills/versions/content.mjs
 function resolveResourceRequestOptions92(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -179370,7 +179453,7 @@ var Content3 = class extends APIResource2 {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/skills/versions/versions.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/skills/versions/versions.mjs
 function resolveResourceRequestOptions93(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -179458,7 +179541,7 @@ var Versions5 = class extends APIResource2 {
 };
 Versions5.Content = Content3;
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/skills/skills.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/skills/skills.mjs
 function resolveResourceRequestOptions94(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -179556,7 +179639,7 @@ var Skills4 = class extends APIResource2 {
 Skills4.Content = Content2;
 Skills4.Versions = Versions5;
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/uploads/parts.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/uploads/parts.mjs
 function resolveResourceRequestOptions95(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -179580,7 +179663,7 @@ var Parts = class extends APIResource2 {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/uploads/uploads.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/uploads/uploads.mjs
 function resolveResourceRequestOptions96(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -179654,7 +179737,7 @@ var Uploads = class extends APIResource2 {
 };
 Uploads.Parts = Parts;
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/lib/vector-store-polling.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/lib/vector-store-polling.mjs
 function pollVectorStoreFile(resource, vectorStoreID, fileID, options) {
   return pollWithResponse((headers) => resource.retrieve(fileID, { vector_store_id: vectorStoreID }, { ...options, headers }), ["in_progress"], ["failed", "cancelled", "completed"], options);
 }
@@ -179662,7 +179745,7 @@ function pollVectorStoreFileBatch(resource, vectorStoreID, batchID, options) {
   return pollWithResponse((headers) => resource.retrieve(batchID, { vector_store_id: vectorStoreID }, { ...options, headers }), ["in_progress"], ["failed", "cancelled", "completed"], options);
 }
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/lib/Util.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/lib/Util.mjs
 var allSettledWithThrow = async (promises3) => {
   const results = await Promise.allSettled(promises3);
   const rejected2 = results.filter((result) => result.status === "rejected");
@@ -179682,7 +179765,7 @@ var allSettledWithThrow = async (promises3) => {
   return values;
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/lib/vector-store-upload.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/lib/vector-store-upload.mjs
 async function uploadAndPollVectorStoreFileBatch(resource, client, vectorStoreId, files, fileIds, options) {
   if (files === null || files === void 0 || files.length === 0) {
     throw new Error("No `files` provided to process. If you've already uploaded files you should use `.createAndPoll()` instead");
@@ -179709,7 +179792,7 @@ async function uploadAndPollVectorStoreFileBatch(resource, client, vectorStoreId
   return await resource.createAndPoll(vectorStoreId, { file_ids: allFileIds }, options);
 }
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/vector-stores/file-batches.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/vector-stores/file-batches.mjs
 function resolveResourceRequestOptions97(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -179786,7 +179869,7 @@ var FileBatches = class extends APIResource2 {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/vector-stores/files.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/vector-stores/files.mjs
 function resolveResourceRequestOptions98(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -179942,7 +180025,7 @@ var Files6 = class extends APIResource2 {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/vector-stores/vector-stores.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/vector-stores/vector-stores.mjs
 function resolveResourceRequestOptions99(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -180066,7 +180149,7 @@ var VectorStores = class extends APIResource2 {
 VectorStores.Files = Files6;
 VectorStores.FileBatches = FileBatches;
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/videos.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/videos.mjs
 function resolveResourceRequestOptions100(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -180207,7 +180290,7 @@ var Videos = class extends APIResource2 {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/lib/webhook-signature.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/lib/webhook-signature.mjs
 var MAX_DIRECT_WEBHOOK_VERIFICATIONS = 32;
 var SHA256_SIGNATURE_LENGTH = 32;
 function webhookSignatureRequiresSigning(signatureHeader) {
@@ -180304,7 +180387,7 @@ async function verifyWebhookSignature(payload2, signatureHeader, timestamp, webh
   throw new InvalidWebhookSignatureError("The given webhook signature does not match the expected signature");
 }
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/webhooks/event-types.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/webhooks/event-types.mjs
 function resolveResourceRequestOptions101(options, buildOptions) {
   return Promise.resolve(options).then(buildOptions);
 }
@@ -180323,7 +180406,7 @@ var EventTypes = class extends APIResource2 {
   }
 };
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/resources/webhooks/webhooks.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/resources/webhooks/webhooks.mjs
 var _Webhooks_instances;
 var _Webhooks_validateSecret;
 var _Webhooks_getRequiredHeader;
@@ -180533,7 +180616,7 @@ _Webhooks_instances = /* @__PURE__ */ new WeakSet(), _Webhooks_validateSecret = 
 };
 Webhooks2.EventTypes = EventTypes;
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/internal/realtime-credentials.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/internal/realtime-credentials.mjs
 async function resolveRealtimeAPIKey(client) {
   let apiKey;
   const isProvider = await client._callApiKey((resolved) => {
@@ -180542,7 +180625,7 @@ async function resolveRealtimeAPIKey(client) {
   return { apiKey: apiKey === void 0 ? client.apiKey : apiKey, isProvider };
 }
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/internal/provider.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/internal/provider.mjs
 var providerDefinitionsKey = /* @__PURE__ */ Symbol.for("openai.node.providerDefinitions.v1");
 var providerGlobal = globalThis;
 var existingProviderDefinitions = providerGlobal[providerDefinitionsKey];
@@ -180558,7 +180641,7 @@ function configureProvider(provider) {
   return definition.configure();
 }
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/client.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/client.mjs
 var _OpenAI_instances;
 var _a7;
 var _OpenAI_encoder;
@@ -181986,10 +182069,10 @@ function isUndiciDispatcherVersionMismatchError(error64) {
   return false;
 }
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/internal/bedrock.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/internal/bedrock.mjs
 var brand_privateBedrockClient = /* @__PURE__ */ Symbol.for("openai.privateBedrockClient");
 
-// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.972.84_@smithy+signature-v4@5.7.4_undici@6.29.0_ws@8.22.0_zod@4.6.5/node_modules/openai/bedrock.mjs
+// ../../node_modules/.pnpm/openai@7.25.0_@aws-sdk+credential-provider-node@3.973.0_@smithy+signature-v4@5.7.6_undici@8.14.1_ws@8.23.2_zod@4.6.5/node_modules/openai/bedrock.mjs
 var _a8;
 _a8 = brand_privateBedrockClient;
 
@@ -183665,9 +183748,9 @@ function replyNames(bodyMd, vocabulary) {
   const plain = prose.replace(SPAN, " ").replace(URL_TEXT, " ");
   for (const quote of plain.matchAll(QUOTE2)) {
     const text2 = (quote.slice(1).find((group5) => group5 !== void 0) ?? "").trim();
-    const words3 = text2.split(/\s+/).filter(Boolean);
-    if (words3.length === 0 || words3.length > MAX_QUOTE_WORDS) continue;
-    const names2 = words3.filter((word2) => nameKey(word2) !== null);
+    const words4 = text2.split(/\s+/).filter(Boolean);
+    if (words4.length === 0 || words4.length > MAX_QUOTE_WORDS) continue;
+    const names2 = words4.filter((word2) => nameKey(word2) !== null);
     if (names2.length) for (const word2 of names2) name(word2);
     else found.push({ text: text2, key: (vocabulary && paletteTitle(text2, vocabulary)) ?? text2, kind: "label" });
   }
@@ -183692,10 +183775,10 @@ function withoutQuotes(body) {
   }).join("\n");
 }
 function paletteTitle(text2, vocabulary) {
-  const quoted3 = PALETTE_QUOTE.exec(text2);
-  if (!quoted3) return null;
-  const category = quoted3[1].trim().toLowerCase();
-  const title = quoted3[2].trim();
+  const quoted4 = PALETTE_QUOTE.exec(text2);
+  if (!quoted4) return null;
+  const category = quoted4[1].trim().toLowerCase();
+  const title = quoted4[2].trim();
   return vocabulary.palette.find((entry2) => entry2.category?.toLowerCase() === category && entry2.title === title)?.title ?? null;
 }
 function proseNames(prose, vocabulary) {
@@ -183715,15 +183798,15 @@ function proseNames(prose, vocabulary) {
       if (command6) found.push({ text: command6.text, key: `${command6.program} ${command6.words.join(" ")}`, kind: "command" });
       continue;
     }
-    const words3 = normalWords(candidate.words.join(" "));
-    if (words3.length >= 2) {
+    const words4 = normalWords(candidate.words.join(" "));
+    if (words4.length >= 2) {
       const as = orderedWords(candidate.words.join(" "));
       const exact = vocabulary.palette.find((entry2) => entry2.title === candidate.words.join(" "));
       const head = exact ? void 0 : vocabulary.registry.find((entry2) => orderedWords(entry2.head) === as);
       const title = exact ?? (head ? void 0 : vocabulary.palette.find((entry2) => orderedWords(entry2.title) === as));
       if (head) found.push({ text: candidate.text, key: head.head, kind: "phrase" });
       else if (title) found.push({ text: candidate.text, key: title.title, kind: "label" });
-      else if (matchingForms(words3, vocabulary, candidate.text).length > 0) found.push({ text: candidate.text, key: words3.join(" "), kind: "phrase" });
+      else if (matchingForms(words4, vocabulary, candidate.text).length > 0) found.push({ text: candidate.text, key: words4.join(" "), kind: "phrase" });
     } else if (candidate.kind === "noun" && candidate.words.length === 1) {
       const head = candidate.words[0].toLowerCase();
       if (vocabulary.registry.some((entry2) => entry2.head === head)) found.push({ text: candidate.text, key: head, kind: "phrase" });
@@ -183754,8 +183837,8 @@ function nameIn(name, line) {
 function commandParts(key) {
   const parts = key.split(" ");
   const program = parts.length > 1 ? parts[0] : null;
-  const words3 = parts.length > 1 ? parts.slice(1) : parts;
-  return { program, words: words3, head: words3[0] };
+  const words4 = parts.length > 1 ? parts.slice(1) : parts;
+  return { program, words: words4, head: words4[0] };
 }
 var PREFIXED = /^([A-Z][A-Z0-9]*)_([A-Z0-9]+(?:_[A-Z0-9]+)*)$/;
 var SETTING_KEY = /^(?:[a-z][a-z0-9]*(?:[_-][a-z0-9]+)+|[a-z][a-z0-9]*(?:[A-Z][a-z0-9]*)+)$/;
@@ -183766,10 +183849,10 @@ function keyWords(key) {
 function keyCase(key) {
   return key.includes("_") ? "snake" : key.includes("-") ? "kebab" : "camel";
 }
-function keyForms(words3, upper = false) {
-  if (words3.length < 2) return [.../* @__PURE__ */ new Set([words3[0], ...upper ? [words3[0].toUpperCase()] : []])];
-  const camel = words3[0] + words3.slice(1).map((part) => part[0].toUpperCase() + part.slice(1)).join("");
-  return [.../* @__PURE__ */ new Set([words3.join("_"), words3.join("-"), camel, ...upper ? [words3.join("_").toUpperCase()] : []])];
+function keyForms(words4, upper = false) {
+  if (words4.length < 2) return [.../* @__PURE__ */ new Set([words4[0], ...upper ? [words4[0].toUpperCase()] : []])];
+  const camel = words4[0] + words4.slice(1).map((part) => part[0].toUpperCase() + part.slice(1)).join("");
+  return [.../* @__PURE__ */ new Set([words4.join("_"), words4.join("-"), camel, ...upper ? [words4.join("_").toUpperCase()] : []])];
 }
 function anyCase(word2) {
   return [...word2].map((char) => /[a-z]/i.test(char) ? `[${char.toLowerCase()}${char.toUpperCase()}]` : char).join("");
@@ -183805,7 +183888,7 @@ function heldIn(search2, lines) {
   const code = search2.parts ? lines.filter((line) => !COMMENT_LINE.test(line.trim())) : [];
   return Boolean(search2.parts?.tests.every((test) => code.some((line) => test(line))));
 }
-function nameSearch(name, owned, words3) {
+function nameSearch(name, owned, words4) {
   if (name.kind === "label") return { patterns: labelLiterals(name.key), holds: (line, comment) => !comment && nameIn(name, line) };
   if (name.kind === "place") return { patterns: placeLiterals(name.key), holds: (line, comment) => !comment && nameIn(name, line) };
   if (name.kind === "phrase") return { patterns: [], holds: () => false };
@@ -183817,7 +183900,7 @@ function nameSearch(name, owned, words3) {
   const whole2 = { patterns: [name.key], holds: (line) => nameIn(name, line) };
   if (!owned.has(name.key)) return whole2;
   const prefixed = PREFIXED.exec(name.key);
-  if (prefixed && words3.has(prefixed[1].toLowerCase())) {
+  if (prefixed && words4.has(prefixed[1].toLowerCase())) {
     const prefix = prefixPart(prefixed[1]);
     const key = declaredKey(keyForms(keyWords(prefixed[2]), true));
     return { ...whole2, parts: { patterns: [...prefix.patterns, ...key.patterns], tests: [prefix.test, key.test] } };
@@ -183927,9 +184010,9 @@ var ENVIRONMENT_KEY = /^[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)*$/;
 var COUNTRY_DOMAIN = /\.(?:(?:co|com)\.)?(?:de|it|fr|es|nl|pt|br|eu|ch|at|be|uk|ie|us|ca|au|mx|ar|lu)$/i;
 function ownedNames(body, names2, vocabulary) {
   const owned = /* @__PURE__ */ new Set();
-  const words3 = [...vocabulary.words];
-  if (words3.length === 0) return owned;
-  const alternatives = words3.map((word2) => word2.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|");
+  const words4 = [...vocabulary.words];
+  if (words4.length === 0) return owned;
+  const alternatives = words4.map((word2) => word2.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|");
   const folder = new RegExp(`(?:^|[^\\w.-])\\.(?:${alternatives})/`, "i");
   const settings = new RegExp(
     `(?:(?:^|[^\\w.-])\\.(?:${alternatives})/(?:[\\w.-]+/)*[\\w.-]+|(?<![\\w.-])(?:${alternatives})(?:[._-][\\w-]+)*)\\.(?:${SETTINGS_EXTENSION})(?![\\w.])`,
@@ -183976,7 +184059,7 @@ function ownedNames(body, names2, vocabulary) {
       for (const key of unit.keys) if (!ENVIRONMENT_KEY.test(key)) owned.add(key);
     }
   }
-  const known = new Set(words3);
+  const known = new Set(words4);
   for (const name of names2) {
     if (name.kind !== "name") continue;
     const segments = name.key.replace(/^\.+/, "").split(/[._/-]/);
@@ -184039,18 +184122,18 @@ async function checkReplyNames(input2) {
   return { named, unseen: named.flatMap((name) => failed.get(name.key) ?? []), held: input2.claims ? [] : labels };
 }
 function judgeCommand(name, vocabulary, held, seen) {
-  const { program, words: words3, head } = commandParts(name.key);
+  const { program, words: words4, head } = commandParts(name.key);
   const own2 = program ? vocabulary.registry.filter((entry2) => entry2.program === program) : [];
   const complete = own2.length > 0 && own2.every((entry2) => entry2.complete);
   const registered = (complete ? own2 : vocabulary.registry).some((entry2) => entry2.head === head);
-  const all = normalWords(words3.join(" "));
+  const all = normalWords(words4.join(" "));
   if (!registered) {
     const forms = matchingForms(all, vocabulary, name.text);
     if (forms.length > 0) return { ...name, why: "inexact", forms };
-    const near = words3.length > 1 ? matchingForms(normalWords(head), vocabulary, name.text) : [];
+    const near = words4.length > 1 ? matchingForms(normalWords(head), vocabulary, name.text) : [];
     if (near.length > 0) return { ...name, why: "inexact", forms: near };
   }
-  if (words3.length === 2 && vocabulary.registry.some((entry2) => compoundHead(entry2.head) && entry2.head !== head && normalWords(entry2.head).join(" ") === all.join(" "))) {
+  if (words4.length === 2 && vocabulary.registry.some((entry2) => compoundHead(entry2.head) && entry2.head !== head && normalWords(entry2.head).join(" ") === all.join(" "))) {
     const forms = matchingForms(all, vocabulary, name.text);
     if (forms.length > 0) return { ...name, why: "inexact", forms };
   }
@@ -184116,6 +184199,201 @@ function replyNamesChecklist(unseen, opts = {}) {
     );
   }
   if (opts.setAside && opts.endLine !== false) lines.push("Then submit the draft again: the run needs it.");
+  return lines.join("\n");
+}
+
+// ../adapters/src/builtin/reply-questions.ts
+var words3 = (text2) => text2.split(/\s*,\s*/).filter(Boolean);
+var QUESTION_LEXICONS = {
+  en: {
+    request: words3(
+      "let us know, let me know, tell us, tell me, send us, send me, share with us, please share, please send, please confirm, please provide, please attach, please paste, please reply, please tell, please check whether, please check if, confirm to us, keep us posted, could you tell us, could you send us, could you share, could you let us know, can you tell us, can you send us, can you let us know, would you tell us, would you let us know, we need to know, we would need to know, we would like to know, it would help us to know, it would help to know"
+    ),
+    lead: words3("please, kindly, just, simply, and, then, also, so, or")
+  },
+  it: {
+    request: words3(
+      "facci sapere, fateci sapere, fammi sapere, fatemi sapere, ci faccia sapere, mi faccia sapere, dicci, diteci, dimmi, ditemi, ci dica, mandaci, mandateci, ci mandi, inviaci, inviateci, ci invii, scrivici, scriveteci, ci scriva, indicaci, indicateci, ci indichi, confermaci, confermateci, ci confermi, allegaci, potresti dirci, potresti mandarci, potresti inviarci, potresti indicarci, puoi dirci, puoi mandarci, potrebbe dirci, potrebbe indicarci, condividi con noi, condividete con noi, tienici aggiornati, teneteci aggiornati, ci tenga aggiornati, ci serve sapere, ci servirebbe sapere, avremmo bisogno di sapere, sarebbe utile sapere, per favore conferma, per favore invia, per favore manda"
+    ),
+    lead: words3("per favore, per cortesia, e, poi, anche, quindi, allora, o, oppure")
+  },
+  es: {
+    request: words3(
+      "dinos, d\xEDganos, d\xEDgannos, dime, ind\xEDcanos, ind\xEDquenos, env\xEDanos, env\xEDenos, m\xE1ndanos, m\xE1ndenos, av\xEDsanos, av\xEDsenos, haznos saber, h\xE1ganos saber, conf\xEDrmanos, conf\xEDrmenos, cu\xE9ntanos, cu\xE9ntenos, comp\xE1rtenos, comparte con nosotros, adj\xFAntanos, mantennos al tanto, mant\xE9nganos al tanto, podr\xEDas decirnos, podr\xEDas enviarnos, puedes decirnos, puedes enviarnos, podr\xEDa indicarnos, necesitamos saber, nos ayudar\xEDa saber"
+    ),
+    lead: words3("por favor, y, luego, tambi\xE9n, entonces, o")
+  },
+  fr: {
+    request: words3(
+      "dites-nous, dis-nous, indiquez-nous, indique-nous, envoyez-nous, envoie-nous, faites-nous savoir, fais-nous savoir, confirmez-nous, confirme-nous, pr\xE9cisez-nous, pr\xE9cise-nous, \xE9crivez-nous, \xE9cris-nous, tenez-nous au courant, tiens-nous au courant, partagez avec nous, partage avec nous, pourriez-vous nous dire, pourriez-vous nous indiquer, pourriez-vous nous envoyer, pouvez-vous nous dire, pouvez-vous nous indiquer, peux-tu nous dire, merci de nous indiquer, merci de nous dire, merci de nous envoyer, merci de confirmer, nous aurions besoin de savoir, il nous faudrait savoir"
+    ),
+    lead: words3("s'il vous pla\xEEt, s'il te pla\xEEt, et, puis, aussi, donc, ou, alors")
+  },
+  de: {
+    request: words3(
+      "sag uns, sagt uns, sagen sie uns, teile uns, teilt uns, teilen sie uns, schick uns, schickt uns, schicke uns, schicken sie uns, sende uns, sendet uns, senden sie uns, lass uns wissen, lass es uns wissen, lasst uns wissen, lassen sie uns wissen, lassen sie es uns wissen, gib uns bescheid, gib uns kurz bescheid, gebt uns bescheid, geben sie uns bescheid, geben sie uns kurz bescheid, best\xE4tige uns, best\xE4tigen sie uns, schreib uns, schreibt uns, schreiben sie uns, halte uns auf dem laufenden, halten sie uns auf dem laufenden, kannst du uns sagen, kannst du uns schicken, k\xF6nntest du uns sagen, k\xF6nnten sie uns sagen, k\xF6nnten sie uns mitteilen, wir m\xFCssten wissen, uns w\xFCrde helfen zu wissen"
+    ),
+    lead: words3("bitte, und, dann, auch, also, oder")
+  },
+  pt: {
+    request: words3(
+      "diga-nos, diz-nos, informe-nos, informa-nos, envie-nos, envia-nos, mande-nos, manda-nos, avise-nos, avisa-nos, conte-nos, conta-nos, confirme-nos, confirma-nos, nos diga, nos informe, nos envie, nos mande, nos avise, nos conte, nos confirme, compartilhe conosco, partilhe connosco, poderia nos dizer, poderia nos enviar, pode nos dizer, pode nos enviar, podes dizer-nos, mantenha-nos informados, nos mantenha informados, precisamos saber, nos ajudaria saber"
+    ),
+    lead: words3("por favor, e, depois, tamb\xE9m, ent\xE3o, ou")
+  },
+  nl: {
+    request: words3(
+      "laat ons weten, laat het ons weten, laat ons even weten, laat het ons even weten, laat me weten, laat het me weten, vertel ons, vertel me, stuur ons, stuur me, stuurt u ons, deel met ons, geef ons door, bevestig, houd ons op de hoogte, hou ons op de hoogte, mail ons, meld ons, kun je ons vertellen, kunt u ons vertellen, kun je ons laten weten, kunt u ons laten weten, kun je ons sturen, kunt u ons sturen, we moeten weten, het zou ons helpen te weten"
+    ),
+    lead: words3("graag, alsjeblieft, alstublieft, en, dan, ook, dus, of")
+  }
+};
+var QUESTIONS_TEXT_MAX = 2e4;
+var QUESTIONS_SENTENCES_SCANNED = 400;
+var QUESTIONS_MAX = 10;
+var QUESTION_TEXT_MAX = 300;
+var CUSTOMER_QUESTIONS_MAX = 200;
+var CUSTOMER_QUESTION_SHARE = 0.75;
+var LANGUAGE_ORDER2 = ["en", "it", "es", "fr", "de", "pt", "nl"];
+var B2 = "(?<![\\p{L}\\p{N}])";
+var E2 = "(?![\\p{L}\\p{N}])";
+function alt2(list6) {
+  return list6.map((entry2) => entry2.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/ /g, "\\s+")).join("|");
+}
+var REQUESTS = LANGUAGE_ORDER2.map((language) => ({
+  request: new RegExp(`${B2}(?:${alt2(QUESTION_LEXICONS[language].request)})${E2}`, "giu"),
+  // The clause before the request ends with a lead word (or several: "and please").
+  lead: new RegExp(`${B2}(?:${alt2(QUESTION_LEXICONS[language].lead)})[^\\p{L}\\p{N}]*$`, "iu")
+}));
+var FENCE_LINE2 = /^[ \t]*(?:```|~~~)/;
+var QUOTED_LINE = /^\s*>/;
+var HEADING = /^\s{0,3}#{1,6}\s/;
+var LEAD_IN = /^(\s*(?:[-*+]\s+|\d+[.)]\s+)?)(\*\*|__)(\S(?:.*?\S)?)\2/;
+var INLINE_CODE3 = /`[^`\n]+`/g;
+var QUOTED_SPAN2 = /"([^"\n]{1,300})"|“([^”\n]{1,300})”|«([^»\n]{1,300})»|„([^“”\n]{1,300})[“”]|「([^」\n]{1,300})」/g;
+var URL_TEXT2 = /[a-z][a-z0-9+.-]*:\/\/\S+/gi;
+var QUESTION_MARK = /[?？]/g;
+var SENTENCE_END = /(?<=[.!?？][)\]}"'*_”»’]*)\s+(?=\S)/g;
+var TRAILING_CLOSERS = /[\s)\]}"'*_”»’]+$/;
+var LIST_MARKER2 = /^\s*(?:[-*+]|\d+[.)])\s+/;
+var HEADING_MARKS = /^\s{0,3}#{1,6}\s+/;
+var CLAUSE_BREAK2 = /[,;:()–—]|\s-\s/;
+var WORD2 = /[\p{L}\p{N}]+/gu;
+var HAS_WORD = /[\p{L}\p{N}]/u;
+function blank(text2, start, end2, fill = " ") {
+  return text2.slice(0, start) + text2.slice(start, end2).replace(/[^\n]/g, fill) + text2.slice(end2);
+}
+function readable(body) {
+  const lines = body.split("\n");
+  let inFence = false;
+  const out = lines.map((line, index) => {
+    if (FENCE_LINE2.test(line)) {
+      inFence = !inFence;
+      return " ".repeat(line.length);
+    }
+    if (inFence || QUOTED_LINE.test(line)) return " ".repeat(line.length);
+    if (HEADING.test(line)) return line.replace(QUESTION_MARK, ".");
+    const lead = LEAD_IN.exec(line);
+    if (lead && /[?？]\s*$/.test(lead[3])) {
+      const rest = line.slice(lead[0].length);
+      const next = lines[index + 1];
+      const answeredBelow = next !== void 0 && next.trim() !== "" && ![FENCE_LINE2, LIST_MARKER2, HEADING, LEAD_IN, QUOTED_LINE].some((shape) => shape.test(next));
+      if (rest.trim() || answeredBelow) {
+        const start = lead[1].length + lead[2].length;
+        return line.slice(0, start) + lead[3].replace(QUESTION_MARK, ".") + line.slice(start + lead[3].length);
+      }
+    }
+    return line;
+  });
+  let text2 = out.join("\n");
+  for (const pattern of [INLINE_CODE3, URL_TEXT2]) {
+    for (const match of [...text2.matchAll(pattern)]) text2 = blank(text2, match.index, match.index + match[0].length, "x");
+  }
+  for (const match of [...text2.matchAll(QUOTED_SPAN2)]) text2 = blank(text2, match.index + 1, match.index + match[0].length - 1, "x");
+  return text2.replace(/’/g, "'");
+}
+function sentenceSpans(text2) {
+  const spans = [];
+  let offset = 0;
+  for (const line of text2.split("\n")) {
+    let start = 0;
+    for (const match of line.matchAll(SENTENCE_END)) {
+      spans.push({ start: offset + start, end: offset + match.index });
+      start = match.index + match[0].length;
+    }
+    spans.push({ start: offset + start, end: offset + line.length });
+    offset += line.length + 1;
+  }
+  return spans.filter((span2) => text2.slice(span2.start, span2.end).trim());
+}
+function endsAsQuestion(sentence) {
+  return /[?？]$/.test(sentence.replace(TRAILING_CLOSERS, ""));
+}
+function asksSomething(sentence) {
+  for (const { request: request2, lead } of REQUESTS) {
+    for (const match of sentence.matchAll(request2)) {
+      const clauses = sentence.slice(0, match.index).split(CLAUSE_BREAK2);
+      const before = clauses[clauses.length - 1];
+      if (!HAS_WORD.test(before) || lead.test(before)) return true;
+    }
+  }
+  return false;
+}
+function wordsOf(text2) {
+  return text2.toLowerCase().match(WORD2) ?? [];
+}
+function customerQuestions(customerText) {
+  if (!customerText) return [];
+  const text2 = readable(customerText.slice(0, QUESTIONS_TEXT_MAX));
+  const out = [];
+  for (const span2 of sentenceSpans(text2)) {
+    const sentence = text2.slice(span2.start, span2.end);
+    if (endsAsQuestion(sentence)) out.push(new Set(wordsOf(customerText.slice(span2.start, span2.end))));
+    if (out.length >= CUSTOMER_QUESTIONS_MAX) break;
+  }
+  return out;
+}
+function repeatsCustomer(question, asked) {
+  const own2 = [...new Set(wordsOf(question))];
+  if (own2.length < 2) return false;
+  return asked.some((words4) => own2.filter((word2) => words4.has(word2)).length / own2.length >= CUSTOMER_QUESTION_SHARE);
+}
+function quoted(text2) {
+  return text2.replace(LIST_MARKER2, "").replace(HEADING_MARKS, "").trim().slice(0, QUESTION_TEXT_MAX);
+}
+function replyQuestions(body, opts = {}) {
+  const max = opts.max ?? QUESTIONS_MAX;
+  const out = [];
+  if (max <= 0 || !body) return out;
+  const original = body.slice(0, QUESTIONS_TEXT_MAX);
+  const text2 = readable(original);
+  let asked;
+  for (const span2 of sentenceSpans(text2).slice(0, QUESTIONS_SENTENCES_SCANNED)) {
+    const sentence = text2.slice(span2.start, span2.end);
+    const written3 = original.slice(span2.start, span2.end);
+    if (endsAsQuestion(sentence)) {
+      asked ??= customerQuestions(opts.customerText);
+      if (!repeatsCustomer(written3, asked)) out.push({ text: quoted(written3), form: "question" });
+    } else if (asksSomething(sentence)) {
+      out.push({ text: quoted(written3), form: "request" });
+    }
+    if (out.length >= max) break;
+  }
+  return out;
+}
+function causesLeftOpen(diagnosis2) {
+  if (!diagnosis2 || diagnosis2.open_causes === void 0) return "unsaid";
+  return diagnosis2.category === "unknown" || diagnosis2.open_causes.length > 0 ? "open" : "none";
+}
+function unneededQuestions(questions, diagnosis2) {
+  return causesLeftOpen(diagnosis2) === "none" ? [...questions] : [];
+}
+var ONCE2 = "(this check runs once: what you submit next is accepted as it is, and what it still lacks is recorded for the team)";
+var QUESTIONS_ADVICE = `With no cause open, an answer changes neither the step the reply gives nor the change to make, and the customer reads a question as the team not knowing. Leave these sentences out, a request to tell or send something too ("let us know if" included), and end the reply with what happens next. What a fix needs is found in the code, never asked. A question the reply asks and answers itself reads as one to the customer: write the answer as a statement. If a cause is in fact still open (what the code, the history, the logs and the attachments did not rule out, when the customer's answer would change the step the reply gives or the change to make), submit the diagnosis again with it in open_causes, then the draft, with only the questions that tell the open causes apart.`;
+function questionsChecklist(unneeded, opts = {}) {
+  const header = opts.after ? `It also asks the customer something, and ${opts.setAside ? "this" : "the accepted"} diagnosis leaves no cause open (open_causes is empty):` : opts.setAside ? `The draft submitted before this diagnosis was set aside: this diagnosis leaves no cause open (open_causes is empty), and these sentences ask the customer something ${ONCE2}:` : `The draft was not submitted: the accepted diagnosis leaves no cause open (open_causes is empty), and these sentences ask the customer something ${ONCE2}:`;
+  const lines = [header, ...quotedLines(unneeded.map((question) => question.text)), QUESTIONS_ADVICE];
+  if (opts.setAside && !opts.after) lines.push("Then submit the draft again: the run needs it.");
   return lines.join("\n");
 }
 
@@ -184201,13 +184479,22 @@ var SUBMISSION_TOOLS = ["loopback_submit_diagnosis", "loopback_submit_draft", "l
 function unsearchedNote(count2) {
   return `Accepted. ${count2} claim(s) of it say that the product has no setting, switch or way for something, or that only one thing does it, and no search of the product's whole code backs them yet. Before the draft says one, search_code for the word of that thing's name particular to it (alone: no path, no glob, not case-sensitive) and read what it shows. If one turns it off or does it another way, submit the diagnosis again with the claim corrected, and the draft gives that one. If none does, submit it again with the claim kept, its text naming that thing with the word you searched: a search backs a claim only through a word of the claim's text. This note is shown once.`;
 }
-function draftChecklist(unseen, unbacked, opts = {}) {
+function draftChecklist(unseen, unbacked, unneeded = [], opts = {}) {
+  if (unneeded.length === 0) return namesAndNegatives(unseen, unbacked, opts);
+  if (unseen.length === 0 && unbacked.length === 0) return questionsChecklist(unneeded, opts);
+  return [
+    namesAndNegatives(unseen, unbacked, { ...opts, endLine: false }),
+    questionsChecklist(unneeded, { after: true, ...opts.setAside ? { setAside: true } : {} }),
+    ...opts.setAside ? ["Then submit the draft again: the run needs it."] : []
+  ].join("\n");
+}
+function namesAndNegatives(unseen, unbacked, opts) {
   if (unbacked.length === 0) return replyNamesChecklist(unseen, opts);
   if (unseen.length === 0) return negativesChecklist(unbacked, opts);
   return [
     replyNamesChecklist(unseen, { ...opts, endLine: false }),
     negativesChecklist(unbacked, { after: "names" }),
-    ...opts.setAside ? ["Then submit the draft again: the run needs it."] : []
+    ...opts.setAside && opts.endLine !== false ? ["Then submit the draft again: the run needs it."] : []
   ].join("\n");
 }
 function namesCounts(unseen) {
@@ -184269,6 +184556,9 @@ function loopbackTools(opts) {
             const productWords = opts.negatives?.productWords ?? [];
             const negatives = ctx.searches ? checkNegatives({ body, searches: ctx.searches, productWords, claims: accepted ? ledger.readNegativeClaims(accepted.claims, productWords) : void 0 }) : void 0;
             if (negatives) ledger.negativesChecked({ sentences: negatives.statements.length, unbacked: negatives.unbacked.length });
+            const questions = replyQuestions(body, { customerText: evidence.customerText ?? null });
+            const unneeded = accepted ? unneededQuestions(questions, accepted) : [];
+            ledger.questionsChecked({ asked: questions.length, unneeded: unneeded.length });
             let namesCountsOf;
             if (names3) {
               namesCountsOf = namesCounts(names3.unseen);
@@ -184276,18 +184566,24 @@ function loopbackTools(opts) {
             }
             const namesFail = Boolean(names3 && names3.unseen.length > 0);
             const negativesFail = Boolean(negatives && negatives.unbacked.length > 0);
-            if ((namesFail || negativesFail) && ledger.mayReturnDraft(ctx.closing === true)) {
-              ledger.returnedDraft({ names: namesFail, negatives: negativesFail });
-              return { isError: true, text: maskSecrets(draftChecklist(namesFail ? names3.unseen : [], negativesFail ? negatives.unbacked : []), ctx.secrets) };
+            const questionsFail = unneeded.length > 0;
+            if ((namesFail || negativesFail || questionsFail) && ledger.mayReturnDraft(ctx.closing === true)) {
+              ledger.returnedDraft({ names: namesFail, negatives: negativesFail, questions: questionsFail });
+              return {
+                isError: true,
+                text: maskSecrets(draftChecklist(namesFail ? names3.unseen : [], negativesFail ? negatives.unbacked : [], unneeded), ctx.secrets)
+              };
             }
-            if (names3 && names3.held.length > 0 || negatives && negatives.held.length > 0) {
+            const heldQuestions = accepted ? [] : questions;
+            if (names3 && names3.held.length > 0 || negatives && negatives.held.length > 0 || heldQuestions.length > 0) {
               draftHeld = {
                 labels: names3?.held ?? [],
                 named: names3?.named.length ?? 0,
                 ...namesCountsOf ?? { unseen: 0, unknown: 0 },
                 namesChecked: Boolean(names3),
                 negatives: negatives?.held ?? [],
-                sentences: negatives?.statements.length ?? 0
+                sentences: negatives?.statements.length ?? 0,
+                questions: heldQuestions
               };
             }
           }
@@ -184380,11 +184676,13 @@ ${REPLY_DEFERRED_NOTE}` };
             const negatives = draft.negatives.length && ctx.searches ? checkNegatives({ body: "", statements: draft.negatives, searches: ctx.searches, productWords, claims: ledger.readNegativeClaims(opts.submissions.diagnosis?.claims, productWords) }) : void 0;
             if (negatives) ledger.negativesChecked({ sentences: draft.sentences, unbacked: negatives.unbacked.length });
             const unbacked = negatives?.unbacked ?? [];
-            if ((unbound.length > 0 || unbacked.length > 0) && ledger.mayReturnDraft(ctx.closing === true)) {
-              ledger.returnedDraft({ names: unbound.length > 0, negatives: unbacked.length > 0 });
+            const unneeded = unneededQuestions(draft.questions, opts.submissions.diagnosis);
+            if (draft.questions.length) ledger.questionsChecked({ asked: draft.questions.length, unneeded: unneeded.length });
+            if ((unbound.length > 0 || unbacked.length > 0 || unneeded.length > 0) && ledger.mayReturnDraft(ctx.closing === true)) {
+              ledger.returnedDraft({ names: unbound.length > 0, negatives: unbacked.length > 0, questions: unneeded.length > 0 });
               setDraftAside(opts.submissions);
               return { isError: false, text: `${truncate(text2)}
-${maskSecrets(draftChecklist(unbound, unbacked, { setAside: true }), ctx.secrets)}` };
+${maskSecrets(draftChecklist(unbound, unbacked, unneeded, { setAside: true }), ctx.secrets)}` };
             }
           }
         }
@@ -188003,7 +188301,7 @@ data:
     const encoder2 = new TextEncoder();
     let streamController;
     let keepAliveTimer = void 0;
-    const readable = new ReadableStream({
+    const readable2 = new ReadableStream({
       start: (controller) => {
         streamController = controller;
       },
@@ -188040,7 +188338,7 @@ data:
       }
     });
     keepAliveTimer = this.startKeepAlive(streamController, encoder2);
-    return new Response(readable, { headers });
+    return new Response(readable2, { headers });
   }
   /**
    * Replays events that would have been sent after the specified event ID
@@ -188078,7 +188376,7 @@ data:
       let keepAliveTimer = void 0;
       let replayedStreamId = void 0;
       let cancelled = false;
-      const readable = new ReadableStream({
+      const readable2 = new ReadableStream({
         start: (controller) => {
           streamController = controller;
         },
@@ -188132,7 +188430,7 @@ data:
       });
       this._resumableStreams.add(replayedStreamId);
       keepAliveTimer = this.startKeepAlive(streamController, encoder2);
-      return new Response(readable, { headers });
+      return new Response(readable2, { headers });
     } catch (error64) {
       this.onerror?.(error64);
       return this.createJsonErrorResponse(500, -32e3, "Error replaying events");
@@ -188293,7 +188591,7 @@ data:
       const encoder2 = new TextEncoder();
       let streamController;
       let keepAliveTimer = void 0;
-      const readable = new ReadableStream({
+      const readable2 = new ReadableStream({
         start: (controller) => {
           streamController = controller;
         },
@@ -188362,7 +188660,7 @@ data:
       if (this._streamMapping.get(streamId)?.controller === streamController) {
         keepAliveTimer = this.startKeepAlive(streamController, encoder2);
       }
-      return new Response(readable, { status: 200, headers });
+      return new Response(readable2, { status: 200, headers });
     } catch (error64) {
       this.onerror?.(error64);
       return this.createJsonErrorResponse(400, -32700, "Parse error", { data: String(error64) });
@@ -190600,9 +190898,9 @@ var REQUIRED = ["index.db", "manifest.json"];
 var MAX_ENGINE_INDEX_BYTES = 768 * 1024 * 1024;
 function engineIndexStore(cacheDir, fullName) {
   const name = fullName.toLowerCase();
-  const readable = name.replace(/[^a-z0-9._-]+/g, "_").slice(0, 80);
+  const readable2 = name.replace(/[^a-z0-9._-]+/g, "_").slice(0, 80);
   const digest2 = createHash10("sha256").update(name).digest("hex").slice(0, 12);
-  return join25(cacheDir, "index", `${readable}-${digest2}`);
+  return join25(cacheDir, "index", `${readable2}-${digest2}`);
 }
 async function indexFiles(dir) {
   const names2 = [];
@@ -192469,7 +192767,7 @@ channel.on('data', (chunk) => {
   try { spec = JSON.parse(line); } catch { return finish({ start: 'the request could not be read' }); }
   if (stopped !== null) return finish({ code: null, signal: stopped });
   try {
-    child = spawn(spec.file, spec.args, { cwd: spec.cwd, env: spec.env, stdio: ['ignore', 'inherit', 'inherit'], detached: true });
+    child = spawn(spec.file, spec.args, { cwd: spec.cwd, env: spec.env, stdio: ['ignore', 'inherit', spec.oneStream === true ? 1 : 'inherit'], detached: true });
   } catch (error) {
     return finish({ start: error instanceof Error ? error.message : String(error) });
   }
@@ -192540,15 +192838,17 @@ function killGroupOnly(pid, signal) {
   } catch {
   }
 }
+var ONE_STREAM = ["/bin/sh", "-c", 'exec "$@" 2>&1', "sh"];
 function runCommand(command6, opts) {
   const started = performance.now();
   const refused2 = sandboxRefusal(opts.sandbox);
   if (refused2) return Promise.resolve({ exitCode: null, signal: null, timedOut: false, aborted: false, output: refused2, durationMs: 0, refused: refused2 });
   const direct = typeof command6 === "string" ? ["/bin/sh", "-c", command6] : [...command6];
   const sandbox = opts.sandbox;
-  const argv = sandbox?.bwrap ? sandboxedArgv({ ...sandbox, bwrap: sandbox.bwrap }, direct, opts.cwd) : direct;
-  const [file2, args] = [argv[0], argv.slice(1)];
   const viaTrampoline = !sandbox?.bwrap && process.platform === "linux";
+  const oneStream = opts.oneStream === true && opts.stdout === void 0;
+  const argv = sandbox?.bwrap ? sandboxedArgv({ ...sandbox, bwrap: sandbox.bwrap }, oneStream ? [...ONE_STREAM, ...direct] : direct, opts.cwd) : direct;
+  const [file2, args] = [argv[0], argv.slice(1)];
   return new Promise((resolve16) => {
     let head = "";
     let tail2 = "";
@@ -192585,7 +192885,7 @@ function runCommand(command6, opts) {
     let sent;
     const report = viaTrampoline ? talkToTrampoline(
       proc,
-      { file: file2, args, cwd: opts.cwd, env: opts.env },
+      { file: file2, args, cwd: opts.cwd, env: opts.env, ...oneStream ? { oneStream: true } : {} },
       {
         error: (message2) => append(Buffer.from(`
 ${file2}: ${message2}
@@ -192717,7 +193017,7 @@ function teeTo(path6, maxBytes) {
 
 // ../runner/src/engine.ts
 var VEXP_CLI_PACKAGE = "vexp-cli";
-var VEXP_CLI_VERSION = "3.5.1";
+var VEXP_CLI_VERSION = "3.5.10";
 async function installEngine(prefix, input2) {
   const npm = join31(dirname12(process.execPath), "npm");
   if (!existsSync15(npm)) return void 0;
@@ -199249,10 +199549,10 @@ function tokens(text2) {
   if (started) out.push(current);
   return out;
 }
-function commandOf2(words3) {
+function commandOf2(words4) {
   const kept = [];
-  for (let i8 = 0; i8 < words3.length; i8++) {
-    const word2 = words3[i8];
+  for (let i8 = 0; i8 < words4.length; i8++) {
+    const word2 = words4[i8];
     const redirection = REDIRECTION.exec(word2);
     if (redirection) {
       if (!redirection[1]) i8++;
@@ -199316,8 +199616,8 @@ function commandOf2(words3) {
   return kept.slice(i7);
 }
 var SHELLS2 = /* @__PURE__ */ new Set(["bash", "sh", "zsh"]);
-function commandName(words3) {
-  const first = words3[0] ?? "";
+function commandName(words4) {
+  const first = words4[0] ?? "";
   return posix9.basename(first);
 }
 function commandWords(script, depth = 0) {
@@ -199325,18 +199625,18 @@ function commandWords(script, depth = 0) {
   const { text: text2, extra } = depth < 1 ? substitutions(joined) : { text: joined, extra: [] };
   const out = [];
   for (const part of [...splitCommands(text2), ...extra.flatMap((inner) => splitCommands(inner))]) {
-    const words3 = commandOf2(tokens(part));
-    if (words3.length === 0) continue;
-    const name = commandName(words3);
+    const words4 = commandOf2(tokens(part));
+    if (words4.length === 0) continue;
+    const name = commandName(words4);
     if (SHELLS2.has(name) && depth < 3) {
-      const option = words3.findIndex((w, k6) => k6 > 0 && /^-[a-z]*c[a-z]*$/.test(w));
-      const inner = option > 0 ? words3[option + 1] : void 0;
+      const option = words4.findIndex((w, k6) => k6 > 0 && /^-[a-z]*c[a-z]*$/.test(w));
+      const inner = option > 0 ? words4[option + 1] : void 0;
       if (inner !== void 0) {
         out.push(...commandWords(inner, depth + 1));
         continue;
       }
     }
-    out.push(words3);
+    out.push(words4);
   }
   return out;
 }
@@ -199355,19 +199655,19 @@ function simpleCommands(script, depth = 0) {
       if (!m5[1]) i7++;
       if (target !== void 0 && !target.startsWith("&") && !target.startsWith("|")) writes.push(target);
     }
-    const words3 = commandOf2(all);
-    if (words3.length === 0 && writes.length === 0) continue;
-    const name = commandName(words3);
+    const words4 = commandOf2(all);
+    if (words4.length === 0 && writes.length === 0) continue;
+    const name = commandName(words4);
     if (SHELLS2.has(name) && depth < 3) {
-      const option = words3.findIndex((w, k6) => k6 > 0 && /^-[a-z]*c[a-z]*$/.test(w));
-      const inner = option > 0 ? words3[option + 1] : void 0;
+      const option = words4.findIndex((w, k6) => k6 > 0 && /^-[a-z]*c[a-z]*$/.test(w));
+      const inner = option > 0 ? words4[option + 1] : void 0;
       if (inner !== void 0) {
         if (writes.length) out.push({ words: [], writes });
         out.push(...simpleCommands(inner, depth + 1));
         continue;
       }
     }
-    out.push({ words: words3, writes });
+    out.push({ words: words4, writes });
   }
   return out;
 }
@@ -199391,12 +199691,12 @@ function isToolOf(name, ecosystem) {
   return TOOLS[ecosystem].some((tool) => typeof tool === "string" ? tool === name : tool.test(name));
 }
 function invokesTool(script, ecosystem) {
-  return commandWords(script).some((words3) => isToolOf(commandName(words3), ecosystem));
+  return commandWords(script).some((words4) => isToolOf(commandName(words4), ecosystem));
 }
 var PACKAGE_MANAGER_VALUE_OPTIONS = /* @__PURE__ */ new Set(["--filter", "-F", "--dir", "-C", "--prefix", "--workspace", "-w", "--cwd", "--reporter", "--loglevel"]);
-function testEcosystemOf(words3) {
-  const name = commandName(words3);
-  const args = words3.slice(1);
+function testEcosystemOf(words4) {
+  const name = commandName(words4);
+  const args = words4.slice(1);
   const text2 = [name, ...args].join(" ");
   const runner = runnerOf(text2);
   if (runner !== "unknown") {
@@ -199425,8 +199725,8 @@ function testEcosystemOf(words3) {
   return void 0;
 }
 function ciTestEcosystem(command6) {
-  for (const words3 of commandWords(command6)) {
-    const ecosystem = testEcosystemOf(words3);
+  for (const words4 of commandWords(command6)) {
+    const ecosystem = testEcosystemOf(words4);
     if (ecosystem) return ecosystem;
   }
   return void 0;
@@ -199503,11 +199803,11 @@ var PACKAGE_MANAGERS = {
   deno: []
 };
 var PYTHON_MODULES = /* @__PURE__ */ new Set(["pip", "uv", "poetry", "pdm", "pipenv", "venv", "virtualenv"]);
-function packageManagerOf2(words3) {
-  const name = commandName(words3);
-  if (/^python(?:3(?:\.\d+)?)?$/.test(name) && words3[1] === "-m" && PYTHON_MODULES.has(words3[2] ?? "")) return "python";
-  if ((name === "dart" || name === "flutter") && words3[1] === "pub") return "dart";
-  if (name === "swift" && words3[1] === "package") return "swift";
+function packageManagerOf2(words4) {
+  const name = commandName(words4);
+  if (/^python(?:3(?:\.\d+)?)?$/.test(name) && words4[1] === "-m" && PYTHON_MODULES.has(words4[2] ?? "")) return "python";
+  if ((name === "dart" || name === "flutter") && words4[1] === "pub") return "dart";
+  if (name === "swift" && words4[1] === "package") return "swift";
   for (const ecosystem of Object.keys(PACKAGE_MANAGERS)) if (PACKAGE_MANAGERS[ecosystem].includes(name)) return ecosystem;
   return void 0;
 }
@@ -199536,25 +199836,25 @@ function ciStepRefusal(step, ctx) {
   if (ctx.shell !== void 0 && ctx.shell !== "bash" && ctx.shell !== "sh") return "shell";
   if (run4.length > MAX_CI_STEP_CHARS) return "too_long";
   if (ctx.cwd === void 0) return "outside";
-  const names2 = ctx.commands.map((words3) => commandName(words3));
+  const names2 = ctx.commands.map((words4) => commandName(words4));
   if (names2.some((name) => SYSTEM_PACKAGES.has(name))) return "system_packages";
-  if (ctx.commands.some((words3) => {
-    const of = packageManagerOf2(words3);
+  if (ctx.commands.some((words4) => {
+    const of = packageManagerOf2(words4);
     return of !== void 0 && of !== ctx.ecosystem;
   })) return "other_install";
   if (names2.some((name) => SERVICES.has(name))) return "services";
   if (ctx.job.services.length > 0 && (LOCAL_HOSTS.test(run4) || ctx.job.services.some((service) => new RegExp(`(?<![\\w.-])${service.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\w-])`).test(run4)))) return "services";
-  for (const words3 of ctx.commands) {
-    if (commandName(words3) !== "git") continue;
-    const first = words3[1];
+  for (const words4 of ctx.commands) {
+    if (commandName(words4) !== "git") continue;
+    const first = words4[1];
     if (first === void 0) continue;
     if (GIT_GLOBAL_OPTION.test(first)) return "checkout_git";
-    if (first === "config" ? !words3.includes("--global") : !GIT_ALLOWED.has(first)) return "checkout_git";
+    if (first === "config" ? !words4.includes("--global") : !GIT_ALLOWED.has(first)) return "checkout_git";
   }
   if (CI_PLUMBING.test(run4)) return "ci_plumbing";
   if (INSTALLER.test(run4)) return "installer";
   if (names2.some((name) => TOOLCHAIN_MANAGERS.has(name))) return "toolchain";
-  if (ctx.commands.some((words3) => (commandName(words3) === "source" || commandName(words3) === ".") && /^(?:~|\$HOME|\$\{HOME\})/.test(words3[1] ?? ""))) return "toolchain";
+  if (ctx.commands.some((words4) => (commandName(words4) === "source" || commandName(words4) === ".") && /^(?:~|\$HOME|\$\{HOME\})/.test(words4[1] ?? ""))) return "toolchain";
   return void 0;
 }
 function stepDirectory(step, job, file2) {
@@ -199626,9 +199926,9 @@ function ciBeforeInstall(facts, ecosystem, root6, opts) {
   }
   return { origin: { file: file2.path, job: job.id }, steps, skipped };
 }
-function normalisedCommand(words3) {
-  const name = commandName(words3);
-  const rest = words3.slice(1);
+function normalisedCommand(words4) {
+  const name = commandName(words4);
+  const rest = words4.slice(1);
   if ((name === "npm" || name === "pnpm" || name === "yarn" || name === "bun") && rest[0] === "run" && rest[1] !== void 0) return [name, ...rest.slice(1)].join(" ");
   return [name, ...rest].join(" ");
 }
@@ -199638,11 +199938,11 @@ function planMatch(run4, plan) {
   const commands6 = commandWords(run4);
   const texts = commands6.map(normalisedCommand);
   if (own2.length > 0 && own2.every((command6) => texts.includes(command6))) return 2;
-  const otherScript = commands6.some((words3) => {
-    const name = commandName(words3);
-    return (name === "npm" || name === "pnpm" || name === "yarn" || name === "bun") && words3.slice(1).some((arg) => /^test:\S+$/.test(arg)) && !own2.includes(normalisedCommand(words3));
+  const otherScript = commands6.some((words4) => {
+    const name = commandName(words4);
+    return (name === "npm" || name === "pnpm" || name === "yarn" || name === "bun") && words4.slice(1).some((arg) => /^test:\S+$/.test(arg)) && !own2.includes(normalisedCommand(words4));
   });
-  const runner = plan.runner !== "unknown" && commands6.some((words3) => runnerOf(words3.join(" ")) === plan.runner) ? 1 : 0;
+  const runner = plan.runner !== "unknown" && commands6.some((words4) => runnerOf(words4.join(" ")) === plan.runner) ? 1 : 0;
   return runner - (otherScript ? 1 : 0);
 }
 function ciArgv(step) {
@@ -199696,10 +199996,10 @@ function readVariables(text2) {
   return out;
 }
 var LIFECYCLE_SCRIPTS = /* @__PURE__ */ new Set(["preinstall", "install", "postinstall", "prepare", "preprepare", "postprepare", "prepublish", "prepack", "dependencies"]);
-function scriptRunOf(words3) {
-  const name = commandName(words3);
-  const sub = words3[1];
-  const script = words3[2];
+function scriptRunOf(words4) {
+  const name = commandName(words4);
+  const sub = words4[1];
+  const script = words4[2];
   if ((name === "npm" || name === "pnpm" || name === "yarn" || name === "bun") && (sub === "run" || sub === "run-script") && script && !script.startsWith("-")) return { manager: "node", script };
   if (name === "composer" && (sub === "run-script" || sub === "run") && script && !script.startsWith("-")) return { manager: "php", script };
   if (name === "deno" && sub === "task" && script && !script.startsWith("-")) return { manager: "deno", script };
@@ -199723,34 +200023,34 @@ async function stepRefusal(text2, ctx) {
   if (ciSyntaxIn(text2, ctx.sourcePath)) return "expression";
   if (text2.length > AGENT_STEP_MAX_CHARS) return "too_long";
   if (ctx.cwd === void 0 || cdOutside(commands6, ctx.cwd)) return "outside";
-  const names2 = commands6.map((words3) => commandName(words3));
+  const names2 = commands6.map((words4) => commandName(words4));
   if (names2.some((name) => SYSTEM_PACKAGES.has(name))) return "system_packages";
-  if (commands6.some((words3) => {
-    const of = packageManagerOf2(words3);
+  if (commands6.some((words4) => {
+    const of = packageManagerOf2(words4);
     return of !== void 0 && of !== ctx.ecosystem;
   })) return "other_install";
   if (names2.some((name) => SERVICES.has(name))) return "services";
-  for (const words3 of commands6) {
-    if (commandName(words3) !== "git") continue;
-    const first = words3[1];
+  for (const words4 of commands6) {
+    if (commandName(words4) !== "git") continue;
+    const first = words4[1];
     if (first === void 0) continue;
     if (GIT_GLOBAL_OPTION.test(first)) return "checkout_git";
-    if (first === "config" ? !words3.includes("--global") : !GIT_ALLOWED.has(first)) return "checkout_git";
-    if (first === "clone" && ownRepositoryUrl(words3.slice(2).find((w) => !w.startsWith("-")), ctx.repository, ctx.cloneHost)) return "checkout_git";
+    if (first === "config" ? !words4.includes("--global") : !GIT_ALLOWED.has(first)) return "checkout_git";
+    if (first === "clone" && ownRepositoryUrl(words4.slice(2).find((w) => !w.startsWith("-")), ctx.repository, ctx.cloneHost)) return "checkout_git";
   }
   if (CI_PLUMBING.test(text2)) return "ci_plumbing";
   if (INSTALLER.test(text2)) return "installer";
   if (names2.some((name) => TOOLCHAIN_MANAGERS.has(name))) return "toolchain";
-  if (commands6.some((words3) => (commandName(words3) === "source" || commandName(words3) === ".") && /^(?:~|\$HOME|\$\{HOME\})/.test(words3[1] ?? ""))) return "toolchain";
+  if (commands6.some((words4) => (commandName(words4) === "source" || commandName(words4) === ".") && /^(?:~|\$HOME|\$\{HOME\})/.test(words4[1] ?? ""))) return "toolchain";
   const assigned = assignedVariables(text2);
   const known = (name) => (ctx.env?.names.has(name) ?? false) || SHELL_VARIABLES.has(name) || assigned.has(name);
   if (REGISTRY_CONFIG.test(text2) && [...readVariables(text2)].some((name) => !known(name))) return "unset_variable";
   if (dynamicText(text2)) return "dynamic";
   if (leavesRunning(text2)) return "background";
   if (await destructive(text2, ctx)) return "destructive";
-  for (const words3 of commands6) {
-    if (packageManagerOf2(words3) !== ctx.ecosystem) continue;
-    const run4 = scriptRunOf(words3);
+  for (const words4 of commands6) {
+    if (packageManagerOf2(words4) !== ctx.ecosystem) continue;
+    const run4 = scriptRunOf(words4);
     if (!run4 || ctx.nested || !ctx.base || LIFECYCLE_SCRIPTS.has(run4.script)) return "own_install";
     const body = await ctx.base.declaredScript(ctx.cwd, run4.script);
     if (body === void 0) return "own_install";
@@ -199769,10 +200069,10 @@ async function stepRefusal(text2, ctx) {
 }
 function cdOutside(commands6, cwd) {
   let at = cwd;
-  for (const words3 of commands6) {
-    const name = commandName(words3);
+  for (const words4 of commands6) {
+    const name = commandName(words4);
     if (name !== "cd" && name !== "pushd") continue;
-    const operand = words3.slice(1).find((w) => !w.startsWith("-"));
+    const operand = words4.slice(1).find((w) => !w.startsWith("-"));
     if (operand === void 0) return true;
     if (operand.startsWith("/") || operand.startsWith("~") || /^\$\{?HOME\b/.test(operand)) return true;
     const next = posix9.normalize(posix9.join(at || ".", operand));
@@ -199800,10 +200100,10 @@ function placed(operand, at) {
   if (rel.split("/")[0] === ".git") return "outside";
   return rel;
 }
-function operandsOf(words3) {
+function operandsOf(words4) {
   const out = [];
   let options = true;
-  for (const word2 of words3.slice(1)) {
+  for (const word2 of words4.slice(1)) {
     if (options && word2 === "--") {
       options = false;
       continue;
@@ -199822,12 +200122,12 @@ async function destructive(text2, ctx) {
     return rel === "outside" || await tracked(rel);
   };
   let at = ctx.cwd ?? "";
-  for (const { words: words3, writes } of simpleCommands(text2)) {
+  for (const { words: words4, writes } of simpleCommands(text2)) {
     for (const target of writes) if (await guarded(target, at, true)) return true;
-    if (words3.length === 0) continue;
-    const name = commandName(words3);
+    if (words4.length === 0) continue;
+    const name = commandName(words4);
     if (name === "cd" || name === "pushd") {
-      const operand = words3.slice(1).find((w) => !w.startsWith("-"));
+      const operand = words4.slice(1).find((w) => !w.startsWith("-"));
       const next = operand === void 0 ? "outside" : placed(operand, at);
       at = next === "outside" ? void 0 : next;
       continue;
@@ -199837,18 +200137,18 @@ async function destructive(text2, ctx) {
       continue;
     }
     if (DESTRUCTIVE_COMMANDS.has(name) || /^mkfs/.test(name)) return true;
-    if (name === "chmod" && words3.slice(1).some((w) => /^-[a-zA-Z]*R/.test(w) || w === "--recursive")) return true;
-    if (name === "find" && (words3.includes("-delete") || words3.some((w, i7) => (w === "-exec" || w === "-execdir") && commandName([words3[i7 + 1] ?? ""]) === "rm"))) return true;
-    if (name === "git" && words3[1] === "clean") return true;
-    const operands = operandsOf(words3);
+    if (name === "chmod" && words4.slice(1).some((w) => /^-[a-zA-Z]*R/.test(w) || w === "--recursive")) return true;
+    if (name === "find" && (words4.includes("-delete") || words4.some((w, i7) => (w === "-exec" || w === "-execdir") && commandName([words4[i7 + 1] ?? ""]) === "rm"))) return true;
+    if (name === "git" && words4[1] === "clean") return true;
+    const operands = operandsOf(words4);
     if (name === "rm" || name === "rmdir" || name === "unlink" || name === "mv") {
       for (const operand of operands) if (await guarded(operand, at)) return true;
-      const into = words3.find((w) => w.startsWith("--target-directory="))?.slice("--target-directory=".length) ?? (words3.includes("-t") ? words3[words3.indexOf("-t") + 1] : void 0);
+      const into = words4.find((w) => w.startsWith("--target-directory="))?.slice("--target-directory=".length) ?? (words4.includes("-t") ? words4[words4.indexOf("-t") + 1] : void 0);
       if (into !== void 0 && await guarded(into, at)) return true;
       continue;
     }
     if (name === "cp" || name === "ln" || name === "install") {
-      const into = words3.find((w) => w.startsWith("--target-directory="))?.slice("--target-directory=".length) ?? (words3.includes("-t") ? words3[words3.indexOf("-t") + 1] : void 0);
+      const into = words4.find((w) => w.startsWith("--target-directory="))?.slice("--target-directory=".length) ?? (words4.includes("-t") ? words4[words4.indexOf("-t") + 1] : void 0);
       const target = into ?? (operands.length > 1 ? operands.at(-1) : void 0);
       if (target !== void 0 && await guarded(target, at, true)) return true;
       continue;
@@ -199857,8 +200157,8 @@ async function destructive(text2, ctx) {
       for (const operand of operands) if (await guarded(operand, at, true)) return true;
       continue;
     }
-    if ((name === "sed" || name === "perl") && words3.slice(1).some((w) => /^-[a-zA-Z]*i/.test(w) || w.startsWith("--in-place"))) {
-      for (const operand of operands.slice(name === "sed" && !words3.includes("-e") && !words3.includes("--expression") ? 1 : 0)) if (await guarded(operand, at)) return true;
+    if ((name === "sed" || name === "perl") && words4.slice(1).some((w) => /^-[a-zA-Z]*i/.test(w) || w.startsWith("--in-place"))) {
+      for (const operand of operands.slice(name === "sed" && !words4.includes("-e") && !words4.includes("--expression") ? 1 : 0)) if (await guarded(operand, at)) return true;
     }
   }
   return false;
@@ -200052,12 +200352,12 @@ function beforeInstallInputs(commands6, cwd, checkoutRoot) {
     }
     if (!out.includes(input2)) out.push(input2);
   };
-  for (const words3 of commands6) {
-    for (const word2 of words3) {
+  for (const words4 of commands6) {
+    for (const word2 of words4) {
       const base = posix10.basename(word2);
       if (word2.includes("/") || INPUT_EXTENSION.test(word2) || base === "Makefile" || base === "justfile") add(word2);
     }
-    if (commandName(words3) === "make") add("Makefile");
+    if (commandName(words4) === "make") add("Makefile");
   }
   return out;
 }
@@ -201305,54 +201605,168 @@ function failuresFromTestingPlatform(output2) {
   }
   return out;
 }
-function failuresFromCargo(output2) {
-  if (!/^\s*Running |^test result: |could not compile/m.test(output2)) return void 0;
-  const out = [];
-  let binary = "";
-  const lines = output2.replace(/\r\n/g, "\n").split("\n");
+var CARGO_RUNNING = /^\s*Running (unittests )?(\S+) \((?:[^)]*\/)?([\w-]+?)(?:-[0-9a-f]{8,})?\)\s*$/;
+var CARGO_RUNNING_OLDER = /^\s*Running (?:\S*\/)?([\w-]+?)(?:-[0-9a-f]{8,})?\s*$/;
+var CARGO_DOC_TESTS = /^\s*Doc-tests (\S+)\s*$/;
+var CARGO_RERUN = /error: (?:test|doctest) failed, to rerun pass [`']([^`']+)[`']/;
+var CARGO_EXIT = /^\s*process didn't exit successfully: .*\(([^()]+)\)\s*$/;
+var LIBTEST_SUMMARY = /^test result: (ok|FAILED)\. (\d+) passed; (\d+) failed; (\d+) ignored; (\d+) measured; (\d+) filtered out/;
+var LIBTEST_RESULT = /^test (\S+) \.\.\. (ok|FAILED|ignored)\b/;
+var DOCTEST_RESULT = /^test (.+?) \.\.\. (ok|FAILED|ignored)\b/;
+var LIBTEST_CUT = /^test (\S+) \.\.\. (?!(?:ok|FAILED|ignored)\b)/;
+function cargoBinaries(output2) {
+  const binaries = [];
+  const compile2 = [];
+  let current;
+  let section;
+  let listing = false;
+  let failedTargets;
+  const lines = output2.replace(ANSI, "").replace(/\r\n/g, "\n").split("\n");
   for (let i7 = 0; i7 < lines.length; i7++) {
     const line = lines[i7];
-    const running = /^\s*Running (?:unittests )?\S+ \((?:[^)]*\/)?([\w-]+?)(?:-[0-9a-f]{8,})?\)/.exec(line);
-    if (running) {
-      binary = running[1];
+    const running = CARGO_RUNNING.exec(line);
+    const older = running ? void 0 : CARGO_RUNNING_OLDER.exec(line);
+    const doc = running || older ? void 0 : CARGO_DOC_TESTS.exec(line);
+    const bare = !current && !running && !older && !doc && /^running \d+ tests?$/.test(line);
+    if (running || older || doc || bare) {
+      const empty2 = { results: [], sections: [], listed: [] };
+      current = running ? { kind: running[1] ? "unittests" : "test", source: running[2], binary: running[3], ...empty2 } : older ? { kind: "unittests", binary: older[1], ...empty2 } : doc ? { kind: "doc", binary: doc[1], ...empty2 } : { kind: "unittests", binary: "", ...empty2 };
+      binaries.push(current);
+      section = void 0;
+      listing = false;
+      if (!bare) continue;
+    }
+    const rerun = CARGO_RERUN.exec(line);
+    if (rerun && current) current.target = rerun[1];
+    const exit = CARGO_EXIT.exec(line);
+    if (exit && current) current.exit = exit[1];
+    const total = /^error: (\d+) targets? failed:$/.exec(line);
+    if (total) {
+      failedTargets = { count: Number(total[1]), targets: [] };
+      for (let j6 = i7 + 1; j6 < lines.length && /^\s+[`'][^`']+[`']\s*$/.test(lines[j6]); j6++) failedTargets.targets.push(/[`']([^`']+)[`']/.exec(lines[j6])?.[1]);
+      current = void 0;
       continue;
     }
+    const compiled = /^error: could not compile [`']([^`']+)[`'](?: \(([^)]+)\))?/.exec(line);
+    if (compiled) {
+      const errors = lines.slice(Math.max(0, i7 - 40), i7).filter((l4) => /^error(?:\[E\d+\])?: /.test(l4)).slice(-3);
+      compile2.push(failure2(`${compiled[1]}${compiled[2] ? ` (${compiled[2]})` : ""}`, errors.join("\n") || line, false, "setup"));
+      continue;
+    }
+    if (!current) continue;
     const head = /^---- (.+?) stdout ----$/.exec(line);
     if (head) {
-      const body = [];
-      for (let j6 = i7 + 1; j6 < lines.length && !/^---- .+ stdout ----$|^failures:$|^test result: /.test(lines[j6]); j6++) body.push(lines[j6]);
-      const panic = body.findIndex((l4) => /panicked at /.test(l4));
-      const message2 = (panic >= 0 ? body.slice(panic + 1) : body).filter((l4) => l4.trim() && !/^note: run with `RUST_BACKTRACE/.test(l4)).join("\n");
-      const assertion = /^\s*assertion\b/.test(message2);
-      out.push(failure2(binary ? `${binary}::${head[1]}` : head[1], message2, assertion, "test"));
+      section = { name: head[1], body: [] };
+      current.sections.push(section);
+      listing = false;
       continue;
     }
-    const compile2 = /^error: could not compile `([^`]+)`(?: \(([^)]+)\))?/.exec(line);
-    if (compile2) {
-      const errors = lines.slice(Math.max(0, i7 - 40), i7).filter((l4) => /^error(?:\[E\d+\])?: /.test(l4)).slice(-3);
-      out.push(failure2(`${compile2[1]}${compile2[2] ? ` (${compile2[2]})` : ""}`, errors.join("\n") || line, false, "setup"));
+    if (/^failures:$/.test(line)) {
+      section = void 0;
+      listing = true;
+      continue;
     }
+    const summary2 = LIBTEST_SUMMARY.exec(line);
+    if (summary2) {
+      current.summary = { failed: Number(summary2[3]) };
+      section = void 0;
+      listing = false;
+      continue;
+    }
+    if (section) {
+      section.body.push(line);
+      continue;
+    }
+    if (listing) {
+      const name = /^ {4}(\S.*?)\s*$/.exec(line);
+      if (name) current.listed.push(name[1]);
+      continue;
+    }
+    const result = (current.kind === "doc" ? DOCTEST_RESULT : LIBTEST_RESULT).exec(line);
+    if (result) {
+      current.results.push({ name: result[1], status: result[2] });
+      continue;
+    }
+    const cut = LIBTEST_CUT.exec(line);
+    if (cut) current.cut = cut[1];
   }
-  return out;
+  return { binaries, ...failedTargets ? { failedTargets } : {}, compile: compile2 };
 }
-var LIBTEST_RESULT = /^test (\S+) \.\.\. (ok|FAILED|ignored)\b/;
+function panicMessage(body) {
+  const at = body.findIndex((l4) => /panicked at /.test(l4));
+  const inline = at >= 0 ? /panicked at '(.*)', \S+:\d+:\d+\s*$/.exec(body[at]) : null;
+  const rest = (at >= 0 ? body.slice(at + 1) : body).filter((l4) => l4.trim() && !/^note: run with `RUST_BACKTRACE/.test(l4));
+  return [...inline ? [inline[1]] : [], ...rest].join("\n");
+}
+function cargoFailureList(output2, defaultPackage) {
+  if (!/^\s*Running |^\s*Doc-tests |^test result: |could not compile/m.test(output2)) return void 0;
+  const { binaries, failedTargets, compile: compile2 } = cargoBinaries(output2);
+  const out = [...compile2];
+  let complete = true;
+  const withPackage = (target) => /(?:^|\s)(?:-p|--package)(?:\s|=)/.test(target) || !defaultPackage ? target : `-p ${defaultPackage} ${target}`;
+  const failedBinaries = [];
+  for (const binary of binaries) {
+    const target = binary.target ? withPackage(binary.target) : void 0;
+    const failed = binary.results.filter((r7) => r7.status === "FAILED").map((r7) => r7.name);
+    const named = (name) => {
+      const body = binary.sections.find((s3) => s3.name === name)?.body;
+      const message2 = body ? panicMessage(body) : "";
+      return {
+        ...failure2(binary.kind === "doc" || !binary.binary ? name : `${binary.binary}::${name}`, message2, /^\s*assertion\b/.test(message2), "test"),
+        ...binary.source ? { file: binary.source } : {},
+        ...target ? { cargo: { target, test: name } } : {}
+      };
+    };
+    if (binary.summary) {
+      const listed4 = [...new Set(binary.listed)].sort();
+      const lines = [...new Set(failed)].sort();
+      const sections = new Set(binary.sections.map((s3) => s3.name));
+      if (listed4.length !== lines.length || listed4.some((name, i7) => name !== lines[i7]) || binary.summary.failed !== listed4.length || listed4.some((name) => !sections.has(name))) complete = false;
+      for (const name of [.../* @__PURE__ */ new Set([...listed4, ...lines])]) out.push(named(name));
+      if (listed4.length > 0 || lines.length > 0) failedBinaries.push(binary);
+      else if (binary.target) {
+        out.push({ ...failure2(binary.binary, `the test binary failed after its tests passed${binary.exit ? ` (${binary.exit})` : ""}`, false, "setup"), wholeFile: true, ...binary.source ? { file: binary.source } : {}, ...target ? { cargo: { target, test: "" } } : {} });
+        failedBinaries.push(binary);
+      }
+      continue;
+    }
+    if (binary.target || binary.exit || binary.cut) {
+      for (const name of [...new Set(failed)]) out.push(named(name));
+      const running = binary.cut ? `, while ${binary.cut} ran` : "";
+      out.push({ ...failure2(binary.cut ? `${binary.binary}::${binary.cut}` : binary.binary, `the test binary stopped before its tests finished${running}${binary.exit ? ` (${binary.exit})` : ""}`, false, "setup"), wholeFile: true, ...binary.source ? { file: binary.source } : {}, ...target ? { cargo: { target, test: binary.cut ?? "" } } : {} });
+      failedBinaries.push(binary);
+      continue;
+    }
+    if (binary === binaries.at(-1)) complete = false;
+  }
+  if (failedTargets) {
+    const seen = new Set(failedBinaries.map((b6) => b6.target).filter((t2) => t2 !== void 0));
+    if (failedTargets.count !== failedBinaries.length || failedTargets.targets.some((t2) => seen.size > 0 && !seen.has(t2))) complete = false;
+  } else if (failedBinaries.some((b6) => b6.target)) {
+    complete = false;
+  }
+  return { failures: out, complete };
+}
 function cargoTestResults(output2) {
   const out = [];
   let binary = "";
   let file2;
+  let doc = false;
   for (const line of output2.replace(/\r\n/g, "\n").split("\n")) {
     const running = /^\s*Running (?:unittests )?(\S+) \((?:[^)]*\/)?([\w-]+?)(?:-[0-9a-f]{8,})?\)/.exec(line);
     if (running) {
       file2 = running[1];
       binary = running[2];
+      doc = false;
       continue;
     }
     if (/^\s*Doc-tests /.test(line)) {
       file2 = void 0;
       binary = "";
+      doc = true;
       continue;
     }
-    const result = LIBTEST_RESULT.exec(line);
+    const result = (doc ? DOCTEST_RESULT : LIBTEST_RESULT).exec(line);
     if (!result) continue;
     const name = result[1];
     out.push({ name: binary ? `${binary}::${name}` : name, ...file2 ? { file: file2 } : {}, passed: result[2] === "ok", ...result[2] === "ignored" ? { skipped: true } : {} });
@@ -201583,6 +201997,19 @@ function failuresFromScalaOutput(output2) {
   }
   return out;
 }
+function cargoPackageOf(plan) {
+  const argv = plan.argv ?? plan.command.trim().split(/\s+/);
+  const end2 = argv.indexOf("--");
+  const words4 = end2 >= 0 ? argv.slice(0, end2) : argv;
+  const packages = [];
+  for (let i7 = 0; i7 < words4.length; i7++) {
+    const word2 = words4[i7];
+    if (word2 === "-p" || word2 === "--package") packages.push(words4[++i7] ?? "");
+    else if (word2.startsWith("--package=")) packages.push(word2.slice("--package=".length));
+    else if (/^-p[^-]/.test(word2)) packages.push(word2.slice(2));
+  }
+  return packages.length === 1 && /^[\w-]+$/.test(packages[0]) ? packages[0] : void 0;
+}
 function testFailures(plan, output2, reportText, counts) {
   let failures;
   let complete = true;
@@ -201610,8 +202037,9 @@ function testFailures(plan, output2, reportText, counts) {
     failures = failuresFromTap(output2);
     if (OMITTED.test(output2)) complete = false;
   } else if (plan.runner === "cargo") {
-    failures = failuresFromCargo(output2);
-    if (OMITTED.test(output2)) complete = false;
+    const list6 = cargoFailureList(output2, cargoPackageOf(plan));
+    failures = list6?.failures;
+    if (OMITTED.test(output2) || list6?.complete === false) complete = false;
   } else if (plan.runner === "minitest") {
     failures = failuresFromMinitest(output2);
     if (OMITTED.test(output2)) complete = false;
@@ -203607,7 +204035,10 @@ async function runTestPlan(plan, env2, opts) {
     timeoutMs: opts.timeoutMs,
     ...opts.signal ? { signal: opts.signal } : {},
     ...env2.sandbox ? { sandbox: env2.sandbox } : {},
-    ...fullPath ? { fullOutput: { path: fullPath, maxBytes: FULL_OUTPUT_MAX_BYTES } } : {}
+    ...fullPath ? { fullOutput: { path: fullPath, maxBytes: FULL_OUTPUT_MAX_BYTES } } : {},
+    // A cargo run's failures are read from the order of two writers' lines (cargo's on its errors,
+    // libtest's on the test binaries' standard output: `cargoFailureList`): one pipe keeps it.
+    ...plan.runner === "cargo" ? { oneStream: true } : {}
   });
   if (outputDir && fullPath) await rm20(env2.outputDir ? fullPath : outputDir, { recursive: true, force: true });
   const parsed = whole2 ? result.wholeOutput ?? result.output : result.output;
@@ -205748,7 +206179,7 @@ function logRows(stdout, limit3) {
   });
   return { lines: kept.map((row) => row.line), commits: kept.map((row) => row.sha).filter((sha2) => FULL_SHA.test(sha2)), more: rows.length > limit3 };
 }
-function quoted(text2) {
+function quoted2(text2) {
   return `"${oneLine2(text2, 200)}"`;
 }
 async function resolveHistoryCommit(ctx, ref, signal) {
@@ -205823,7 +206254,7 @@ ${rows.lines.join("\n")}${rows.more ? "\n\u2026 older commits not shown (raise l
       parts.push(`${title}: stopped after ${seconds2} s${request2.path ? ": search a smaller path" : ": name a path (a file or a directory) to search less of the history"}.`);
     }
   };
-  await part(`Commits of ${at} whose message contains ${quoted(request2.query)} (any case)`, [
+  await part(`Commits of ${at} whose message contains ${quoted2(request2.query)} (any case)`, [
     ...common,
     "--regexp-ignore-case",
     "--fixed-strings",
@@ -205831,7 +206262,7 @@ ${rows.lines.join("\n")}${rows.more ? "\n\u2026 older commits not shown (raise l
     ctx.base,
     "--"
   ]);
-  const changes = `Commits of ${at} whose changes add or remove ${quoted(request2.query)}${request2.path ? ` in ${request2.path}` : ""}`;
+  const changes = `Commits of ${at} whose changes add or remove ${quoted2(request2.query)}${request2.path ? ` in ${request2.path}` : ""}`;
   let unscopedTooLong = false;
   if (!request2.path) {
     const count2 = await git(ctx, ["rev-list", "--count", `--max-count=${unscopedMax + 1}`, ctx.base, "--"], signal);
@@ -206461,6 +206892,13 @@ function failingOnBaseAlready(baseline2, after) {
   if (!now.failures.every((f8) => failingBefore.has(f8.name))) return false;
   return now.complete || after.counts !== void 0 && baseline2.counts !== void 0 && after.counts.failed <= baseline2.counts.failed;
 }
+function baseRanNoTest(baseline2) {
+  if (!baseline2?.report.ran || baseline2.report.passed === true || !baseline2.counts) return false;
+  const list6 = baseline2.failures;
+  if (!list6?.complete || list6.failures.length === 0) return false;
+  if (!list6.failures.every((f8) => f8.wholeFile === true && f8.cargo === void 0)) return false;
+  return baseline2.counts.passed === 0 && executedTests(baseline2.counts) <= list6.failures.length;
+}
 function newFailures(baseline2, after) {
   const before = new Set(baseline2.report.passed === true ? [] : (baseline2.failures?.failures ?? []).map((f8) => f8.name));
   const names2 = [...new Set((after.failures?.failures ?? []).map((f8) => f8.name))].filter((n3) => !before.has(n3));
@@ -206480,6 +206918,7 @@ function servicesGateFinding(command6, baseline2, after, before, kind) {
   const what = kind === "services" ? { missing: "the service the fix's run cannot reach", from: "a missing service", it: "the missing service", code: "failures_from_fix" } : { missing: "the hosts the sandbox refuses on the fix's run", from: "the sandbox's network", it: "the refused hosts", code: "hosts_from_fix" };
   if (baseline2.report.ran) {
     if (failingOnBaseAlready(baseline2, after)) return void 0;
+    if (baseRanNoTest(baseline2)) return void 0;
     const base = baseline2.report.passed ? `passed on the base commit in this runner${before !== void 0 ? ` (${before} test(s) executed)` : ""}` : "ran on the base commit in this runner, failing in other tests";
     const failing = newFailures(baseline2, after);
     return finding2(
@@ -206501,6 +206940,7 @@ function failingNames2(outcome) {
   return [...new Set((outcome?.failures?.failures ?? []).map((f8) => f8.name))];
 }
 function failuresNotInBaseline(baseline2, after) {
+  if (baseRanNoTest(baseline2)) return [];
   const before = new Set(baseline2 && baseline2.report.passed !== true ? failingNames2(baseline2) : []);
   return failingNames2(after).filter((name) => !before.has(name));
 }
@@ -206521,7 +206961,7 @@ function failuresConfirmedFixed(baseline2, after, confirmed) {
   return failuresPassingOnFix(baseline2, after).filter((f8) => confirmed.has(f8.name)).length;
 }
 function sameTest(a6, b6) {
-  return a6.name === b6.name && (a6.suites ?? []).join("\0") === (b6.suites ?? []).join("\0") && (a6.file ?? "") === (b6.file ?? "");
+  return a6.name === b6.name && (a6.suites ?? []).join("\0") === (b6.suites ?? []).join("\0") && (a6.file ?? "") === (b6.file ?? "") && (a6.cargo?.target ?? "") === (b6.cargo?.target ?? "");
 }
 function failureMessage(failure4) {
   return (failure4.headline.split("\n")[0] ?? "").trim().replace(/\d+(?:\.\d+)?/g, "N");
@@ -206592,12 +207032,12 @@ function kindSaid(kind) {
 function failureKind(failure4) {
   return kindSaid(classifyFailure(failure4));
 }
-function quoted2(text2) {
+function quoted3(text2) {
   const line = text2.trim();
   return JSON.stringify(line.length > 100 ? `${line.slice(0, 100)}\u2026` : line);
 }
 function quotedMessage(failure4) {
-  return quoted2(failure4.headline.split("\n")[0] ?? "");
+  return quoted3(failure4.headline.split("\n")[0] ?? "");
 }
 function packageOf(name) {
   const task = name.slice(0, Math.max(0, name.indexOf(" \u203A ")));
@@ -206632,7 +207072,11 @@ function namesOf(dir) {
 }
 function privateRoots(privateDir) {
   if (!privateDir) return [];
-  const roots = [...namesOf(join59(privateDir, "tmp")).map((root6) => ({ root: root6, as: "$TMPDIR" })), ...namesOf(join59(privateDir, "home")).map((root6) => ({ root: root6, as: "~" }))];
+  const roots = [
+    ...namesOf(join59(privateDir, "tmp")).map((root6) => ({ root: root6, as: "$TMPDIR" })),
+    ...namesOf(join59(privateDir, "home")).map((root6) => ({ root: root6, as: "~" })),
+    ...namesOf(cargoTargetDir({ privateDir })).map((root6) => ({ root: root6, as: "$CARGO_TARGET_DIR" }))
+  ];
   return roots.sort((a6, b6) => b6.root.length - a6.root.length);
 }
 var GOES_ON = /^(?:[\w~-]|\.[\w~.-])/;
@@ -206692,9 +207136,9 @@ function scriptTasks(rootManifest) {
     return [];
   }
   if (typeof script !== "string" || !/^turbo(?:[ \t]+\S+)+$/.test(script.trim())) return [];
-  const words3 = script.trim().split(/[ \t]+/).slice(1);
-  const first = words3[0] ?? "";
-  const tasks = first === "run" ? words3.slice(1) : TURBO_COMMANDS.has(first) ? [] : words3;
+  const words4 = script.trim().split(/[ \t]+/).slice(1);
+  const first = words4[0] ?? "";
+  const tasks = first === "run" ? words4.slice(1) : TURBO_COMMANDS.has(first) ? [] : words4;
   return tasks.length > 0 && tasks.every((word2) => TASK_WORD.test(word2)) ? tasks : [];
 }
 function turboThrough(pm, args) {
@@ -206764,7 +207208,7 @@ function knownFlakyGround(input2, failure4) {
   if (same) return { test: name, ground: "known_flaky", why: `${name} failed the same way on the base commit's run of ${of(same)}` };
   const said = records.filter((k6) => k6.kind !== void 0 && k6.message !== void 0);
   const sameClass = said.find((k6) => k6.kind === kind);
-  if (sameClass) return { refusal: `it failed with another message on the base commit's run of ${of(sameClass)} (${quoted2(sameClass.message ?? "")}; on the fix, ${quoted2(message2)})` };
+  if (sameClass) return { refusal: `it failed with another message on the base commit's run of ${of(sameClass)} (${quoted3(sameClass.message ?? "")}; on the fix, ${quoted3(message2)})` };
   const other = said[0];
   if (other?.kind) return { refusal: `it failed another way on the base commit's run of ${of(other)} (${kindSaid(other.kind)}; on the fix, ${kindSaid(kind)})` };
   const unsaid = records[0];
@@ -206878,13 +207322,19 @@ async function runReruns(plan, io, opts) {
     changed2 = await changedBy("turbo's dry run after the builds");
     if (changed2) return changed2;
   }
-  for (const target of plan.targets) {
+  const failed = await rerunTargets(plan.targets, io, { runs, left, minRun, no, changedBy });
+  if (failed) return failed;
+  return { passed: true, tests: plan.targets.flatMap((t2) => t2.tests.map((test) => test.name)), runs, ...plan.grounds ? { grounds: plan.grounds } : {} };
+}
+async function rerunTargets(targets, io, opts) {
+  const { runs, left, minRun, no, changedBy } = opts;
+  for (const target of targets) {
     const tests = `the tests of ${target.pkg}`;
     for (let run4 = 1; run4 <= runs; run4++) {
       const of = `run ${run4} of ${runs}`;
       if (left() < minRun) return no(`no time was left for ${of} of ${tests} on their own`);
       const outcome = await io.run(target, left());
-      changed2 = await changedBy(`${of} of ${tests} on their own`);
+      const changed2 = await changedBy(`${of} of ${tests} on their own`);
       if (changed2) return changed2;
       if (outcome.timedOut) return no(`${tests} did not finish ${of} on their own in the time left`);
       if (!outcome.report.ran) return no(`${tests} could not run on their own (${of}): ${outcome.report.reason ?? outcome.report.summary}`);
@@ -206897,7 +207347,7 @@ async function runReruns(plan, io, opts) {
       if (missing2) return no(`${missing2.name} was not reported as passed on ${of} of ${tests} on their own (skipped, or not run)`);
     }
   }
-  return { passed: true, tests: plan.targets.flatMap((t2) => t2.tests.map((test) => test.name)), runs, ...plan.grounds ? { grounds: plan.grounds } : {} };
+  return void 0;
 }
 function rerunLine(result, mask = (t2) => t2) {
   const one = result.tests.length === 1;
@@ -209010,8 +209460,8 @@ function ownCheckoutLines(commands6, ctx) {
   const name = (ctx.repository.split("/")[1] ?? "").toLowerCase();
   const rootDirs = new Set([...ctx.files].filter((f8) => f8.includes("/")).map((f8) => f8.split("/")[0].toLowerCase()));
   for (let i7 = 0; i7 < commands6.length; i7++) {
-    const words3 = commandWords(commands6[i7].text);
-    const clone3 = words3.length === 1 ? words3[0] : void 0;
+    const words4 = commandWords(commands6[i7].text);
+    const clone3 = words4.length === 1 ? words4[0] : void 0;
     if (clone3 && commandName(clone3) === "git" && clone3[1] === "clone") {
       const args = clone3.slice(2).filter((w) => !w.startsWith("-"));
       const url2 = (args[0] ?? "").toLowerCase().replace(/\/+$/, "");
@@ -209029,8 +209479,8 @@ function ownCheckoutLines(commands6, ctx) {
       }
       continue;
     }
-    if (words3.length === 1 && commandName(words3[0]) === "cd") {
-      const target = (words3[0][1] ?? "").toLowerCase().replace(/\/+$/, "");
+    if (words4.length === 1 && commandName(words4[0]) === "cd") {
+      const target = (words4[0][1] ?? "").toLowerCase().replace(/\/+$/, "");
       if (target && target === name && !rootDirs.has(target)) out.add(i7);
     }
   }
@@ -210094,9 +210544,9 @@ var PreparationRegistry = class {
   }
   /** V8's named files: a script it runs, the target or the package script it names, at the base commit. */
   async #namedFiles(text2, cwd) {
-    const words3 = commandWords(text2)[0];
-    if (!words3 || words3.length === 0) return void 0;
-    const first = words3[0];
+    const words4 = commandWords(text2)[0];
+    if (!words4 || words4.length === 0) return void 0;
+    const first = words4[0];
     const blobAt = async (word2) => {
       const rel = posix13.normalize(posix13.join(cwd || ".", word2));
       if (rel.startsWith("../") || rel === "..") return void 0;
@@ -210108,20 +210558,20 @@ var PreparationRegistry = class {
       if (!entry2) return "not_found";
       return entry2.mode === "100644" ? "not_executable" : void 0;
     }
-    const name = commandName(words3);
+    const name = commandName(words4);
     if (INTERPRETERS.has(name)) {
-      const arg = words3.slice(1).find((w) => !w.startsWith("-"));
+      const arg = words4.slice(1).find((w) => !w.startsWith("-"));
       if (arg !== void 0 && (arg.includes("/") || SCRIPT_EXTENSION2.test(arg)) && !await blobAt(arg)) return "not_found";
       return void 0;
     }
-    if ((name === "make" || name === "just" || name === "task") && words3.length === 2 && !words3[1].startsWith("-")) {
-      return await this.#declaresTarget(cwd, name, words3[1]) ? void 0 : "not_found";
+    if ((name === "make" || name === "just" || name === "task") && words4.length === 2 && !words4[1].startsWith("-")) {
+      return await this.#declaresTarget(cwd, name, words4[1]) ? void 0 : "not_found";
     }
-    const isRun = (name === "npm" || name === "pnpm" || name === "yarn" || name === "bun") && (words3[1] === "run" || words3[1] === "run-script");
-    const isComposer = name === "composer" && (words3[1] === "run" || words3[1] === "run-script");
-    const isDeno = name === "deno" && words3[1] === "task";
-    if ((isRun || isComposer || isDeno) && words3[2] && !words3[2].startsWith("-")) {
-      return await this.declaredScript(cwd, words3[2]) === void 0 ? "not_found" : void 0;
+    const isRun = (name === "npm" || name === "pnpm" || name === "yarn" || name === "bun") && (words4[1] === "run" || words4[1] === "run-script");
+    const isComposer = name === "composer" && (words4[1] === "run" || words4[1] === "run-script");
+    const isDeno = name === "deno" && words4[1] === "task";
+    if ((isRun || isComposer || isDeno) && words4[2] && !words4[2].startsWith("-")) {
+      return await this.declaredScript(cwd, words4[2]) === void 0 ? "not_found" : void 0;
     }
     return void 0;
   }
@@ -210970,8 +211420,8 @@ function changeTokens(numbered2) {
   return { identifiers: rarest(identifiers, MAX_IDENTIFIERS), literals: rarest(literals, MAX_LITERALS) };
 }
 function phraseOf(identifier) {
-  const words3 = identifier.replace(/([a-z0-9])([A-Z])/g, "$1 $2").split(/[_\s$]+/).filter(Boolean).map((w) => w.toLowerCase());
-  return words3.length >= 2 ? words3.join(" ") : void 0;
+  const words4 = identifier.replace(/([a-z0-9])([A-Z])/g, "$1 $2").split(/[_\s$]+/).filter(Boolean).map((w) => w.toLowerCase());
+  return words4.length >= 2 ? words4.join(" ") : void 0;
 }
 var escapeRegExp4 = (text2) => text2.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 var MAX_PHRASE_WORDS = 6;
@@ -210980,12 +211430,12 @@ function blockWords(text2) {
   for (const match of text2.matchAll(/[\w$]+/g)) if (/^[A-Za-z_$]/.test(match[0])) identifiers.add(match[0]);
   const phrases2 = /* @__PURE__ */ new Set();
   const lower2 = text2.toLowerCase();
-  const words3 = [...lower2.matchAll(/\w+/g)];
-  for (let i7 = 0; i7 < words3.length; i7++) {
-    let phrase2 = words3[i7][0];
-    let end2 = (words3[i7].index ?? 0) + phrase2.length;
-    for (let j6 = i7 + 1; j6 < words3.length && j6 - i7 < MAX_PHRASE_WORDS; j6++) {
-      const next = words3[j6];
+  const words4 = [...lower2.matchAll(/\w+/g)];
+  for (let i7 = 0; i7 < words4.length; i7++) {
+    let phrase2 = words4[i7][0];
+    let end2 = (words4[i7].index ?? 0) + phrase2.length;
+    for (let j6 = i7 + 1; j6 < words4.length && j6 - i7 < MAX_PHRASE_WORDS; j6++) {
+      const next = words4[j6];
       if (next.index !== end2 + 1 || lower2[end2] !== " ") break;
       phrase2 = `${phrase2} ${next[0]}`;
       end2 = (next.index ?? 0) + next[0].length;
@@ -210996,14 +211446,14 @@ function blockWords(text2) {
 }
 function scoreOf(text2, tokens2) {
   let score = 0;
-  const words3 = blockWords(text2);
+  const words4 = blockWords(text2);
   for (const identifier of tokens2.identifiers) {
     const phrase2 = phraseOf(identifier);
-    if (words3.identifiers.has(identifier) || phrase2 && words3.phrases.has(phrase2)) score += 1;
+    if (words4.identifiers.has(identifier) || phrase2 && words4.phrases.has(phrase2)) score += 1;
   }
   for (const literal2 of tokens2.literals) {
     const phrase2 = /^[A-Za-z_$][\w$]*$/.test(literal2) ? phraseOf(literal2) : void 0;
-    if (phrase2 && words3.phrases.has(phrase2) || text2.includes(literal2) && new RegExp(`(?:^|[^\\w])${escapeRegExp4(literal2)}(?![\\w])`).test(text2)) score += 2;
+    if (phrase2 && words4.phrases.has(phrase2) || text2.includes(literal2) && new RegExp(`(?:^|[^\\w])${escapeRegExp4(literal2)}(?![\\w])`).test(text2)) score += 2;
   }
   return score;
 }
@@ -211171,8 +211621,8 @@ var BY_EXTENSION = [
   [/\.(?:c|cc|cpp|cxx|h|hh|hpp|hxx|cmake)$/, "cpp"]
 ];
 function ecosystemOfPath(path6) {
-  const posix15 = path6.replace(/\\/g, "/");
-  const name = posix15.slice(posix15.lastIndexOf("/") + 1);
+  const posix16 = path6.replace(/\\/g, "/");
+  const name = posix16.slice(posix16.lastIndexOf("/") + 1);
   const named = BY_NAME[name];
   if (named) return named;
   if (/^requirements[\w.-]*\.txt$/.test(name)) return "python";
@@ -211400,13 +211850,13 @@ function rustScope(repoPath, root6, paths) {
   const touched = /* @__PURE__ */ new Set();
   let all = false;
   for (const path6 of paths) {
-    const posix15 = path6.replace(/\\/g, "/");
+    const posix16 = path6.replace(/\\/g, "/");
     const atRoot = root6 ? `${root6}/` : "";
-    if (posix15 === `${atRoot}Cargo.lock` || posix15 === `${atRoot}Cargo.toml` && rootManifest?.workspace) {
+    if (posix16 === `${atRoot}Cargo.lock` || posix16 === `${atRoot}Cargo.toml` && rootManifest?.workspace) {
       all = true;
       continue;
     }
-    const crate = crateDirOf(repoPath, posix15);
+    const crate = crateDirOf(repoPath, posix16);
     if (crate === void 0) continue;
     const abs = resolve14(repoPath, crate);
     const users = dependents(abs);
@@ -211627,7 +212077,8 @@ async function runSuite(suite, env2, opts) {
     }
     await opts.before?.();
     const outcome = await runTestPlan(run4.plan, env2, { timeoutMs: left, cwd: run4.cwd, listResults: true, ...opts.signal ? { signal: opts.signal } : {} });
-    outcomes.push(outcome);
+    const unexplained = outcome.report.ran && outcome.report.passed === false && (outcome.failures?.failures.length ?? 0) === 0;
+    outcomes.push(unexplained ? { ...outcome, failures: { failures: [], complete: false } } : outcome);
     results.push(...outcome.results ?? []);
     if (outcome.notRun === "stopped") break;
   }
@@ -211824,11 +212275,30 @@ function suiteVerdict(input2) {
   return {
     status: "failed",
     findings: [error64(`The ${label} tests fail on the fix${listed4 ? `: ${listed4}` : ""}`, `${suiteCommand(suite)}: ${listed4 || after.report.summary.split("\n")[0] || "failed"}`)],
-    report: { ...base, passed: false }
+    report: { ...base, passed: false },
+    byTests: true
+  };
+}
+function rerunVerdict(failed, reruns, line, mask) {
+  const { reason: _reason, ...report } = failed.report;
+  return {
+    status: "rerun_passed",
+    findings: [
+      {
+        kind: "other",
+        severity: "warning",
+        code: "suite_passed_on_rerun",
+        message: mask(`${line}. The suite as the harness runs it did not pass on the fix: a person reviews it before it is merged.`).slice(0, 2e3),
+        detail: mask(`${report.command}: ${reruns.tests.join("; ")} (${reruns.runs} of ${reruns.runs} runs on ${reruns.tests.length === 1 ? "its" : "their"} own)`).slice(0, 2e3)
+      }
+    ],
+    report: { ...report, passed: true, summary: mask(`${report.summary.split("\n")[0] ?? ""}
+${line}`).slice(0, 2e3), reruns },
+    belowE3: "suite_passed_on_rerun"
   };
 }
 function suiteLine(report) {
-  const status = !report.ran ? report.environment ? "could not run here" : "not run" : report.passed ? "passed" : report.pre_existing?.length ? "failing on the base commit too" : "failed";
+  const status = !report.ran ? report.environment ? "could not run here" : "not run" : report.passed ? report.reruns ? `passed when its failing tests ran on their own, ${report.reruns.runs} of ${report.reruns.runs}` : "passed" : report.pre_existing?.length ? "failing on the base commit too" : "failed";
   return `${report.label} ${report.scope.join(", ")}: ${status}: ${report.summary.split("\n")[0] ?? ""}`.slice(0, 500);
 }
 var MAX_WORKFLOWS = 20;
@@ -212002,6 +212472,200 @@ function suiteHeadline(suite) {
   return `${suite.label} ${suite.scope.join(", ")}${suite.root ? ` (in ${suite.root})` : ""}`;
 }
 
+// ../runner/src/tests/suite-rerun.ts
+import { posix as posix14 } from "node:path";
+var MIN_RUN_MS3 = 5e3;
+function suiteRerunApplies(suite) {
+  return suite.ecosystem === "rust" && suite.configured === void 0 && (suite.crates?.length ?? 0) > 0 && suite.runs.length > 0 && suite.runs.every((run4) => run4.plan.runner === "cargo" && run4.plan.generatedCargo === true && run4.plan.argv?.[0] === "cargo" && run4.plan.argv[1] === "test");
+}
+var RUST_RUN_DEFINITION = /(?:^|\/)(?:Cargo\.toml|Cargo\.lock|build\.rs|rust-toolchain(?:\.toml)?|\.tool-versions)$|(?:^|\/)\.cargo\/config(?:\.toml)?$/;
+function changesHowRustTestsRun(changes) {
+  return changes.find((c6) => RUST_RUN_DEFINITION.test(c6.path))?.path;
+}
+function cargoTargetOf(target) {
+  const words4 = target.trim().split(/\s+/);
+  if (words4[0] !== "-p" || !/^[\w-]+$/.test(words4[1] ?? "")) return void 0;
+  const crate = words4[1];
+  const rest = words4.slice(2);
+  if (rest.length === 1 && (rest[0] === "--lib" || rest[0] === "--doc")) return { crate, kind: rest[0] === "--lib" ? "lib" : "doc" };
+  if (rest.length === 2 && (rest[0] === "--bin" || rest[0] === "--test") && /^[\w-]+$/.test(rest[1])) return { crate, kind: rest[0] === "--bin" ? "bin" : "test", name: rest[1] };
+  return void 0;
+}
+function targetLabel(target) {
+  return `${target.crate} ${target.kind === "lib" || target.kind === "doc" ? `--${target.kind}` : `--${target.kind} ${target.name ?? ""}`}`;
+}
+function attributesOf(text2, at, own2) {
+  const above = text2.slice(0, at).split("\n");
+  above.pop();
+  const out = [own2];
+  for (let i7 = above.length - 1; i7 >= 0 && /^\s*#!?\[/.test(above[i7]); i7--) out.push(above[i7]);
+  return out;
+}
+function declaration(name, inline) {
+  return new RegExp(`^[ \\t]*((?:#!?\\[[^\\]\\n]*\\][ \\t]*)*)(?:pub(?:[ \\t]*\\([^)\\n]*\\))?[ \\t]+)?mod[ \\t]+(?:r#)?${name}[ \\t]*${inline ? "\\{" : ";"}`, "gm");
+}
+function childDir(file2, root6) {
+  const dir = posix14.dirname(file2);
+  const base = posix14.basename(file2);
+  return root6 || base === "mod.rs" ? dir : posix14.join(dir, base.replace(/\.rs$/, ""));
+}
+async function rustTestFile(read, root6, modules) {
+  let file2 = root6;
+  let isRoot = true;
+  let inline = false;
+  const chain2 = [root6];
+  for (const segment of modules) {
+    if (!/^\w+$/.test(segment)) return { reason: `its module ${JSON.stringify(segment.slice(0, 100))} is not a plain name` };
+    const text2 = await read(file2);
+    if (text2 === void 0) return { reason: `${file2} cannot be read` };
+    if (/\binclude!\s*\(/.test(text2)) return { reason: `${file2} includes another file's text (include!), so which file holds the test cannot be told` };
+    const outline = [...text2.matchAll(declaration(segment, false))];
+    const inlined = [...text2.matchAll(declaration(segment, true))];
+    if (outline.length > 0 && inlined.length > 0) return { reason: `${file2} declares a module ${segment} both in its own text and as a file` };
+    if (inlined.length > 0) {
+      inline = true;
+      continue;
+    }
+    const [only, ...more2] = outline;
+    if (only) {
+      if (inline || more2.length > 0) return { reason: `which file holds its module ${segment} (declared in ${file2}) cannot be told` };
+      if (attributesOf(text2, only.index ?? 0, only[1] ?? "").some((line) => /\bpath\b/.test(line))) return { reason: `${file2} declares its module ${segment} with a path of its own (#[path])` };
+      const dir = childDir(file2, isRoot);
+      const found = [];
+      for (const candidate of [posix14.join(dir, `${segment}.rs`), posix14.join(dir, segment, "mod.rs")]) if (await read(candidate) !== void 0) found.push(candidate);
+      const [next, other] = found;
+      if (!next || other) return { reason: `the file of its module ${segment} (declared in ${file2}) is ${next ? "there twice" : "not there"}` };
+      file2 = next;
+      isRoot = false;
+      chain2.push(file2);
+      continue;
+    }
+    break;
+  }
+  return { file: file2, chain: chain2 };
+}
+async function placeRustTest(failure4, suite, read) {
+  if (!failure4.cargo) return { reason: "cargo did not say which target ran it" };
+  const target = cargoTargetOf(failure4.cargo.target);
+  if (!target) return { reason: `its target (${failure4.cargo.target.slice(0, 100)}) is not a crate's library, binary, integration test or doc-tests` };
+  const crate = (suite.crates ?? []).find((c6) => c6.name === target.crate);
+  if (!crate) return { reason: `its crate ${target.crate} is not one of the suite's` };
+  const name = `${targetLabel(target)} \u203A ${failure4.name}`;
+  const inside2 = (path6) => !path6.startsWith("../") && path6 !== ".." && !posix14.isAbsolute(path6) && (crate.dir === "" || path6.startsWith(`${crate.dir}/`));
+  if (target.kind === "doc") {
+    const file2 = posix14.normalize(posix14.join(posix14.normalize(suite.root || "."), failure4.cargo.test.split(" - ")[0] ?? ""));
+    if (!/\.rs$/.test(file2) || !inside2(file2)) return { reason: `the file its name gives is not a file of ${crate.name}` };
+    return { target, file: file2, chain: [file2], name };
+  }
+  if (!failure4.file) return { reason: "cargo did not say which file is its target's root" };
+  const root6 = posix14.normalize(posix14.join(crate.dir || ".", failure4.file));
+  if (!inside2(root6)) return { reason: `its target's root (${failure4.file}) is not a file of ${crate.name}` };
+  const placed2 = await rustTestFile(read, root6, failure4.cargo.test.split("::").slice(0, -1));
+  return "reason" in placed2 ? placed2 : { target, ...placed2, name };
+}
+function runOf(suite, kind) {
+  const flag = kind === "lib" ? "--lib" : kind === "bin" ? "--bins" : kind === "test" ? "--test" : "--doc";
+  const cargoWords = (argv) => argv.includes("--") ? argv.slice(0, argv.indexOf("--")) : argv;
+  return suite.runs.find((run4) => cargoWords(run4.plan.argv ?? []).includes(flag))?.plan.argv;
+}
+function targetArgv(run4, target, tests) {
+  const dashes = run4.indexOf("--");
+  const libtest = dashes >= 0 ? run4.slice(dashes + 1) : [];
+  const selection = run4.includes("--workspace") ? ["--workspace"] : ["-p", target.crate];
+  const only = target.kind === "lib" ? ["--lib"] : target.kind === "doc" ? ["--doc"] : [`--${target.kind}`, target.name ?? ""];
+  return ["cargo", "test", "--no-fail-fast", ...selection, ...only, "--", ...libtest, ...target.kind === "doc" ? [] : ["--exact"], ...tests];
+}
+async function suiteRerunEligibility(input2) {
+  const { suite, after, baseline: baseline2 } = input2;
+  const no = (reason2) => ({ eligible: false, reason: reason2 });
+  if (!suiteRerunApplies(suite)) return no("only a Rust suite's own cargo runs are rerun test by test (another language's suite, or a configured command, is not read test by test to that bar)");
+  if (!after.report.ran || after.report.passed !== false) return no("the suite did not fail on the fix");
+  if (after.timedOut) return no("the run on the fix did not finish in its time");
+  const defines = changesHowRustTestsRun(input2.changes);
+  if (defines) return no(`the change edits ${defines}, which defines how cargo builds and runs the tests (a manifest, the lockfile, a build script, cargo's configuration, the toolchain's pin), so the fix's run of the suite is not the base commit's run it is compared with`);
+  if (input2.stepsChanged?.length) return no(`the change edits what the steps before the suite's install read (${input2.stepsChanged.slice(0, 3).join(", ")}), so the fix's run of the suite is not the base commit's run it is compared with`);
+  const list6 = after.failures;
+  if (!list6) return no("the run does not name its failing tests");
+  if (!list6.complete) return no("the run does not name every failing test (a line of libtest that did not read whole, a binary cargo says failed with none of its tests failing)");
+  const whole2 = list6.failures.find((f8) => f8.wholeFile || f8.phase === "setup");
+  if (whole2) return no(`${whole2.name}: ${whole2.wholeFile ? "the test binary stopped before its tests finished, not one test of it" : "a target did not compile"}`);
+  if (after.counts?.failed !== list6.failures.length) return no(`the run counts ${after.counts?.failed ?? "no"} failure(s) and names ${list6.failures.length}`);
+  if (list6.failures.length === 0) return no("the run names no failing test");
+  if (list6.failures.length > RERUN_MAX_TESTS) return no(`${list6.failures.length} tests fail on the fix, and the rerun takes at most ${RERUN_MAX_TESTS}`);
+  if (!baseline2?.report.ran) return no("the suite's tests did not run on the base commit");
+  const changed2 = new Set(input2.changes.map((c6) => c6.path));
+  const grounds = /* @__PURE__ */ new Map();
+  const byTarget = /* @__PURE__ */ new Map();
+  for (const failure4 of list6.failures) {
+    const name = failure4.name;
+    if (input2.isChangeTest(failure4)) return no(`${name}: a test the change adds or edits`);
+    if (!failure4.headline.split("\n")[0]?.trim()) return no(`${name}: the run does not say how it failed`);
+    const placed2 = await placeRustTest(failure4, suite, input2.read);
+    if ("reason" in placed2) return no(`${name}: ${placed2.reason}`);
+    for (const file2 of placed2.chain) {
+      if (changed2.has(file2)) return no(`the change edits ${file2 === placed2.file ? "its file" : "a file that declares its module"} (${file2})`);
+      if (!await input2.inBase(file2)) return no(`${name}: ${file2} is not a file of the base commit`);
+    }
+    if (failedTheSameWayOnBase(baseline2, failure4)) grounds.set(failure4, { test: name, ground: "base_commit", why: `${name} also failed, the same way, on the suite's run on the base commit` });
+    else {
+      const ground = knownFlakyGround(input2, { ...failure4, name: placed2.name, file: placed2.file, suites: [] });
+      if ("refusal" in ground) return no(`${notTheSameWay(baseline2, failure4).replace("the base commit's run", "the suite's run on the base commit")} (${ground.refusal})`);
+      grounds.set(failure4, { ...ground, test: name });
+    }
+    const key = targetLabel(placed2.target);
+    byTarget.set(key, { target: placed2.target, tests: [...byTarget.get(key)?.tests ?? [], failure4] });
+  }
+  const targets = [];
+  for (const [label, { target, tests }] of byTarget) {
+    const run4 = runOf(suite, target.kind);
+    if (!run4) return no(`no run of the suite ran ${label}`);
+    targets.push({ pkg: label, argv: targetArgv(run4, target, tests.map((t2) => t2.cargo?.test ?? "")), tests });
+  }
+  const said = targets.flatMap((t2) => t2.tests.map((test) => grounds.get(test))).filter((g6) => g6 !== void 0);
+  return { eligible: true, targets, ...said.some((g6) => g6.ground !== "base_commit") ? { grounds: said } : {} };
+}
+async function suiteBaselineFailingTests(suite, outcome, repoPath, read, mask, privateDir) {
+  if (!suiteRerunApplies(suite) || outcome.report.passed !== false || !outcome.failures) return void 0;
+  const out = [];
+  for (const failure4 of outcome.failures.failures) {
+    if (out.length >= FAILING_NAMES_MAX) break;
+    if (failure4.wholeFile || failure4.phase === "setup") continue;
+    const placed2 = await placeRustTest(failure4, suite, read);
+    if ("reason" in placed2 || placed2.file.length > KNOWN_FLAKY_NAME_CHARS) continue;
+    out.push({ name: mask(placed2.name).slice(0, KNOWN_FLAKY_NAME_CHARS), suites: [], file: placed2.file, ...recordedFailure(failure4, repoPath, mask, privateDir) });
+  }
+  return out.length > 0 ? out : void 0;
+}
+async function runSuiteReruns(plan, io, opts) {
+  const runs = Math.max(1, opts.runs ?? RERUN_RUNS);
+  const minRun = opts.minRunMs ?? MIN_RUN_MS3;
+  const mask = opts.mask ?? ((text2) => text2);
+  const deadline = io.now() + opts.budgetMs;
+  const left = () => deadline - io.now();
+  const because = plan.grounds?.some((g6) => g6.ground !== "base_commit") ? ` (rerun because ${[...new Set(plan.grounds.map((g6) => mask(g6.why)))].join("; ").slice(0, 280)})` : "";
+  const no = (reason2) => ({ passed: false, reason: `${mask(reason2).slice(0, 600 - because.length)}${because}` });
+  const changedBy = async (step) => {
+    const changed3 = await io.treeChange();
+    return changed3 ? no(`${step} left the working copy other than the fix's: ${changed3}`) : void 0;
+  };
+  if (left() < minRun) return no("no time was left for it");
+  const prepared = await io.prepare(left());
+  if (prepared) return no(`the fix could not be prepared again for it: ${prepared}`);
+  const changed2 = await changedBy("its preparation");
+  if (changed2) return changed2;
+  const failed = await rerunTargets(plan.targets, io, { runs, left, minRun, no, changedBy });
+  if (failed) return failed;
+  return { passed: true, tests: plan.targets.flatMap((t2) => t2.tests.map((test) => test.name)), runs, ...plan.grounds ? { grounds: [...plan.grounds] } : {} };
+}
+function suiteRerunLine(what, result, mask = (t2) => t2) {
+  const one = result.tests.length === 1;
+  const passed = `${one ? "it" : "they"} passed when run on ${one ? "its" : "their"} own, ${result.runs} of ${result.runs}: ${result.tests.map(mask).join("; ")}`;
+  if (result.grounds?.some((g6) => g6.ground !== "base_commit")) {
+    return `The failing test${one ? " of the" : "s of the"} ${what} tests ${one ? "was" : "were"} rerun because ${[...new Set(result.grounds.map((g6) => mask(g6.why)))].join("; ")}, and ${passed}`;
+  }
+  return `The failing test${one ? "" : "s"} of the ${what} tests also failed, the same way, on their run on the base commit, and ${passed}`;
+}
+
 // ../runner/src/tests/change-tests.ts
 import { basename as basename7, dirname as dirname24, join as join69 } from "node:path";
 var MAX_CHANGE_TESTS = 20;
@@ -212161,8 +212825,10 @@ function libtestNameIs(result, path6) {
   const head = result.slice(0, cut);
   return head === path6 || head.endsWith(`::${path6}`);
 }
+var DOC_TEST_NAME = /^\S+\.rs - .+ \(line \d+\)(?: - .+)?$/;
 function rustMatches(unit, result, loose) {
   const { test, name } = unit;
+  if (DOC_TEST_NAME.test(result.name)) return false;
   const file2 = result.file ? stripFile(result.file) : void 0;
   const target = rustTargetOf(test);
   const own2 = [unit.module, name].filter(Boolean).join("::");
@@ -213124,6 +213790,22 @@ async function prepareForRerun(ctx, fix, timeoutMs) {
   if (prepared.failure) return installFailureLine(prepared.failure);
   if (prepared.rewritten.length > 0) return `its preparation writes files the fix changes (${prepared.rewritten.slice(0, 5).join(", ")})`;
   return void 0;
+}
+async function prepareForSuiteRerun(ctx, fix, state3, env2, timeoutMs) {
+  await ctx.quiesce?.();
+  if (!fix.canonical) return "the working copy the checks start from was not made from the records taken before the agent";
+  const restored = await restoreCanonical(ctx, fix, `the ${state3.suite.label} tests' run`);
+  if (restored.own.length > 0) return "the suite's run on the fix wrote over files the fix changes";
+  if (restored.left.length > 0) return `what the suite's run changed could not all be put back (${someOf3(restored.left)})`;
+  if (restored.unrecorded.length > 0) return new UnrecordedBytes(restored.unrecorded, "what the suite's run changed could not all be put back").message;
+  if (restored.unverifiable) return restored.unverifiable;
+  try {
+    const failure4 = await prepareSuiteRun(ctx, fix, state3, env2, Math.min(timeoutMs, REINSTALL_MAX_MS));
+    return failure4 ? installFailureLine(failure4) : void 0;
+  } catch (error64) {
+    if (error64 instanceof PrivateStateUnverifiable) return error64.message;
+    throw error64;
+  }
 }
 function someOf3(paths) {
   return `${paths.slice(0, 5).join(", ")}${paths.length > 5 ? ` and ${paths.length - 5} more` : ""}`;
@@ -214208,9 +214890,68 @@ async function verifyAndPropose(ctx, salvaging) {
     await backToFix("the base commit's run of the tests of other languages");
   }
   const changeTestNames = changeTests.flatMap((t2) => t2.names ?? []);
+  const isChangeTest = (f8) => changeTestNames.some((name) => f8.name === name || f8.name.endsWith(`::${name}`));
   let collectedNothing = false;
+  const suiteNotRerun = [];
+  const rerunSuite = async (state3, after, failed) => {
+    const what = `${state3.suite.label} ${state3.suite.scope.join(", ")}`;
+    const said = { ecosystem: state3.suite.ecosystem, scope: state3.suite.scope, command: suiteCommand(state3.suite) };
+    let eligible = false;
+    let decided;
+    try {
+      const steps = ctx.testEnv.beforeInstall?.afterAgent(planKeyOf(state3.suite.ecosystem, state3.suite.configured === "command" ? "" : state3.suite.root));
+      const eligibility = await suiteRerunEligibility({
+        suite: state3.suite,
+        repoPath,
+        // Decision 95: a message is compared with the history without this job's TMPDIR, HOME and cargo's target directory.
+        privateDir: ctx.testEnv.privateDir,
+        baseline: state3.baseline,
+        after,
+        changes,
+        isChangeTest,
+        read: (path6) => textOf("tree", path6),
+        inBase: async (path6) => (await git2.run(["cat-file", "-e", `${base}:${path6}`], { overrides, signal: ctx.signal })).exitCode === 0,
+        ...steps?.changedInputs.length ? { stepsChanged: steps.changedInputs } : {},
+        knownFlaky: ctx.payload.known_flaky_tests ?? [],
+        now: Date.now(),
+        mask
+      });
+      eligible = eligibility.eligible;
+      const run4 = state3.suite.runs[0];
+      if (eligibility.eligible && run4) {
+        const env2 = envOf2(state3);
+        decided = await runSuiteReruns(
+          eligibility,
+          {
+            prepare: (ms) => prepareForSuiteRerun(ctx, fixFiles, state3, env2, ms),
+            treeChange: () => fixFiles.canonical ? rerunTreeChange(ctx, fixFiles) : Promise.resolve("the working copy the checks start from was not recorded"),
+            run: async (target, timeoutMs) => {
+              await ctx.quiesce?.();
+              return runTestPlan({ ...run4.plan, command: target.argv.join(" "), argv: target.argv }, env2, { timeoutMs: Math.max(1e3, timeoutMs), cwd: run4.cwd, listResults: true, signal: ctx.signal });
+            },
+            now: clock
+          },
+          { budgetMs: Math.min(RERUN_MAX_MS, testsLeft()), mask, ...ctx.evidence?.minRunMs !== void 0 ? { minRunMs: ctx.evidence.minRunMs } : {} }
+        );
+      } else decided = { passed: false, reason: mask(eligibility.eligible ? "the suite has no run" : eligibility.reason) };
+    } catch (error64) {
+      if (isHarnessError(error64) || ctx.signal.aborted) throw error64;
+      decided = { passed: false, reason: mask(`the rerun could not run: ${error64 instanceof Error ? error64.message : String(error64)}`).slice(0, 600) };
+    }
+    if (ctx.signal.aborted) throw ctx.signal.reason;
+    if (decided.passed) {
+      const reruns2 = rerunReport(decided, mask);
+      const line = suiteRerunLine(what, { tests: reruns2.tests, runs: reruns2.runs, ...decided.grounds ? { grounds: decided.grounds } : {} }, mask);
+      ctx.events.warn("tests.suite_rerun", line.slice(0, 500), { ...said, passed: true, tests: reruns2.tests, runs: reruns2.runs, ...decided.grounds ? { grounds: decided.grounds.map((g6) => mask(g6.why).slice(0, 300)) } : {} });
+      return rerunVerdict(failed, reruns2, line, mask);
+    }
+    suiteNotRerun.push(`Not accepted on a rerun of the failing ${what} tests on their own: ${decided.reason}${decided.reason.endsWith(".") ? "" : "."}`);
+    ctx.events.info("tests.suite_rerun", `The failing ${what} tests were not accepted on a rerun of them on their own: ${decided.reason}`.slice(0, 500), { ...said, passed: false, eligible, reason: decided.reason.slice(0, 500) });
+    return failed;
+  };
   for (const [state3, after] of suiteRuns) {
-    const verdict = suiteVerdict({ state: state3, after, isChangeTest: (f8) => changeTestNames.some((name) => f8.name === name || f8.name.endsWith(`::${name}`)), mask });
+    let verdict = suiteVerdict({ state: state3, after, isChangeTest, mask });
+    if (verdict.byTests && !environment && tests.passed !== false && !verify.findings.some((f8) => f8.severity === "error")) verdict = await rerunSuite(state3, after, verdict);
     let stop;
     if (verdict.status === "not_run" && !after.report.ran) {
       if (after.report.reason_code === "no_time_left" || after.timedOut) stop = testsTimeFailure(state3.suite, after.report.reason ?? "no time was left to run them on the fix");
@@ -214396,7 +215137,7 @@ async function verifyAndPropose(ctx, salvaging) {
     ctx.events.warn(
       "fix.rejected",
       block ? environment && ownErrors.length === 0 && !testsFailedToo && !ownTestsErrors ? "The tests could not run here" : block === "verification_failed" ? "Verification failed" : "Tests failed" : "Not proven, closed in a hurry",
-      { verify_report: verify, tests, diff_stats: stats, block: block ?? "wrapped_up_unproven", ...notRerun ? { rerun: notRerun } : {} }
+      { verify_report: verify, tests, diff_stats: stats, block: block ?? "wrapped_up_unproven", ...notRerun ? { rerun: notRerun } : {}, ...suiteNotRerun.length ? { suite_reruns: suiteNotRerun } : {} }
     );
     const notRunOnly = otherErrors.length === 0 && !testsFailedToo && testsErrors.length > 0 && testsErrors.every((f8) => f8.code === "suite_not_run");
     const also = testsFailedToo || ownTestsErrors ? " The fix also did not pass the project tests." : ownErrors.length > 0 ? " The fix also did not pass the automatic verification." : "";
@@ -214420,6 +215161,7 @@ async function verifyAndPropose(ctx, salvaging) {
         verifyErrors(verify),
         testsLine(tests),
         notRerun ? `Not accepted on a rerun of the failing packages' tests on their own: ${notRerun}${notRerun.endsWith(".") ? "" : "."}` : void 0,
+        ...suiteNotRerun,
         `Changed files (${stats.files_changed}): ${changed2}`
       ],
       {
@@ -214709,16 +215451,16 @@ async function runAgentSuites(ctx, opts) {
   return runs;
 }
 function checkedTestPath(repoPath, path6) {
-  const posix15 = path6.replace(/\\/g, "/").replace(/^\.\//, "");
-  if (!posix15 || posix15.length > 300 || posix15.startsWith("-") || posix15.startsWith("/") || posix15.split("/").includes("..")) return { refused: "not a repository-relative path" };
+  const posix16 = path6.replace(/\\/g, "/").replace(/^\.\//, "");
+  if (!posix16 || posix16.length > 300 || posix16.startsWith("-") || posix16.startsWith("/") || posix16.split("/").includes("..")) return { refused: "not a repository-relative path" };
   try {
-    const real3 = realpathSync15(join72(repoPath, posix15));
+    const real3 = realpathSync15(join72(repoPath, posix16));
     const root6 = realpathSync15(repoPath);
     if (real3 !== root6 && !real3.startsWith(`${root6}/`)) return { refused: "outside the repository" };
   } catch {
     return { refused: "not found" };
   }
-  return posix15;
+  return posix16;
 }
 async function runChosenTests(ctx, paths, opts) {
   const started = performance.now();
@@ -215315,7 +216057,9 @@ function triageEvidence(agent, check2) {
     // Decision 111: the model provider's web searches and the pages read (builtin agent only).
     ...agent?.web ? { web: { ...agent.web } } : {},
     // Decision 116 (A): the negative statements of the claims and of the draft (builtin agent only).
-    ...agent?.negatives ? { negatives: { ...agent.negatives, unsearched: [...agent.negatives.unsearched] } } : {}
+    ...agent?.negatives ? { negatives: { ...agent.negatives, unsearched: [...agent.negatives.unsearched] } } : {},
+    // Round 123: what the draft asks the customer, and how much of it with no cause open (builtin agent only).
+    ...agent?.questions ? { questions: { ...agent.questions } } : {}
   };
 }
 var COUNT_LABELS = [
@@ -215333,8 +216077,9 @@ function logTriageEvidence(events, evidence, extra) {
   const unknown2 = evidence.reply_names?.unknown ?? 0;
   const names2 = evidence.reply_names ? `; draft: ${evidence.reply_names.named} name(s) of the product, ${evidence.reply_names.unseen} not verified${unknown2 > 0 ? `, ${unknown2} not in the product's code` : ""}${evidence.reply_names.returned ? ", sent back once" : ""}` : "";
   const negatives = evidence.negatives ? `; negative statements: ${evidence.negatives.claims} in the claims (${evidence.negatives.unsearched.length} without a search of the product's code), ${evidence.negatives.sentences} in the draft (${evidence.negatives.unbacked} not backed)${evidence.negatives.noted ? ", a search asked for at the diagnosis" : ""}${evidence.negatives.returned ? ", sent back once" : ""}` : "";
+  const questions = evidence.questions ? `; questions to the customer: ${evidence.questions.asked} in the draft (${evidence.questions.unneeded} with no cause open)${evidence.questions.returned ? ", sent back once" : ""}` : "";
   const web = evidence.web ? `; web: ${evidence.web.searches} search(es), ${evidence.web.pages} page(s) read` : "";
-  const message2 = `Evidence of the diagnosis (${extra.references} reference(s)): ${counts}${gaps}${names2}${negatives}${web}`;
+  const message2 = `Evidence of the diagnosis (${extra.references} reference(s)): ${counts}${gaps}${names2}${negatives}${questions}${web}`;
   const data = {
     ...evidence,
     references: extra.references,
@@ -218509,6 +219254,7 @@ var SHARED_MEMORY_PARTICIPATION_REASONS = [
   "plan_excludes_patterns",
   "organization_not_found",
   "organization_deleted",
+  "demo_organization",
   "workspace_not_found",
   "workspace_archived",
   "workspace_required"
@@ -220402,6 +221148,18 @@ async function executeJob(options, jobId, credentials) {
         }
         const base = state3.baseline;
         const failing = failingOnRun(base, (text2) => secrets.mask(text2));
+        const baseSha = payload2.repository.base_sha;
+        const failingTests = await suiteBaselineFailingTests(
+          suite,
+          base,
+          repoPath,
+          async (path6) => {
+            const r7 = await git2.run(["cat-file", "blob", `${baseSha}:${path6}`], { signal });
+            return r7.exitCode === 0 ? r7.stdout : void 0;
+          },
+          (text2) => secrets.mask(text2),
+          testEnv.privateDir
+        );
         events.info("tests.suite_baseline", `${headline}: base commit: ${base.report.ran ? base.report.passed ? "passed" : "failed" : "not run"}: ${base.report.summary.split("\n")[0]?.slice(0, 300) ?? ""}`, {
           ecosystem: suite.ecosystem,
           scope: suite.scope,
@@ -220415,6 +221173,7 @@ async function executeJob(options, jobId, credentials) {
           certain: state3.certain === true,
           named: state3.named === true,
           ...failing ? { failing: failing.names, failing_total: failing.total, failing_complete: failing.complete } : {},
+          ...failingTests ? { failing_tests: failingTests } : {},
           ...sandboxFilesMb(mode)
         });
       }
@@ -223997,10 +224756,10 @@ var Summary = class {
    *
    * @returns {Summary} summary instance
    */
-  addImage(src, alt2, options) {
+  addImage(src, alt3, options) {
     const { width, height } = options || {};
     const attrs = Object.assign(Object.assign({}, width && { width }), height && { height });
-    const element = this.wrap("img", null, Object.assign({ src, alt: alt2 }, attrs));
+    const element = this.wrap("img", null, Object.assign({ src, alt: alt3 }, attrs));
     return this.addRaw(element).addEOL();
   }
   /**
@@ -224256,7 +225015,7 @@ async function prepareCommandSandbox(env2, log2, deps = realSandboxSetupDeps) {
 
 // src/sourcemaps.ts
 import { lstat as lstat25, readdir as readdir16, readFile as readFile20 } from "node:fs/promises";
-import { isAbsolute as isAbsolute22, join as join79, posix as posix14, relative as relative19, resolve as resolve15, sep as sep17 } from "node:path";
+import { isAbsolute as isAbsolute22, join as join79, posix as posix15, relative as relative19, resolve as resolve15, sep as sep17 } from "node:path";
 var MAX_MAPS = 2e3;
 var MAX_MAP_BYTES = 50 * 1024 * 1024;
 var SKIP_DIRS = /* @__PURE__ */ new Set(["node_modules", ".git"]);
@@ -224278,7 +225037,7 @@ async function walk5(dir, out) {
 function urlPathFor(urlPrefix, relMap) {
   const prefix = `/${urlPrefix.replace(/^\/+|\/+$/g, "")}`;
   const file2 = relMap.split(sep17).join("/").replace(/\.map$/, "");
-  return encodeURI(posix14.join(prefix, file2));
+  return encodeURI(posix15.join(prefix, file2));
 }
 function sourceMapProblem(text2) {
   let parsed;
