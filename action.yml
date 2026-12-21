@@ -1,21 +1,21 @@
-name: Loopback
-description: Runs Loopback jobs in your Linux GitHub runner (diagnosis, verified fix on a loopback/ branch) and uploads source maps.
-author: Loopback
+name: Loopbolt
+description: Runs Loopbolt jobs in your Linux GitHub runner (diagnosis, verified fix on a loopbolt/ branch) and uploads source maps.
+author: Loopbolt
 branding:
   icon: check-circle
   color: gray-dark
 inputs:
   agent-key:
-    description: Key of the agent's model provider (Anthropic, OpenAI or OpenRouter), stored as the LOOPBACK_AGENT_KEY secret. Required for jobs that use an API key; not needed for Bedrock, Vertex or a Codex login.
+    description: Key of the agent's model provider (Anthropic, OpenAI or OpenRouter), stored as the LOOPBOLT_AGENT_KEY secret. Required for jobs that use an API key; not needed for Bedrock, Vertex or a Codex login.
     required: false
   api-url:
-    description: Loopback API base URL.
+    description: Loopbolt API base URL.
     required: false
-    default: https://api.loopback.so
+    default: https://api.loopbolt.dev
   oidc-audience:
-    description: Audience of the GitHub OIDC token. Change it only when your Loopback install verifies another one (GITHUB_OIDC_AUDIENCE); the onboarding pull request writes it for you.
+    description: Audience of the GitHub OIDC token. Change it only when your Loopbolt install verifies another one (GITHUB_OIDC_AUDIENCE); the onboarding pull request writes it for you.
     required: false
-    default: loopback
+    default: loopbolt
   command:
     description: "run (default): run the job of the repository_dispatch event. upload-sourcemaps: upload the source maps of a build."
     required: false
@@ -40,7 +40,7 @@ outputs:
   job-id:
     description: Id of the last job run.
   branch:
-    description: The loopback/ branch of a fix.
+    description: The loopbolt/ branch of a fix.
   pr-url:
     description: The pull request of a fix, when one was opened.
   uploaded:
