@@ -1,5 +1,7 @@
 # Loopbolt GitHub Action
 
+For the plans with your own AI.
+
 Runs Loopbolt jobs (triage, analysis, fix) on your own GitHub Actions runners, so your code and
 your AI provider key never leave your infrastructure. It also uploads your build's source maps,
 so that minified stack traces in tickets point to real files and lines.
@@ -12,12 +14,26 @@ Linux only for now. The action needs a Linux runner: `ubuntu-latest`, another `u
 or a self-hosted Linux runner. On macOS and Windows runners your tests do not run: the sandbox that
 runs them, bubblewrap, exists only on Linux (see below).
 
-Every repository whose tests run on Linux is supported. Repositories whose tests need macOS
-(Xcode projects, native macOS and iOS apps on Apple's SDKs, iOS Simulator and UI tests) or Windows
-(.NET Framework 4.x, WPF and WinForms, MSVC C++, Windows-only APIs, PowerShell modules) are not
-supported yet: Loopbolt still handles support, triage, diagnosis and replies for them. In Managed
-and in your runner it proposes no fix with a pull request, and says why. In MCP mode your agent runs
-the tests on your own machine, whatever its system. Support for macOS and Windows is planned.
+Which tests run, language by language, and what each one needs on the runner is in the
+documentation: [Languages](https://loopbolt.dev/docs/execution-modes#languages). GitHub's Ubuntu
+images already have the tools of most of them. On those machines the action looks, before the first
+job, for the tools your tests need and the machine lacks, and adds the ones this release carries: it
+takes them from Loopbolt's public runner image, each checked against its digest, in 5 minutes at
+most. Another version of PHP comes from the `ppa:ondrej/php` archive, and the libraries some R and
+Haskell packages build with from Ubuntu's. Its log names what it adds. For any other tool, and on a self-hosted runner, where the action
+adds nothing, install it in a step before the Loopbolt step.
+
+The tests of an Xcode project, those of a .NET project that only Windows builds (.NET Framework 4.x,
+WPF, Windows Forms), and the build of a Docker image, run on machines of your repository's own GitHub
+Actions, once an owner or an admin allows it on the repository's card. The action stays on Linux and
+starts them itself, a Mac, a Windows or an Ubuntu machine for the old code and one for the fix; their
+minutes are on your GitHub bill. Tests that drive the interface of an app are not run.
+
+Other repositories whose tests need Windows (MSVC C++ without .NET, Windows-only APIs in other
+languages, PowerShell modules that need Windows) are not supported yet: Loopbolt still handles
+support, triage, diagnosis and replies for them. In Managed and in your runner it proposes no fix with a pull
+request, and says why. In MCP mode your agent runs the tests on your own machine, whatever its
+system.
 
 ## Running jobs
 
@@ -79,7 +95,7 @@ run, with its own OIDC exchange.
 
 | Input | Default | Description |
 | --- | --- | --- |
-| `agent-key` | | API key of your AI provider (Anthropic `sk-ant-…`, OpenAI, OpenRouter `sk-or-…`), as a secret. Only the agent process receives it. Leave it empty for Bedrock or Vertex (see below) or for a Codex ChatGPT login stored in Loopbolt. |
+| `agent-key` | | API key of your AI provider (Anthropic `sk-ant-…`, OpenAI `sk-…`, OpenRouter `sk-or-…`), as a secret. Only the agent process receives it. An OpenAI admin key (`sk-admin-…`) is refused: it manages the organization and cannot run models. Leave it empty for Bedrock or Vertex (see below) or for a Codex ChatGPT login stored in Loopbolt. |
 | `api-url` | `https://api.loopbolt.dev` | Loopbolt API. The OIDC token is sent only here: a dispatch that names another API is refused. |
 | `oidc-audience` | `loopbolt` | Audience of the GitHub OIDC token. Change it only when your Loopbolt install verifies another one (`GITHUB_OIDC_AUDIENCE`); the onboarding pull request then writes it for you. |
 | `command` | `run` | `run` executes the dispatched job. `upload-sourcemaps` uploads source maps. |
@@ -120,6 +136,22 @@ The agent is chosen in Loopbolt's workspace settings or in `.loopbolt.yml` (`age
   fix. `LOOPBOLT_CODEX_SANDBOX=danger-full-access` is refused.
 - **opencode**: the API key of its provider.
 
+Change the key in Loopbolt (Settings → Agent), which writes the secret for you, rather than in the
+repository's secrets: the settings then know which provider's key is there. When `.loopbolt.yml` names
+an agent that the key cannot serve, for example after a change of provider and before the setup
+pull request is merged, the job runs with the builtin agent and that key, and says so among its
+steps. A file that asks for a ChatGPT login no longer stored in Loopbolt runs with the API key
+instead.
+
+With an OpenAI key, tickets go to your team with the reason when the account has no credit, when
+OpenAI refuses the key, or when the key cannot use the model; the job is not run a second time. For a
+hard limit on spending, set one on your OpenAI project: with Codex, a limit set on the key alone stops
+the jobs without the reason. If your OpenAI project accepts calls only from listed addresses,
+GitHub-hosted runners cannot use the key: their addresses change. See [With an OpenAI key](https://loopbolt.dev/docs/execution-modes#openai-key).
+
+If your workflow uses a copy of this action, or a pinned commit of it, update it to get these rules:
+until then its jobs behave as before.
+
 The action installs a missing agent CLI and the vexp engine with npm, at pinned versions, into
 the job's temporary directory. On self-hosted runners, you can preinstall the same versions to save
 time, or use the `loopbolt-runner` container instead of this action.
@@ -135,7 +167,7 @@ start outlives them), with setuid programs disabled, with the Docker socket, `/t
 temporary directory and the cloud credential files of earlier steps out of reach. Without a
 working bubblewrap they do not run at all, so a fix of a repository with tests cannot be proven:
 it is refused before the agent starts, with the reason (`setup_isolation_unavailable`), no pull
-request is opened and no fix credit is used. A repository without tests is still verified by the
+request is opened and no fix is counted. A repository without tests is still verified by the
 code engine.
 
 On a GitHub-hosted runner, a disposable VM, the action installs `bubblewrap` when it is missing and

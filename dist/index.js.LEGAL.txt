@@ -1,12 +1,5 @@
 Bundled license information:
 
-content-type/index.js:
-  /*!
-   * content-type
-   * Copyright(c) 2015 Douglas Christopher Wilson
-   * MIT Licensed
-   */
-
 tslib/tslib.es6.js:
   /*! *****************************************************************************
   Copyright (c) Microsoft Corporation.
@@ -45,8 +38,12 @@ node-domexception/index.js:
 safe-buffer/index.js:
   /*! safe-buffer. MIT License. Feross Aboukhadijeh <https://feross.org/opensource> */
 
-undici/lib/web/websocket/frame.js:
-  /*! ws. MIT License. Einar Otto Stangvik <einaros@gmail.com> */
+content-type/index.js:
+  /*!
+   * content-type
+   * Copyright(c) 2015 Douglas Christopher Wilson
+   * MIT Licensed
+   */
 
 smol-toml/dist/error.js:
 smol-toml/dist/primitive.js:
@@ -84,3 +81,6 @@ smol-toml/dist/index.js:
    * OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
    * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
    */
+
+undici/lib/web/websocket/frame.js:
+  /*! ws. MIT License. Einar Otto Stangvik <einaros@gmail.com> */
